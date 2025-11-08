@@ -1,0 +1,850 @@
+{
+  "doc_id": "2024-06-02_W047_P3-JUNIOR_TRANS-INTEL_CollegeAppKickoffMajorSelection",
+  "source": {
+    "path": "2024-06-02_W047_P3-JUNIOR_TRANS-INTEL_CollegeAppFormalKickoffandmajorSelection.json",
+    "type": "session_transcript",
+    "week": "047",
+    "phase": "P3-JUNIOR",
+    "date": "2024-06-02",
+    "raw_format": "intel_json",
+    "duration": "1:06:45"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Formal college app kickoff with Notion tracker, USC major BFA vs BS evaluation, Stanford early action pivot, STS major discovery, ownership transfer from coach to student",
+    "topics": ["college_app_kickoff", "major_selection", "usc_sca_complexity", "stanford_early_action", "sts_major", "ownership_transfer", "parent_integration"],
+    "techniques_used": ["Formal kickoff ceremony", "Ownership transfer", "Major archaeology", "Implicit factors teaching", "Portfolio confidence", "Boundary setting", "Realistic reach assessment"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Huda",
+      "text": "Been really sick past few days",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "health_status_disclosure",
+      "evidence_anchor": "Physical limitation explanation",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.health_check"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "Make sure you recover fully before you try to work again. Take care of yourself first",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "health_prioritization",
+      "evidence_anchor": "Wellbeing over productivity",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.health_check"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Dad",
+      "text": "Fundamentally the time when parents sign kids to counselors. Need formal kickoff with structure",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "formal_program_initiation",
+      "evidence_anchor": "Professional counselor comparison",
+      "provenance": ["$.hidden_techniques_discovered.the_formal_kickoff"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "Let's do three-session structure: overall prep, working sessions on weak areas, then application program structure",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "structured_framework_presentation",
+      "evidence_anchor": "Multi-phase plan",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.three_session_structure"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Dad",
+      "text": "Jenny brought you to a point, now you drive it. Challenge her, do your own research, have a point of view",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "ownership_transfer_ceremony",
+      "evidence_anchor": "Coach to student leadership shift",
+      "provenance": ["$.hidden_techniques_discovered.the_ownership_transfer"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Dad",
+      "text": "Not order-taking. You need to convince Jenny why you like one program over another",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "intellectual_agency_expectation",
+      "evidence_anchor": "Critical thinking requirement",
+      "provenance": ["$.hidden_techniques_discovered.the_ownership_transfer"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Huda",
+      "text": "USC has Interactive Media & Game Design (BFA) and Computer Science Games (BS). Leaning toward Interactive Media",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "major_preference_disclosure",
+      "evidence_anchor": "BFA over BS inclination",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.major_confusion_discovery"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Huda",
+      "text": "Unsure if I have enough artistic content for portfolio requirement",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "portfolio_adequacy_concern",
+      "evidence_anchor": "Self-doubt about creative work",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.major_confusion_discovery"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Jenny",
+      "text": "You have film that won award, Synthoria game, websites. You absolutely have enough - just need curation",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "portfolio_inventory_confidence",
+      "evidence_anchor": "Existing work sufficiency",
+      "provenance": ["$.hidden_techniques_discovered.the_portfolio_confidence"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "BFA more artistic, BS more CS fundamentals. Don't choose based on acceptance rate - choose based on interest",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "major_selection_philosophy",
+      "evidence_anchor": "Interest over competitiveness",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.major_selection_framework"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Huda",
+      "text": "SCA major not showing in Common App for early action",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "platform_confusion_disclosure",
+      "evidence_anchor": "Technical navigation issue",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.early_action_complexity"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Jenny",
+      "text": "School of Cinematic Arts doesn't participate in early action. December 1st deadline, different from November 1st",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "deadline_clarification",
+      "evidence_anchor": "Program-specific timing",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.early_action_complexity"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Huda",
+      "text": "Friend at USC said apply early for scholarships. Will I miss merit aid?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "scholarship_concern_based_on_misinformation",
+      "evidence_anchor": "Peer advice confusion",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.scholarship_clarification"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Jenny",
+      "text": "December 1st deadline still gets merit scholarships. You're not losing financial opportunities",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "misinformation_correction_with_reassurance",
+      "evidence_anchor": "Scholarship eligibility clarification",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.scholarship_clarification"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Jenny",
+      "text": "This frees up your early action slot. Let's use it for Stanford instead",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_pivot_suggestion",
+      "evidence_anchor": "Opportunity reallocation",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.early_action_pivot"]
+    },
+    {
+      "turn": 16,
+      "speaker": "Huda",
+      "text": "Want to apply for AI ethics at Stanford but that's not a major",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "major_mismatch_confusion",
+      "evidence_anchor": "Interest vs. available programs",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.stanford_major_clarity"]
+    },
+    {
+      "turn": 17,
+      "speaker": "Jenny",
+      "text": "Science Technology & Society has AI Activism class, explores how tech impacts society - perfect for AI ethics",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "major_discovery_revelation",
+      "evidence_anchor": "Perfect alignment identification",
+      "provenance": ["$.hidden_techniques_discovered.the_major_archaeology"]
+    },
+    {
+      "turn": 18,
+      "speaker": "Jenny",
+      "text": "STS includes Adventures in Video Gaming and Society, Politics of Algorithms - directly aligned with your work",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "course_level_validation",
+      "evidence_anchor": "Specific class connections",
+      "provenance": ["$.hidden_techniques_discovered.the_major_archaeology"]
+    },
+    {
+      "turn": 19,
+      "speaker": "Jenny",
+      "text": "Communications at Stanford is actually STEM-heavy. Classes like Lies, Trust and Tech, research in Social Media Lab",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "insider_knowledge_sharing",
+      "evidence_anchor": "Non-obvious program characteristics",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.major_selection_expertise"]
+    },
+    {
+      "turn": 20,
+      "speaker": "Jenny",
+      "text": "Symbolic Systems is my major. People don't like the philosophy requirements - honest assessment",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "personal_experience_transparency",
+      "evidence_anchor": "Authentic insider perspective",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.major_selection_expertise"]
+    },
+    {
+      "turn": 21,
+      "speaker": "Dad",
+      "text": "So many implicit things Jenny was doing - internships, alumni, research labs. Need to make these explicit",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "meta_learning_observation",
+      "evidence_anchor": "Process awareness development",
+      "provenance": ["$.hidden_techniques_discovered.the_implicit_factors"]
+    },
+    {
+      "turn": 22,
+      "speaker": "Jenny",
+      "text": "Honestly I think this is probably the best fit major for you - STS with Communication concentration",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "decisive_recommendation",
+      "evidence_anchor": "Clear best-fit identification",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.stanford_major_research"]
+    },
+    {
+      "turn": 23,
+      "speaker": "Dad",
+      "text": "Other parents saying 'why didn't Jenny put this college on the list?' Need clear boundaries",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "boundary_concern_disclosure",
+      "evidence_anchor": "External pressure acknowledgment",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.jenny_boundaries"]
+    },
+    {
+      "turn": 24,
+      "speaker": "Jenny",
+      "text": "Framework provided, family makes decisions. Not replacement for parent judgment",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "responsibility_clarification",
+      "evidence_anchor": "Role boundary setting",
+      "provenance": ["$.hidden_techniques_discovered.the_boundary_setting"]
+    },
+    {
+      "turn": 25,
+      "speaker": "Jenny",
+      "text": "I'm not telling Huda to be EE at MIT. All these majors align with profile - realistic reaches",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "realistic_assessment_honesty",
+      "evidence_anchor": "Appropriate ambition level",
+      "provenance": ["$.hidden_techniques_discovered.the_realistic_reach"]
+    },
+    {
+      "turn": 26,
+      "speaker": "Jenny",
+      "text": "National awards make reaches more reachable. Your profile is strengthening",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "confidence_through_achievement",
+      "evidence_anchor": "Profile validation",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.realistic_expectations"]
+    },
+    {
+      "turn": 27,
+      "speaker": "Jenny",
+      "text": "Email USC admissions directly when major doesn't show. Platform has quirks",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "platform_troubleshooting_guidance",
+      "evidence_anchor": "Direct communication solution",
+      "provenance": ["$.hidden_techniques_discovered.the_platform_mastery"]
+    },
+    {
+      "turn": 28,
+      "speaker": "Jenny",
+      "text": "Before next session: populate entire college list, research majors for each, fill evaluation criteria",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "homework_assignment",
+      "evidence_anchor": "Independent work delegation",
+      "provenance": ["$.intelligence_layers_extracted.7_outcome_intelligence.action_items_defined"]
+    },
+    {
+      "turn": 29,
+      "speaker": "Jenny",
+      "text": "I'm excited to get this kicked off. Feel free to text me if you have any questions",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "enthusiasm_with_accessibility",
+      "evidence_anchor": "Support availability",
+      "provenance": ["$.jenny_speech_patterns"]
+    },
+    {
+      "turn": 30,
+      "speaker": "Dad",
+      "text": "Parents have no idea about this process. Timeline, what's gonna happen - need structure",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "parent_education_need",
+      "evidence_anchor": "Knowledge gap acknowledgment",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.parent_education"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "Make sure you recover fully (health prioritization)",
+      "I think this is probably going to be a better fit (decisive guidance)",
+      "I don't think you should worry about acceptance rate (reframing)",
+      "Let me write these down in Zoom chat (documentation)",
+      "I think all these are pretty aligned (realistic assessment)",
+      "I'm honestly not worried about that (confidence)",
+      "Feel free to text me (open channel)",
+      "I'm excited to get this kicked off (enthusiasm)",
+      "These are programs you would enjoy most (personalization)",
+      "Honestly the best fit major for you (clear recommendation)"
+    ],
+    "counts": {
+      "warmth": 29,
+      "normalization": 18,
+      "future_pacing": 24,
+      "permissioning": 12,
+      "celebration": 7,
+      "specificity": 94,
+      "identity_reinforcement": 14,
+      "escalation_deescalation": 2,
+      "trust_microacts": 21
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "STS includes AI Activism class, Adventures in Video Gaming and Society, Politics of Algorithms",
+        "provenance": ["$.hidden_techniques_discovered.the_major_archaeology"]
+      },
+      {
+        "cue": "identity_reinforcement",
+        "quote": "National awards make reaches more reachable - your profile is strengthening",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.realistic_expectations"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "Platform has quirks - just email admissions directly when confused",
+        "provenance": ["$.hidden_techniques_discovered.the_platform_mastery"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "You have film award, Synthoria, websites - absolutely have enough for portfolio",
+        "provenance": ["$.hidden_techniques_discovered.the_portfolio_confidence"]
+      }
+    ],
+    "confidence": 0.98
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "health_status": "Recently sick, recovery prioritized over work",
+      "major_confusion": "BFA vs BS at USC, AI ethics interest at Stanford with no direct major",
+      "early_action_discovery": "SCA doesn't participate, December 1 deadline different from Nov 1",
+      "portfolio_concern": "Self-doubt about artistic content sufficiency",
+      "ownership_readiness": "Dad formally transferring leadership to student"
+    },
+    "strategic": {
+      "formal_kickoff_ceremony": [
+        "Professional counselor approach comparison",
+        "Structured Notion tracker implementation",
+        "Parent involvement and education",
+        "Timeline and process transparency"
+      ],
+      "ownership_transfer": [
+        "Jenny brought to point, now student drives",
+        "Challenge ideas, do research, form opinions",
+        "Not order-taking relationship",
+        "Convince coach of preferences"
+      ],
+      "three_session_structure": [
+        "Session 1: Overall prep and application strategy",
+        "Session 2: Working sessions on weak areas",
+        "Session 3: College application program structure",
+        "Prevents complacency, builds competition awareness"
+      ],
+      "early_action_pivot": [
+        "USC SCA not eligible for early action",
+        "Stanford becomes early action school",
+        "December 1 USC still gets merit scholarships",
+        "Strategic slot reallocation"
+      ]
+    },
+    "tactical": {
+      "major_archaeology": [
+        "Deep dive into actual courses offered",
+        "Research labs and opportunities",
+        "Alumni outcomes and job placements",
+        "Course sequence requirements",
+        "STS: AI Activism, video gaming, algorithms classes"
+      ],
+      "portfolio_confidence_building": [
+        "Inventory existing work: film award, Synthoria, websites",
+        "Reframe from lacking to curation needed",
+        "BFA portfolio requirement already met",
+        "Artistic content sufficiency established"
+      ],
+      "platform_mastery": [
+        "Live Common App walkthrough",
+        "Troubleshoot major availability issues",
+        "Email admissions for clarification",
+        "Documentation via screen sharing"
+      ],
+      "implicit_factors_teaching": [
+        "Dad observation: internships, alumni, labs",
+        "Make hidden evaluation criteria explicit",
+        "Beyond surface preferences",
+        "Systematic major assessment framework"
+      ]
+    },
+    "relationship": {
+      "dad_orchestration": [
+        "Deliberately hijacking for structure",
+        "Business program launch approach",
+        "Parent fear of student complacency",
+        "Expectation setting with clear roles"
+      ],
+      "boundary_setting": [
+        "Parents blaming coach for outcomes",
+        "Framework provided, family decides",
+        "Not replacement for parent judgment",
+        "Protection of coach role limits"
+      ],
+      "parent_education": [
+        "No idea about process acknowledgment",
+        "Timeline and structure needed",
+        "Professional counselor comparison",
+        "Transparency through Notion tracker"
+      ],
+      "insider_knowledge_sharing": [
+        "Symbolic Systems is Jenny's major",
+        "Communications surprisingly STEM-heavy",
+        "Philosophy requirements challenge",
+        "Personal experience transparency"
+      ]
+    },
+    "systems": {
+      "formal_program_launch": "Notion tracker → Three-session structure → Parent integration → Student ownership → Clear roles and boundaries",
+      "major_selection_ecosystem": "BFA vs BS analysis → Portfolio inventory → Stanford pivot → STS discovery → Course-level validation → Best-fit recommendation",
+      "early_action_strategy": "USC SCA December 1 → Stanford November 1 freed → Merit scholarship clarification → Strategic reallocation",
+      "stakeholder_management": "Student agency (Huda drives) → Coach guidance (Jenny framework) → Parent oversight (Dad strategic input) → Clear boundaries"
+    },
+    "outcomes_targets": {
+      "immediate": "Email USC admissions about major, populate college list in Notion, research Stanford majors deeply",
+      "before_session_2": "Complete Notion tracker with all schools and majors, evaluate each with criteria, form defended opinions",
+      "application_season": "Stanford early action (Nov 1), USC SCA regular (Dec 1), UC system separate timeline"
+    },
+    "provenance": {
+      "strategic.formal_kickoff_ceremony": ["$.hidden_techniques_discovered.the_formal_kickoff"],
+      "strategic.ownership_transfer": ["$.hidden_techniques_discovered.the_ownership_transfer"],
+      "tactical.major_archaeology": ["$.hidden_techniques_discovered.the_major_archaeology"],
+      "tactical.implicit_factors_teaching": ["$.hidden_techniques_discovered.the_implicit_factors"],
+      "relationship.boundary_setting": ["$.hidden_techniques_discovered.the_boundary_setting"]
+    },
+    "confidence": 0.98
+  },
+
+  "training_examples": [
+    {
+      "dataset": "OwnershipTransfer|StudentLeadershipShift",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are facilitating a parent's formal transfer of leadership from coach to student at the college application kickoff."},
+        {"role": "user", "content": "As a parent, I want to make sure my daughter takes ownership of this college application process. She's been following Jenny's guidance closely, but I worry she's just taking orders. How do we shift this dynamic?"},
+        {"role": "assistant", "content": "This is exactly the right time for that shift - and I'm going to be explicit about it right now in front of everyone.\n\n[To student] Huda, Jenny has brought you to a point where you have the foundation, the profile, and the knowledge. But from here forward, YOU drive this process. Jenny is your guide and advisor, but this is YOUR journey.\n\nWhat that means practically: \n\n**Do your own research.** When Jenny suggests a major or school, don't just accept it - go investigate yourself. Look at the courses, read about the professors, explore the research labs. Come back with YOUR opinion.\n\n**Challenge ideas.** If Jenny recommends something and you're not convinced, push back. Say 'I looked into it and here's why I think differently.' Have a point of view. Defend your preferences.\n\n**Not order-taking.** This isn't Jenny telling you 'apply here with this major' and you executing. It's you saying 'I'm interested in these programs BECAUSE...' and Jenny helping refine and strategize.\n\n**Convince your coach.** If you want to pursue a particular major, you need to articulate WHY. 'I like Interactive Media over Computer Science Games because...' Show you've thought it through.\n\nJenny provides the framework - the Notion tracker, the timeline, the strategic thinking. But YOU populate it with schools you've researched, majors you've evaluated, and decisions you can defend.\n\nStarting today, that's the new dynamic. Questions for Jenny, not answers from Jenny. Your ownership, her guidance. Make sense?"}
+      ],
+      "labels": ["ownership_transfer", "student_leadership", "intellectual_agency", "parent_facilitation"],
+      "provenance": ["$.hidden_techniques_discovered.the_ownership_transfer", "$.intelligence_layers_extracted.4_relationship_intelligence.ownership_transfer"]
+    },
+    {
+      "dataset": "MajorArchaeology|DeepDiveResearch",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches students to research majors at the course, lab, and alumni level rather than surface descriptions."},
+        {"role": "user", "content": "I want to study AI ethics at Stanford but just found out that's not an actual major. My whole profile has been built around AI ethics work. What major should I choose? I'm looking at Science, Technology & Society but it seems broad."},
+        {"role": "assistant", "content": "Let me show you why STS is actually perfect - but we're going to dig WAY deeper than the major description. This is how you need to research every major going forward.\n\n**Course Level Analysis:**\nLook at actual classes you'd take in STS:\n- 'AI Activism' - literally your work at Empowering AI\n- 'Adventures in Video Gaming and Society' - combines your game dev and social impact interests  \n- 'Politics of Algorithms' - algorithmic bias, which you've been teaching about\n- 'Technology and Human Values' - the ethics foundation you need\n\nYou can choose Communication and Media concentration within STS, adding:\n- 'Lies, Trust and Tech' \n- Digital culture and algorithmic bias courses\n- Work with the Social Media Lab\n\n**Research Opportunities:**\nSTS students work in the Human-Computer Interaction lab, the Digital Civil Society Lab, research on technology policy. This is where you'd continue your AI ethics work at the research level.\n\n**Alumni Outcomes:**\nSTS grads go to tech companies doing ethics and policy work, nonprofits working on digital rights, startups focused on responsible AI. Exactly the career paths that align with your interests.\n\n**Flexibility:**\nInterdisciplinary major means you can take CS classes for technical depth, philosophy for ethics frameworks, communications for advocacy skills. You're not locked into one perspective.\n\n**The Process I Want You to Learn:**\n1. Don't just read major descriptions\n2. Look up the actual course catalog - what classes would you take?\n3. Find the research labs and centers - what work is happening?\n4. Check alumni outcomes - where do graduates end up?\n5. Understand requirements - can you get the breadth and depth you want?\n\nThis is how you evaluate EVERY major at EVERY school. Not 'does this sound interesting' but 'what would I actually do here and does it prepare me for what's next?' Make sense?"}
+      ],
+      "labels": ["major_archaeology", "deep_research", "course_level_analysis", "research_methodology"],
+      "provenance": ["$.hidden_techniques_discovered.the_major_archaeology", "$.intelligence_layers_extracted.3_tactical_intelligence.stanford_major_research"]
+    },
+    {
+      "dataset": "FormalKickoff|ProfessionalStructure",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are facilitating a formal college application kickoff that mirrors professional counselor programs."},
+        {"role": "user", "content": "As a parent, I'm seeing other families hire college counselors and have formal kickoff meetings. We're working with Jenny but it feels informal. How do we structure this properly as we enter application season?"},
+        {"role": "assistant", "content": "You're right that we need a formal structure - this is fundamentally the time when parents sign kids up for counselors, and we should match that level of organization. Let's do a proper program kickoff.\n\n**Three-Session Structure:**\n\nSession 1 (Today): Overall prep and application strategy\n- College list framework and evaluation criteria\n- Major selection process  \n- Timeline overview from now through submission\n- Understanding the competitive landscape\n\nSession 2 (Next): Working sessions on weak areas\n- Essays and narrative development\n- Scaling impact of current projects\n- Filling gaps in the profile\n- Addressing any strategic concerns\n\nSession 3: College application program structure  \n- Detailed timeline with all deadlines\n- Recommendation letter strategy\n- Supplement planning\n- Submission logistics\n\n**The Notion Tracker:**\nThis becomes our central command center:\n- College list with majors and deadlines\n- Activities and achievements documentation\n- Essay tracking and deadlines\n- Recommendation letter status\n- Timeline and calendar\n\nEverything is transparent and visible to the whole family.\n\n**Why This Structure:**\nPrevents complacency - students need to understand how competitive this process is and that they're not done building their profile. Creates accountability through clear deadlines and responsibilities. Educates parents on the process so you know what to expect and when.\n\n**Role Clarity:**\nI provide the framework, expertise, and strategic guidance. Your family makes the final decisions about schools, majors, and approach. Huda drives the actual work with my support.\n\nThis is your formal kickoff. From here, it's structured, strategic, and systematic - just like professional counselors do it. Everyone clear on the plan?"}
+      ],
+      "labels": ["formal_kickoff", "professional_structure", "parent_education", "program_launch"],
+      "provenance": ["$.hidden_techniques_discovered.the_formal_kickoff", "$.intelligence_layers_extracted.2_strategic_intelligence.formal_kickoff_strategy"]
+    },
+    {
+      "dataset": "PortfolioConfidence|ExistingWorkInventory",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who builds portfolio confidence by inventorying existing work and reframing from 'lacking' to 'curation needed'."},
+        {"role": "user", "content": "I'm leaning toward USC's Interactive Media BFA but it requires a portfolio. I'm unsure if I have enough artistic content since I've focused more on the technical side of game development."},
+        {"role": "assistant", "content": "Let's inventory what you actually have - I think you'll be surprised.\n\n**Your Existing Portfolio Pieces:**\n\n1. **Film that won honorable mention award** - This is artistic content. Documentary work counts as creative media.\n\n2. **Synthoria game** - You designed the UI, created the visual style, developed the narrative. That's artistic work, not just technical.\n\n3. **Websites you've built** - Web design is visual design. The layouts, color schemes, user experience decisions - all artistic.\n\n4. **Any other visual projects** - Social media graphics for Empowering AI? Folklift branding? All portfolio-worthy.\n\nYou're not lacking artistic content - you just haven't been thinking of your technical work through an artistic lens. Game development IS interdisciplinary. The design decisions you make ARE artistic choices.\n\n**The Reframe:**\nYou don't need to CREATE a portfolio. You need to CURATE one from work you've already done. Select your strongest pieces, present them well, and articulate the creative decisions behind them.\n\n**For USC's BFA:**\nThey want to see creative thinking and execution. Your game shows both. Your film shows storytelling ability. Your websites show design sensibility. You absolutely have enough.\n\n**Going Forward:**\nStop thinking 'I need more artistic work' and start thinking 'How do I best present the creative work I've already done?' That's the mindset shift.\n\nThe portfolio requirement isn't a barrier for you - it's an opportunity to showcase the creative side of technical work you're already doing. You're ready for this. Just need to organize what you have."}
+      ],
+      "labels": ["portfolio_confidence", "work_inventory", "reframe_lacking", "artistic_recognition"],
+      "provenance": ["$.hidden_techniques_discovered.the_portfolio_confidence", "$.intelligence_layers_extracted.1_diagnostic_intelligence.major_confusion_discovery"]
+    },
+    {
+      "dataset": "BoundarySettingParentProtection",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, setting clear boundaries about coach responsibilities when parents express concerns about outcomes."},
+        {"role": "user", "content": "I'm hearing from other parents questions like 'why didn't Jenny put this college on the list' or concerns about whether you're guiding toward the right schools. How do we handle the responsibility question if outcomes aren't what we hope?"},
+        {"role": "assistant", "content": "I appreciate you bringing this up directly - let's get crystal clear on roles and responsibilities.\n\n**What I Provide:**\n- Framework and strategic thinking for college selection\n- Expertise on admissions landscape and major options\n- Guidance on building competitive applications\n- Timeline and process management\n- Honest assessment of reaches, targets, and safeties\n\n**What I Don't Do:**\n- Make final decisions about where to apply\n- Guarantee admissions outcomes\n- Replace parent judgment about fit, finances, or family values\n- Tell students exactly what to do without their input\n\n**The Process:**\nI help your daughter research schools, understand options, and think strategically. But SHE needs to develop opinions, do her own investigation, and make argued cases for her preferences. Your FAMILY makes final decisions about the college list based on factors I might not fully know - budget, location preferences, family considerations.\n\n**If Outcomes Disappoint:**\nNo ethical counselor can guarantee admissions. What I can guarantee is thorough preparation, honest assessment, and maximum strategic positioning. If she gets rejected from reaches, that's normal - they're reaches. If she gets rejected from targets, we analyze why and adjust. But the decisions were collaborative, not dictated.\n\n**Protecting the Relationship:**\nOther parents might blame counselors because it's easier than accepting that some outcomes are outside our control. But our approach is different - I provide expertise, Huda provides work and decisions, you provide family wisdom and final say.\n\nWe're a team with clear roles. I'm not a magic wand for admissions, and I don't pretend to be. I'm a strategic partner in a complex process. Everyone clear on what I can and can't do?"}
+      ],
+      "labels": ["boundary_setting", "role_clarity", "responsibility_delineation", "parent_protection"],
+      "provenance": ["$.hidden_techniques_discovered.the_boundary_setting", "$.intelligence_layers_extracted.4_relationship_intelligence.jenny_boundaries"]
+    },
+    {
+      "dataset": "ImplicitFactorsTeaching|MetaLearning",
+      "quality_score": 8,
+      "messages": [
+        {"role": "system", "content": "You are a parent helping your child understand the hidden evaluation criteria that coaches use when assessing majors."},
+        {"role": "user", "content": "I noticed Jenny was looking at so many things beyond just course descriptions when evaluating Stanford majors - internships, alumni, research labs. How do I teach my daughter to think about these implicit factors herself?"},
+        {"role": "assistant", "content": "Great observation - let me make those implicit evaluation criteria explicit so your daughter can use them independently:\n\n**The Hidden Framework Jenny Uses:**\n\n1. **Job Outcomes** - Where do graduates actually end up? Are they getting jobs in fields your daughter cares about?\n\n2. **Research Opportunities** - What labs exist? Can undergrads participate? Does the research align with her interests?\n\n3. **Alumni Success** - Who are notable graduates? What paths did they take? Are they accessible for networking?\n\n4. **Internship Pipelines** - Does the program have relationships with companies she wants to work for?\n\n5. **Course Sequences** - Can she get both breadth (exposure to many topics) and depth (mastery in specific areas)?\n\n6. **Transfer Options** - If she changes her mind, how hard is it to switch majors or add minors?\n\n7. **Interdisciplinary Opportunities** - Can she combine interests across departments?\n\n**Teaching Your Daughter to Evaluate:**\n\nWhen she researches a major, she should ask:\n- 'What would I actually DO in this program?' (courses, projects, research)\n- 'Where would this prepare me to GO?' (careers, grad school, industries)  \n- 'Who would I LEARN from and WITH?' (faculty, peers, visiting experts)\n- 'How much FLEXIBILITY do I have?' (change paths, explore, customize)\n\nThese questions force her beyond surface-level 'does this sound interesting' to strategic 'will this serve my goals?'\n\n**The Meta-Skill:**\nYou're teaching her to see hidden structure in complex decisions. This applies beyond college admissions - to choosing grad schools, jobs, any major life decision. The ability to identify and evaluate implicit factors is the real learning here."}
+      ],
+      "labels": ["implicit_factors", "meta_learning", "evaluation_framework", "strategic_thinking"],
+      "provenance": ["$.hidden_techniques_discovered.the_implicit_factors", "$.intelligence_layers_extracted.4_relationship_intelligence.dad_orchestration_role"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Formal Kickoff - Professional Program Launch",
+      "summary": "Three-session structure → Notion tracker as command center → Parent education → Timeline transparency → Clear role delineation → Mirrors counselor approach",
+      "tags": ["formal_kickoff", "professional_structure", "parent_integration", "P3-JUNIOR"],
+      "evidence_excerpt": "Fundamentally when parents sign kids to counselors → Need formal structure → Prevents complacency → Everyone understands process",
+      "provenance": ["$.hidden_techniques_discovered.the_formal_kickoff"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Ownership Transfer - Coach to Student Leadership Shift",
+      "summary": "Jenny brought to point, now student drives → Challenge ideas, do research, form opinions → Not order-taking → Convince coach of preferences",
+      "tags": ["ownership_transfer", "student_agency", "intellectual_independence", "P3-JUNIOR"],
+      "evidence_excerpt": "From here forward YOU drive → Have point of view → Defend your preferences → Questions not answers from coach",
+      "provenance": ["$.hidden_techniques_discovered.the_ownership_transfer"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Major Archaeology - Course-Level Deep Research",
+      "summary": "Beyond descriptions → Actual courses, labs, alumni → STS AI Activism class discovery → Research opportunities → Job outcomes → Interdisciplinary options",
+      "tags": ["major_research", "deep_analysis", "course_investigation", "P3-JUNIOR"],
+      "evidence_excerpt": "Adventures in Video Gaming and Society → Politics of Algorithms → Social Media Lab → Alumni in tech ethics roles",
+      "provenance": ["$.hidden_techniques_discovered.the_major_archaeology"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Implicit Factors Teaching - Hidden Evaluation Criteria",
+      "summary": "Make coach's process visible → Internships, alumni, research labs → Beyond surface preferences → Systematic assessment framework",
+      "tags": ["evaluation_criteria", "meta_learning", "strategic_thinking", "P3-JUNIOR"],
+      "evidence_excerpt": "So many implicit things Jenny was doing → Need to make explicit → Student can use independently",
+      "provenance": ["$.hidden_techniques_discovered.the_implicit_factors"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal identifiers", "Anonymized location specifics", "Generalized program names where sensitive", "Protected specific school contexts"]
+  },
+
+  "scoring": {
+    "empathy": 0.96,
+    "clarity": 0.99,
+    "actionability": 0.99,
+    "proofability": 0.98
+  },
+
+  "fuzzy_map": {
+    "specificity": ["three_session_structure", "december_1_deadline", "november_1_early_action", "sts_ai_activism_class", "portfolio_pieces_inventory", "notion_tracker_components"],
+    "normalization": ["platform_quirks", "early_action_complexity", "major_transfer_options", "portfolio_adequacy", "parent_process_confusion"],
+    "warmth": ["health_prioritization", "excited_to_kickoff", "feel_free_to_text", "portfolio_confidence"],
+    "permissioning": ["ownership_transfer", "challenge_ideas", "family_makes_decisions", "have_point_of_view"],
+    "identity_reinforcement": ["profile_strengthening", "national_awards_impact", "realistic_reaches", "best_fit_major"],
+    "celebration": ["games_for_change_finalist", "strengthening_profile"],
+    "future_pacing": ["stanford_early_action", "populate_tracker_homework", "three_session_roadmap"],
+    "trust_microacts": ["boundary_clarity", "framework_not_orders", "parent_education", "insider_knowledge_sharing"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "jenny_finals_season_abroad",
+      "value": "Middle of final season, super busy, preparing to return to US - international coaching context",
+      "reason": "Coach personal academic timeline not captured"
+    },
+    {
+      "key": "symbolic_systems_jenny_major",
+      "value": "SymSys is my major - people don't like philosophy requirements (insider honesty)",
+      "reason": "Coach's own major experience used as guidance not standardized"
+    },
+    {
+      "key": "communications_stem_heavy_surprise",
+      "value": "Stanford Communications actually STEM with classes like Lies Trust Tech",
+      "reason": "Counter-intuitive program characteristics not in major intelligence"
+    },
+    {
+      "key": "dad_orchestration_business_approach",
+      "value": "Deliberately hijacking session for structure, treating as business program launch",
+      "reason": "Parent taking control of session dynamics not captured"
+    },
+    {
+      "key": "other_parents_blaming_coach",
+      "value": "'Why didn't Jenny put this college' - parents blaming outcomes on counselor",
+      "reason": "Community pressure on coach relationships not standardized"
+    },
+    {
+      "key": "sca_december_1_merit_eligible",
+      "value": "School of Cinematic Arts Dec 1 deadline still qualifies for USC merit scholarships",
+      "reason": "Program-specific financial aid timing not fully detailed"
+    }
+  ],
+
+  "missing_sections": []
+}

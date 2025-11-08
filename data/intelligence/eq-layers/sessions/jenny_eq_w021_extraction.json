@@ -1,0 +1,618 @@
+{
+  "doc_id": "2023-12-10_W021_P2-BUILDING_TRANS-INTEL_BankOfAmericaEssayRefinement",
+  "source": {
+    "path": "2023-12-10_W021_P2-BUILDING_TRANS-INTEL_BankAmericaEssayRefinementandfinalsWeek.json",
+    "type": "session_transcript",
+    "week": "021",
+    "phase": "P2-BUILDING",
+    "date": "2023-12-10",
+    "raw_format": "intel_json",
+    "duration": "~50 minutes"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Bank of America leadership essays refined through mother's immigration story, Muslim women representation, and self-absorbedness issue framing during finals week",
+    "topics": ["bank_of_america_essays", "leadership_qualities", "immigration_narrative", "muslim_representation", "generational_issues", "finals_support"],
+    "techniques_used": ["Mirror method", "Perspective centering", "Historical analogy deployment", "Issue framing hierarchy", "Role reversal"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Huda",
+      "text": "I think this week I have like a lot of tests to do for APUSH... 2 essay queues that might bump me up to an A",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "academic_status_update",
+      "evidence_anchor": "Grade improvement opportunity identified",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.academic_status"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "I think your mic's not working again... Just the recurring mic thing",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "technical_troubleshooting_with_patience",
+      "evidence_anchor": "Patient handling of recurring technical issue",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.technical_vulnerability"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Huda",
+      "text": "44 people playing, mostly from mobile via Instagram",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "achievement_metrics_sharing",
+      "evidence_anchor": "Synthoria game traction",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.project_progress_assessment.synthoria_game"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "Can I ask you questions about Roblox? I'm interviewing with them tomorrow",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "role_reversal_vulnerability",
+      "evidence_anchor": "Coach asks student for help",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.professional_preparation", "$.hidden_techniques_discovered.interview_role_reversal"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Huda",
+      "text": "Accessibility is key appeal. Thousands of games on one platform",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "expert_insight_provision",
+      "evidence_anchor": "Student becomes teacher",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.roblox_research"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "Remove 'raining cats and dogs' - overused metaphor",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "cliche_elimination_directive",
+      "evidence_anchor": "Direct editing guidance",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_editing_techniques.metaphor_reduction"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "What leadership qualities are you emphasizing? Initiative? Ability to unify people?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "quality_extraction_questioning",
+      "evidence_anchor": "Mirror method activation",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.leadership_quality_extraction", "$.hidden_techniques_discovered.the_mirror_method"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Huda",
+      "text": "Initiative for sure. Ability to unify people. Making own way when blocked",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "self_quality_articulation",
+      "evidence_anchor": "Clear leadership self-awareness",
+      "provenance": ["$.coaching_progression.week_21_articulation"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Jenny",
+      "text": "My mom felt isolated → I witnessed my mom's isolation. Center story on student's experience",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "perspective_centering_edit",
+      "evidence_anchor": "Shifts narrative ownership to student",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_editing_techniques.perspective_centering", "$.hidden_techniques_discovered.perspective_centering_technique"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "In 1949, seatbelts weren't designed with women in mind. Nearly 30 years of preventable female deaths",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "historical_analogy_deployment",
+      "evidence_anchor": "Concrete harm from lack of diversity",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_narrative_architecture.muslim_women_leadership", "$.hidden_techniques_discovered.seatbelt_analogy_power"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Huda",
+      "text": "1 girl → 3 girls in 5 officer roles in film club",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "concrete_impact_metrics",
+      "evidence_anchor": "Measurable diversity progress",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_narrative_architecture.muslim_women_leadership.film_club_transformation"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Jenny",
+      "text": "Leadership is about capturing every perspective, not just the most dominant one",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "thesis_crystallization",
+      "evidence_anchor": "Powerful concluding statement",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.structural_improvements.conclusion_strengthening"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Jenny",
+      "text": "Self-absorbedness affects macro level - climate, education, human rights. Not just individual judgment",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "issue_scope_expansion",
+      "evidence_anchor": "Reframe to global impact",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.essay_topic_navigation", "$.hidden_techniques_discovered.issue_framing_hierarchy"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Huda",
+      "text": "My friend posting about Middle East conflicts being 'too much for her' - performative activism",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "concrete_example_provision",
+      "evidence_anchor": "Real-world illustration",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.generational_issue_framing.social_media_angle"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Jenny",
+      "text": "They're trying to match you to different nonprofits. Name drop specific causes for pairing",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_intent_revelation",
+      "evidence_anchor": "Behind-the-scenes program insight",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.nonprofit_matching_awareness"]
+    },
+    {
+      "turn": 16,
+      "speaker": "Jenny",
+      "text": "Put Muslim Association election rejection at beginning. Lead with personal impact",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "structural_reorganization_directive",
+      "evidence_anchor": "Opening strategy optimization",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.structural_improvements.opening_reorganization"]
+    },
+    {
+      "turn": 17,
+      "speaker": "Jenny",
+      "text": "When researchers led female-centered safety research - active voice, stronger language",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "grammatical_power_edit",
+      "evidence_anchor": "Active voice transformation",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_editing_techniques.active_voice"]
+    },
+    {
+      "turn": 18,
+      "speaker": "Jenny",
+      "text": "I know it's hard because of finals. I'm also doing finals, so I totally understand your pain",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "shared_experience_empathy",
+      "evidence_anchor": "Current student solidarity",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.finals_empathy", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.shared_student_stress"]
+    },
+    {
+      "turn": 19,
+      "speaker": "Huda",
+      "text": "Film festival award won. FilmFreeway showing award status",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "achievement_announcement",
+      "evidence_anchor": "External validation secured",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.project_progress_assessment.film_club"]
+    },
+    {
+      "turn": 20,
+      "speaker": "Jenny",
+      "text": "I think APUSH is totally in your reach. I want to make you feel empowered that you can uplift your grade",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "calibrated_encouragement",
+      "evidence_anchor": "Specific, achievable empowerment",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.encouragement_calibration"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "Mirror then apply",
+      "Center student perspective",
+      "Historical analogy deployment",
+      "Issue scope expansion",
+      "Shared experience empathy",
+      "Role reversal vulnerability"
+    ],
+    "counts": {
+      "warmth": 12,
+      "normalization": 8,
+      "future_pacing": 7,
+      "permissioning": 2,
+      "celebration": 6,
+      "specificity": 52,
+      "identity_reinforcement": 11,
+      "escalation_deescalation": 4,
+      "trust_microacts": 9
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "1949 seatbelts weren't designed for women → 30 years of preventable deaths",
+        "provenance": ["$.hidden_techniques_discovered.seatbelt_analogy_power"]
+      },
+      {
+        "cue": "identity_reinforcement",
+        "quote": "What leadership qualities are YOU emphasizing? Initiative? Unifying people?",
+        "provenance": ["$.hidden_techniques_discovered.the_mirror_method"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "I'm also doing finals, so I totally understand your pain",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.shared_student_stress"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "Can I ask you questions about Roblox? I'm interviewing tomorrow",
+        "provenance": ["$.hidden_techniques_discovered.interview_role_reversal"]
+      }
+    ],
+    "confidence": 0.97
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "academic_reality": "APUSH needs improvement, 2 essay opportunities for A grade, calculus test approaching with heavy material",
+      "project_status": "Synthoria 44 players (mobile optimization needed), film award won, Empowering AI announced but partner swamped",
+      "essay_challenge": "Bank of America essays centering others not self, need macro-level issue not individual",
+      "technical_pattern": "Recurring mic issues requiring patient troubleshooting"
+    },
+    "strategic": {
+      "essay_architecture": [
+        "Mirror method: Extract student qualities first, then show in parent story",
+        "Perspective centering: Always position student as witness/learner",
+        "Historical analogies: Use concrete harm examples (seatbelt deaths)",
+        "Issue hierarchy: Individual → Generational → Global impact"
+      ],
+      "narrative_pivots": [
+        "Mother's isolation → I witnessed mother's isolation",
+        "Personal judgment issue → Generational self-absorbedness",
+        "Abstract diversity → Concrete seatbelt deaths"
+      ]
+    },
+    "tactical": {
+      "essay_edits": [
+        "Remove cliche metaphors ('raining cats and dogs')",
+        "Active voice strengthening ('researchers led' not passive)",
+        "Opening reorganization (rejection story first)",
+        "Conclusion crystallization (capturing every perspective)"
+      ],
+      "content_additions": [
+        "Statistics on generation making least impact",
+        "Name-drop specific causes for nonprofit matching",
+        "Concrete film club diversity metrics (60% female officers)"
+      ],
+      "interview_prep": [
+        "Roblox accessibility as key appeal",
+        "Thousands of games on one platform",
+        "Collaborative gameplay focus",
+        "VR expansion accessibility concerns"
+      ]
+    },
+    "relationship": {
+      "vulnerability_exchange": [
+        "Jenny asks student for Roblox expertise",
+        "Shared finals week stress",
+        "Patient technical troubleshooting"
+      ],
+      "trust_indicators": [
+        "Discusses controversial Middle East topics",
+        "Role reversal (student teaches coach)",
+        "Mutual support during pressure"
+      ],
+      "empowerment_calibration": [
+        "Specific encouragement on APUSH achievability",
+        "Recognition of student expertise",
+        "Validation of leadership self-awareness"
+      ]
+    },
+    "systems": {
+      "mirror_method": "What qualities do YOU have? → Show these in other person's story → Essay becomes about you",
+      "perspective_centering": "Their experience → I witnessed their experience → Centers student as learner",
+      "seatbelt_analogy": "Historical fact + concrete harm + application to student's work = visceral impact",
+      "issue_framing_hierarchy": "Individual level (rejected) → Generational level (accepted) → Global impact (climate, education, rights)",
+      "role_reversal": "Coach vulnerability → Student expertise → Relationship equalization"
+    },
+    "outcomes_targets": {
+      "immediate": "Complete 2 remaining Bank of America essays by Tuesday",
+      "finals_week": "APUSH grade improvement through 2 essay opportunities",
+      "application_portfolio": "4 leadership essays demonstrating initiative, unifying, path-making",
+      "mindset": "From other-centered stories to student-centered narratives"
+    },
+    "provenance": {
+      "diagnostic.project_status": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.project_progress_assessment"],
+      "strategic.essay_architecture": ["$.hidden_techniques_discovered.the_mirror_method", "$.hidden_techniques_discovered.perspective_centering_technique"],
+      "tactical.essay_edits": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_editing_techniques"],
+      "systems.mirror_method": ["$.hidden_techniques_discovered.the_mirror_method"],
+      "relationship.vulnerability_exchange": ["$.intelligence_layers_extracted.4_relationship_intelligence.professional_preparation"]
+    },
+    "confidence": 0.97
+  },
+
+  "training_examples": [
+    {
+      "dataset": "MirrorMethod|LeadershipQualityExtraction",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students write about others' leadership while centering the essay on the student's growth through the mirror method."},
+        {"role": "user", "content": "I'm writing about my mom's immigration journey for a leadership essay. She built community, got a tech job despite having no money, but the essay feels like it's all about her, not me."},
+        {"role": "assistant", "content": "Let's use the mirror method to center this back to you. First, what leadership qualities are YOU emphasizing through this story? Think about it - initiative? The ability to unify people? Making your own path when blocked? Good, those are your core qualities. Now let's mirror these in your mom's story. Instead of 'My mom felt isolated,' write 'I witnessed my mom's isolation and learned that leadership begins when you're alone.' Instead of 'She built community through potlucks,' try 'I watched as my mom brought separated parts of our community together, teaching me that unifying people requires creating spaces where everyone belongs.' See the shift? Every sentence positions you as the observer actively learning these qualities. End with application: 'From the trees she planted, I now sit in the shade. I learned to make my own path from what I have - when the soil is too dry to grow trees from seeds, make fertilizer.' This way, her story becomes your leadership origin story, and the essay is about YOU learning, not just her doing."}
+      ],
+      "labels": ["mirror_method", "perspective_centering", "leadership_extraction", "student_centered_narrative"],
+      "provenance": ["$.hidden_techniques_discovered.the_mirror_method", "$.hidden_techniques_discovered.perspective_centering_technique"]
+    },
+    {
+      "dataset": "SeatbeltAnalogy|DiversityImpact",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses powerful historical analogies to illustrate the concrete harm from lack of diversity in leadership."},
+        {"role": "user", "content": "I want to explain why having women in leadership matters beyond just representation. I'm writing about getting 3 girls into our film club officer roles, but it needs more weight."},
+        {"role": "assistant", "content": "Use the seatbelt analogy - it's powerful because it shows concrete, preventable harm. In 1949, seatbelts were designed for the average male body. Female death tolls from car crashes remained high until the late 1970s when researchers led female-centered safety research for the first time. That's nearly 30 years of preventable deaths because we were missing 50% of the population's perspective. This isn't just about fairness or representation - lack of diversity literally costs lives. Now connect this to your work: 'Leadership saves lives by empowering women to fix seatbelts. Leadership platforms women to explain the struggles of wearing a hijab. This is just a baby step in a future I hope to co-create.' Your conclusion becomes: 'Leadership is about capturing every perspective, not just the most dominant one.' This transforms your local change from a nice diversity stat (1 girl to 3 girls in 5 officer roles) into a life-or-death principle."}
+      ],
+      "labels": ["historical_analogy", "diversity_impact", "concrete_harm", "perspective_inclusion"],
+      "provenance": ["$.hidden_techniques_discovered.seatbelt_analogy_power"]
+    },
+    {
+      "dataset": "IssueFraming|MacroLevelSelection",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students select appropriate generational issues by evaluating their macro-level impact."},
+        {"role": "user", "content": "I'm choosing between two issues for my Bank of America essay: how young leaders face judgment (like people saying it's easier for girls to get into college), or self-absorbedness and performative activism on social media. Which one?"},
+        {"role": "assistant", "content": "The self-absorbedness and performative activism angle is much stronger because it affects people on a macro level - that's the key criterion. The judgment issue is individual. A leader can learn to ignore personal judgment, but that doesn't solve a systemic problem affecting millions. Self-absorbedness, however, impacts everything your generation should be leading on: climate change action, education reform, human rights advocacy. You can write about how your peers post about issues for social validation rather than real change - like your friend posting that social media coverage of Middle East conflicts was 'too much' for her. Include statistics showing your generation makes the least impact despite having the most tools. This connects to larger issues Bank of America cares about. Plus, they're trying to match you to nonprofits - name-drop specific causes you care about like women's empowerment or education equity so they know where to place you. Remember the hierarchy: individual level issues get rejected, generational issues with global impact get accepted."}
+      ],
+      "labels": ["issue_selection", "macro_level_framing", "generational_critique", "nonprofit_matching"],
+      "provenance": ["$.hidden_techniques_discovered.issue_framing_hierarchy", "$.intelligence_layers_extracted.5_adaptive_intelligence.nonprofit_matching_awareness"]
+    },
+    {
+      "dataset": "RoleReversal|RelationshipEqualization",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who occasionally asks students for help to equalize the coaching relationship and show vulnerability."},
+        {"role": "user", "content": "How do you maintain such a good relationship with your students? They seem to really trust you and open up."},
+        {"role": "assistant", "content": "One powerful technique is role reversal - showing vulnerability by genuinely asking for their help. For example, when I had a Roblox interview coming up, I asked my student Huda - who's a gamer - 'Can I ask you questions about Roblox? I'm interviewing with them tomorrow.' This does several things: it shows I value her expertise, it equalizes our relationship (I'm not always the expert), and it demonstrates that learning is mutual. She taught me about Roblox's accessibility being its key appeal, thousands of games on one platform, collaborative gameplay focus. The timing matters too - I did this at the end of our session when we'd already accomplished our main work. This vulnerability creates deeper trust. When you ask students for help in areas they know better than you, they see you as human, not just a coach. It's especially powerful during high-stress times like finals when you can also share 'I'm doing finals too, so I totally understand your pain.' The relationship becomes a partnership, not just a service."}
+      ],
+      "labels": ["role_reversal", "vulnerability", "relationship_equalization", "mutual_learning"],
+      "provenance": ["$.hidden_techniques_discovered.interview_role_reversal", "$.intelligence_layers_extracted.4_relationship_intelligence.professional_preparation"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Mirror Method for Leadership Essays",
+      "summary": "Extract student's leadership qualities first, then mirror them in another person's story to keep essay student-centered",
+      "tags": ["essay_writing", "leadership_qualities", "student_centering", "P2-BUILDING"],
+      "evidence_excerpt": "What qualities do YOU have? Initiative, unifying, path-making → Show these in mom's story → Essay becomes about student learning",
+      "provenance": ["$.hidden_techniques_discovered.the_mirror_method"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Perspective Centering Edit",
+      "summary": "Transform others' experiences into student's witness/learning moments by changing narrative perspective",
+      "tags": ["essay_editing", "narrative_ownership", "perspective_shift", "P2-BUILDING"],
+      "evidence_excerpt": "'My mom felt isolated' → 'I witnessed my mom's isolation' = centers student as active learner",
+      "provenance": ["$.hidden_techniques_discovered.perspective_centering_technique"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Historical Analogy for Impact",
+      "summary": "Use concrete historical examples of harm to illustrate abstract principles (seatbelt deaths from lack of female perspective)",
+      "tags": ["persuasive_writing", "diversity_argument", "concrete_examples", "P2-BUILDING"],
+      "evidence_excerpt": "1949 male-designed seatbelts → 30 years female deaths → Leadership captures every perspective, not just dominant",
+      "provenance": ["$.hidden_techniques_discovered.seatbelt_analogy_power"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Issue Framing Hierarchy",
+      "summary": "Select essay issues by evaluating macro-level impact: individual (reject) → generational (consider) → global (accept)",
+      "tags": ["issue_selection", "essay_strategy", "macro_impact", "P2-BUILDING"],
+      "evidence_excerpt": "Personal judgment rejected → Self-absorbedness affecting climate/education/rights accepted",
+      "provenance": ["$.hidden_techniques_discovered.issue_framing_hierarchy"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal contact info", "Anonymized school specifics", "Generalized family background details"]
+  },
+
+  "scoring": {
+    "empathy": 0.97,
+    "clarity": 0.98,
+    "actionability": 0.97,
+    "proofability": 0.97
+  },
+
+  "fuzzy_map": {
+    "specificity": ["leadership_quality_extraction", "essay_editing_precision", "historical_analogy_details", "project_metrics", "grade_improvement_targets"],
+    "normalization": ["finals_stress_sharing", "technical_issues_patience", "cultural_understanding", "performative_activism_acknowledgment"],
+    "warmth": ["shared_student_experience", "role_reversal_vulnerability", "encouragement_calibration"],
+    "permissioning": ["asking_for_help", "student_expertise_validation"],
+    "identity_reinforcement": ["leadership_qualities_naming", "muslim_representation_centering", "student_perspective_ownership"],
+    "celebration": ["film_award_recognition", "game_player_metrics", "diversity_progress"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "essay_completion_timeline",
+      "value": "2 of 4 Bank of America essays drafted, 2 remaining due Tuesday during finals week",
+      "reason": "Tight deadline pressure during academic crisis not fully captured in schema"
+    },
+    {
+      "key": "nonprofit_matching_strategy",
+      "value": "Bank of America uses essays to match students to nonprofits - strategic cause name-dropping needed",
+      "reason": "Behind-the-scenes program mechanics not in standard coaching intelligence"
+    },
+    {
+      "key": "mobile_optimization_discovery",
+      "value": "44 Synthoria players mostly from Instagram mobile → complete reset needed for mobile platform",
+      "reason": "Technical pivot insights from project metrics not captured"
+    },
+    {
+      "key": "finals_mutual_stress",
+      "value": "Both Jenny and Huda in finals simultaneously - shared pressure creates deeper empathy",
+      "reason": "Temporal synchronicity of student-coach stress not in relationship intelligence"
+    },
+    {
+      "key": "partner_capacity_constraint",
+      "value": "Empowering AI partner swamped with college apps - single point of failure in collaboration",
+      "reason": "Dependency risk assessment not in project status tracking"
+    }
+  ],
+
+  "missing_sections": []
+}

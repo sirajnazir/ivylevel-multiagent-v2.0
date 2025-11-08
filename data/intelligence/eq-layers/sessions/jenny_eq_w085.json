@@ -1,0 +1,769 @@
+{
+  "doc_id": "2024-11-21_W085_P5-SENIOR_TRANS-INTEL_UCCreativeEssay",
+  "source": {
+    "path": "2024-11-21_W085_P5-SENIOR_TRANS-INTEL_UccreativeEssayAustinSubmissionandmitBra.json",
+    "type": "session_transcript",
+    "week": "085",
+    "phase": "P5-SENIOR",
+    "date": "2024-11-21",
+    "raw_format": "intel_json",
+    "duration": "58:18"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Creativity vs skill distinction, Folklift single-focus strategy, MIT unexpected achievement framing, UT Austin submission celebration, yield protection reality check",
+    "topics": ["creativity_definition", "single_activity_depth", "mit_brainstorming", "submission_momentum", "yield_protection"],
+    "techniques_used": ["Creativity framework", "Single activity depth", "Explicit signposting", "Question differentiation", "Unexpected achievement formula", "Submission psychology"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Huda",
+      "text": "storytelling seems like skill rather than creativity. I need clarification on how to differentiate",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "conceptual_confusion",
+      "evidence_anchor": "Skill vs creativity unclear",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.creativity_confusion"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "Skills apply concepts, creativity synthesizes new ideas. Creativity is finding authentic + inspiring ways to tell stories",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "conceptual_clarification",
+      "evidence_anchor": "Framework provided",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.creativity_confusion", "$.intelligence_layers_extracted.2_strategic_intelligence.creativity_framework_development"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "not just telling story but changing into something valuable. What music, what elements, what emphasis - that's shaping how people perceive",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "creativity_operationalization",
+      "evidence_anchor": "Concrete creative decisions",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.creativity_framework_development"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Huda",
+      "text": "still confused on how to write this",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "continued_struggle",
+      "evidence_anchor": "Hook uncertainty",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.hook_uncertainty"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "Let me find example essays from College Essay Guy",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "resource_provision",
+      "evidence_anchor": "External examples deployed",
+      "provenance": ["$.intelligence_layers_extracted.8_multi_channel_intelligence.example_deployment"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Huda",
+      "text": "all 3 examples focus on single activity. Mentioning all 3 might be detrimental",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "student_pattern_recognition",
+      "evidence_anchor": "Learning from examples",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.essay_focus_weakness"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "Narrow to just Folklift for depth. Matches UC values - community service. More projects, broader impact demonstrable",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_focus_directive",
+      "evidence_anchor": "Single activity rationale",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.folklift_positioning", "$.hidden_techniques_discovered.the_single_activity_depth"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Jenny",
+      "text": "Be explicit about creativity. Say 'to me, creativity is...' in paragraph 4",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "explicit_signposting_technique",
+      "evidence_anchor": "Direct prompt connection",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.creativity_signposting", "$.hidden_techniques_discovered.the_explicit_signposting"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Huda",
+      "text": "picking up arts/crafts, asking questions. Business owner suggests writing article",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "hook_brainstorming",
+      "evidence_anchor": "Origin story development",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.hook_reconstruction"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "That's interesting, tell me more. Questions spark gazette creation",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "curiosity_probe",
+      "evidence_anchor": "Encouraging elaboration",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.hook_reconstruction"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "Different questions for different business types. Food: family recipes. Clothing: manufacturing process",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "creativity_through_differentiation",
+      "evidence_anchor": "Question adaptation strategy",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.question_crafting_focus", "$.hidden_techniques_discovered.the_question_differentiation"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Huda",
+      "text": "UT Austin submitted - 6 colleges on Common App now",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "milestone_announcement",
+      "evidence_anchor": "Real-time submission",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.submission_celebration"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Jenny",
+      "text": "Yay congratulations! How do you feel?",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "celebration_with_emotional_check",
+      "evidence_anchor": "Genuine shared excitement",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.submission_celebration"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Huda",
+      "text": "Feel good now",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "emotional_state_confirmation",
+      "evidence_anchor": "Psychological boost",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.submission_celebration"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Jenny",
+      "text": "MIT pleasure activity: teaching. Collaboration: J-Camp. Unexpected: game development. Challenge: $20 essay",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "essay_mapping_strategy",
+      "evidence_anchor": "MIT portfolio architecture",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.mit_essay_mapping"]
+    },
+    {
+      "turn": 16,
+      "speaker": "Huda",
+      "text": "MIT prompts are a lot more difficult than all others. They're vague, many approaches possible",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "difficulty_acknowledgment",
+      "evidence_anchor": "Student recognizes complexity",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.mit_prompt_difficulty"]
+    },
+    {
+      "turn": 17,
+      "speaker": "Jenny",
+      "text": "That's what MIT wants - outside the box thinking",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "difficulty_validation_and_reframe",
+      "evidence_anchor": "Strategic insight provision",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.mit_prompt_difficulty"]
+    },
+    {
+      "turn": 18,
+      "speaker": "Jenny",
+      "text": "Rural context: not many pursue game development. Gender: few women in field. Achievement: becoming game developer unexpected",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "unexpected_achievement_formula",
+      "evidence_anchor": "Context makes ordinary extraordinary",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.mit_unexpected_framing", "$.hidden_techniques_discovered.the_mit_unexpected_formula"]
+    },
+    {
+      "turn": 19,
+      "speaker": "Jenny",
+      "text": "How has entire process felt so far?",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "emotional_landscape_check",
+      "evidence_anchor": "Process reflection invitation",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.process_check_in"]
+    },
+    {
+      "turn": 20,
+      "speaker": "Huda",
+      "text": "Definitely ramping up. Stanford in 2 weeks, finals same time",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "anxiety_articulation",
+      "evidence_anchor": "Timeline pressure acknowledged",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.process_check_in"]
+    },
+    {
+      "turn": 21,
+      "speaker": "Jenny",
+      "text": "You've got the hang of it now. You know you're qualified",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": true
+      },
+      "move_type": "confidence_reinforcement",
+      "evidence_anchor": "Capability validation",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.process_check_in", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.process_comparison"]
+    },
+    {
+      "turn": 22,
+      "speaker": "Jenny",
+      "text": "UC auto-filter by GPA for CS majors. Yield protection: less competitive schools might reject. Essay reading: only small portion",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "admissions_reality_check",
+      "evidence_anchor": "System transparency",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.uc_filtering_reality", "$.hidden_techniques_discovered.the_yield_protection_awareness"]
+    },
+    {
+      "turn": 23,
+      "speaker": "Jenny",
+      "text": "UC Riverside might reject you. They know you'll get into better school",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "yield_protection_explanation",
+      "evidence_anchor": "Counterintuitive admissions logic",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.yield_protection_honesty"]
+    },
+    {
+      "turn": 24,
+      "speaker": "Jenny",
+      "text": "If accepted to Stanford, scale down less passionate schools. Still apply CMU, Penn, top schools. Maybe cut University of Chicago",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "contingency_planning",
+      "evidence_anchor": "Post-decision strategy",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.post_stanford_strategy"]
+    },
+    {
+      "turn": 25,
+      "speaker": "Huda",
+      "text": "Summer programs were harder - no experience. Now I've got the hang of it",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "growth_recognition",
+      "evidence_anchor": "Student sees own progress",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.process_comparison"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "Can you walk me through... (exploration invitation)",
+      "Tell me more (curiosity engagement)",
+      "That's interesting (validation and probe)",
+      "Does that make sense? (comprehension check)",
+      "Let me find an example (resource provision)",
+      "Can you say more? (depth seeking)",
+      "I think that's perfect (decisive validation)",
+      "What do you think? (student agency)",
+      "Yay congratulations! (genuine celebration)",
+      "How do you feel? (emotional check-in)",
+      "That's what MIT wants (strategic insight)",
+      "It'll be fine (reassurance)"
+    ],
+    "counts": {
+      "warmth": 18,
+      "normalization": 12,
+      "future_pacing": 3,
+      "permissioning": 5,
+      "celebration": 6,
+      "specificity": 89,
+      "identity_reinforcement": 4,
+      "escalation_deescalation": 0,
+      "trust_microacts": 15
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "Skills apply concepts, creativity synthesizes new ideas - framework clarifies confusion about storytelling as skill vs creativity",
+        "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.creativity_confusion"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "That's what MIT wants - vague prompts for outside the box thinking - difficulty validated as feature not bug",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.mit_difficulty_validation"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "Yay congratulations! How do you feel? - genuine shared excitement for UT Austin submission milestone",
+        "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.submission_celebration"]
+      },
+      {
+        "cue": "identity_reinforcement",
+        "quote": "You've got the hang of it now. You know you're qualified - capability validation during anxious moment",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.process_comparison"]
+      },
+      {
+        "cue": "celebration",
+        "quote": "6 colleges submitted on Common App - milestone marked with immediate positive reinforcement",
+        "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.submission_celebration"]
+      }
+    ],
+    "confidence": 0.97
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "creativity_conceptual_confusion": "Student can't distinguish skill (interviewing) from creativity (storytelling decisions)",
+      "essay_focus_weakness": "Initially planned 3 activities, recognized pattern that single focus works better",
+      "hook_authenticity_struggle": "Grandma story felt inauthentic, pivoted to playground storytelling",
+      "mit_prompt_difficulty": "Vague prompts feel harder than other schools - more approaches possible"
+    },
+    "strategic": {
+      "creativity_framework_development": [
+        "Skills: Apply concepts across situations",
+        "Creativity: Synthesize new ideas and relationships",
+        "Storytelling creativity: Not relaying facts but shaping perception",
+        "Key decisions: What music, elements, emphasis",
+        "Magic space: Interview → story transformation"
+      ],
+      "folklift_positioning": [
+        "Matches UC values: community service focus",
+        "More projects: broader impact demonstrable",
+        "Very creative endeavor: question differentiation",
+        "Single activity depth: better than breadth"
+      ],
+      "mit_essay_mapping": [
+        "Pleasure activity: teaching ELD students",
+        "Collaboration: J-Camp group reporting project",
+        "Unexpected: game development in rural town as woman",
+        "Challenge: $20 electricity essay reused",
+        "Strategic diversity: different character aspects shown"
+      ],
+      "uc_filtering_reality": [
+        "Auto-filter by GPA for CS majors",
+        "Yield protection: lower UCs reject high achievers",
+        "Essay reading: only small portion actually read",
+        "Strategic implication: quality matters less than feared"
+      ]
+    },
+    "tactical": {
+      "essay_structure_creation": [
+        "P1: Hook - arts/crafts pickup, questions arise",
+        "P2: Folklift development, question style evolution",
+        "P3: Why gazette format, key editorial decisions",
+        "P4: Explicit creativity signposting: 'To me, creativity is...'",
+        "P5: Future vision for storytelling evolution"
+      ],
+      "creativity_signposting": [
+        "Be explicit about creativity definition",
+        "Example placement: 'to me, creativity is...'",
+        "Location: Paragraph 4 after examples",
+        "Purpose: Clear connection to prompt requirements"
+      ],
+      "question_crafting_focus": [
+        "Different businesses need different approaches",
+        "Food: family recipes, cultural significance",
+        "Clothing: manufacturing process, design choices",
+        "Creativity element: matching questions to business type"
+      ],
+      "mit_unexpected_framing": [
+        "Rural context: game development uncommon path",
+        "Gender angle: few women in gaming field",
+        "Achievement: becoming developer unexpected",
+        "Formula: common achievement + unusual context = unexpected"
+      ]
+    },
+    "relationship": {
+      "submission_celebration": [
+        "UT Austin submitted during session",
+        "Immediate: Yay congratulations!",
+        "Emotional check: How do you feel?",
+        "Student response: Feel good now",
+        "Psychological boost: real-time progress"
+      ],
+      "process_check_in": [
+        "How has entire process felt so far?",
+        "Student: definitely ramping up",
+        "Anxiety acknowledged: Stanford + finals overlap",
+        "Reassurance: You've got the hang of it",
+        "Validation: You know you're qualified"
+      ],
+      "patience_with_confusion": [
+        "Student: still confused on how to write",
+        "Jenny: Let me find example essays",
+        "Collaborative exploration: working through together",
+        "Resource provision: College Essay Guy examples",
+        "Learning from patterns: single activity focus"
+      ],
+      "scheduling_flexibility": [
+        "Next meeting: Monday 8pm",
+        "Multiple time options offered",
+        "Afternoon/evening choices",
+        "Student preference respected"
+      ]
+    },
+    "systems": {
+      "application_portfolio_status": "Submitted: 6 Common App (UT Austin today), 2 CSU (SJSU, Cal Poly SLO) = 8+ total | In progress: UC essays (due Nov 30), MIT brainstorming, UPenn next priority | Timeline: Stanford decision in 3 weeks, finals overlap",
+      "uc_activity_management": "Total slots: 20 activities and awards | Current count: 16-17 planned | Separation: MHT jobs and content creation split | Ordering: By time spent, honors at end",
+      "mit_essay_ecosystem": "Major essay: 100 words comparative media studies | Short responses: pleasure (teaching), collaboration (J-Camp), unexpected (game dev), challenge ($20) | Family info: Low income documentation"
+    },
+    "outcomes_targets": {
+      "immediate": "UT Austin submitted (6th Common App), UC creative essay structured with Folklift focus, MIT essay topics mapped",
+      "application": "Single activity depth strategy established, creativity vs skill clarified, unexpected achievement framed through context",
+      "narrative_victories": "Submission momentum psychology, yield protection reality understood, post-Stanford contingency plan created"
+    },
+    "provenance": {
+      "tactical.creativity_signposting": ["$.intelligence_layers_extracted.3_tactical_intelligence.creativity_signposting", "$.hidden_techniques_discovered.the_explicit_signposting"],
+      "strategic.creativity_framework_development": ["$.intelligence_layers_extracted.2_strategic_intelligence.creativity_framework_development", "$.hidden_techniques_discovered.the_creativity_definition_process"],
+      "tactical.mit_unexpected_framing": ["$.intelligence_layers_extracted.3_tactical_intelligence.mit_unexpected_framing", "$.hidden_techniques_discovered.the_mit_unexpected_formula"],
+      "relationship.submission_celebration": ["$.intelligence_layers_extracted.4_relationship_intelligence.submission_celebration", "$.hidden_techniques_discovered.the_submission_momentum"]
+    },
+    "confidence": 0.97
+  },
+
+  "training_examples": [
+    {
+      "dataset": "CreativityFramework|SkillVsCreativityDistinction",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students understand the difference between skill and creativity for UC essays."},
+        {"role": "user", "content": "I'm confused about whether storytelling is a skill or creativity. How do I write about this for my UC creative essay without it sounding like just a skill?"},
+        {"role": "assistant", "content": "Great question - let me clarify the distinction. Skills are about applying concepts across different situations. In storytelling, the skill is conducting interviews, gathering information, using recording equipment. But creativity is synthesizing new ideas and relationships that didn't exist before. The CREATIVITY in storytelling happens in the transformation - the decisions you make between the interview and the final story. What music do you choose? Which elements do you emphasize? How do you structure the narrative so different audiences connect with it? You're not just relaying facts; you're shaping how people perceive and feel about the story. That's the creative magic - finding authentic AND inspiring ways to tell stories. For your essay, focus on those creative decisions: Why did you choose gazette format over video documentary? How do you know what questions will unlock inspiring answers from business owners? How do you adapt your approach for a food business versus a clothing business? Those decisions - matching your method to your subject - that's creativity."}
+      ],
+      "labels": ["creativity_definition", "skill_vs_creativity", "storytelling_framework", "decision_emphasis"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.creativity_framework_development", "$.hidden_techniques_discovered.the_creativity_definition_process"]
+    },
+    {
+      "dataset": "SingleActivityDepth|UCEssayFocus",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who guides students to focus UC essays on single activities for maximum impact."},
+        {"role": "user", "content": "I want to write about three creative activities - Folklift storytelling, J-Camp journalism, and filmmaking. But I looked at examples and they all focus on one activity. Should I narrow it down?"},
+        {"role": "assistant", "content": "Yes, definitely narrow to one activity - and Folklift is your strongest choice. Here's why: UC readers spend limited time on each essay, so depth beats breadth every time. With one activity, you can show the full creative arc - from initial inspiration to execution to impact. All the successful examples focus on single activities because it lets you demonstrate creativity's full dimension rather than surface-level mentions. Folklift is perfect because it aligns with UC values (community service), has multiple projects to discuss (broader impact), and showcases clear creative decisions. Structure it this way: Start with the origin moment (picking up arts/crafts, asking questions that sparked the idea). Show your creative evolution (developing different questioning styles for different businesses, choosing gazette format, making editorial decisions). Be explicit in paragraph 4: 'To me, creativity is finding ways to tell stories that are both authentic and inspiring.' End with your vision for Folklift's future. This focused approach lets you go deep on creative process, which is what they want to see."}
+      ],
+      "labels": ["single_activity_depth", "uc_strategy", "folklift_positioning", "structure_guidance"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.folklift_positioning", "$.hidden_techniques_discovered.the_single_activity_depth"]
+    },
+    {
+      "dataset": "MITUnexpectedFormula|ContextMakesExtraordinary",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students frame ordinary achievements as unexpected through context."},
+        {"role": "user", "content": "MIT asks what unexpected thing I've achieved in my educational journey, but I haven't done anything exotic like study abroad or take a gap year. I just got into game development. Is that even unexpected?"},
+        {"role": "assistant", "content": "That's actually perfect for MIT! 'Unexpected' doesn't mean exotic - it means achieving something that goes against what was expected given YOUR context. You becoming a game developer IS unexpected for multiple reasons: First, you're from a rural town where game development isn't a common path and resources don't exist. Second, you're a woman entering a field with very few women. Third, in a world of software engineers, fewer people pursue game development specifically. Frame it this way: 'In my rural town where most students pursue medicine or traditional STEM paths, and where game development resources and mentors simply don't exist, I unexpectedly became a game developer.' The formula is: common achievement + unusual context = unexpected. MIT wants to see that you forge your own path despite environmental expectations. Your achievement is unexpected precisely because of WHO you are and WHERE you're from. That's what makes you interesting - not exotic experiences, but ordinary courage in unusual circumstances."}
+      ],
+      "labels": ["mit_unexpected", "context_formula", "rural_positioning", "achievement_framing"],
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.mit_unexpected_framing", "$.hidden_techniques_discovered.the_mit_unexpected_formula"]
+    },
+    {
+      "dataset": "ExplicitSignposting|CreativityDefinition",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches explicit signposting to connect essays to prompts clearly."},
+        {"role": "user", "content": "I'm writing about my storytelling work for the UC creativity essay. I've described what I do, but how do I make sure they understand this IS creativity and not just a skill?"},
+        {"role": "assistant", "content": "Be explicit about it - don't assume they'll connect the dots. In paragraph 4, after you've shown your creative process through examples, directly state your definition: 'To me, creativity is finding ways to tell stories that are both authentic to the subjects AND inspiring to diverse audiences.' This explicit signposting serves multiple purposes: It shows self-awareness about what creativity means, it directly addresses the prompt, and it prevents any ambiguity about whether you're describing a skill or creative pursuit. The pattern is: Show examples first (paragraphs 1-3), then explicitly define and connect to the prompt (paragraph 4), then apply forward (paragraph 5). Admissions readers process hundreds of essays - making your connection to the prompt crystal clear helps them see exactly what you want them to see. Don't be subtle when the prompt asks for something specific. State it directly."}
+      ],
+      "labels": ["explicit_signposting", "creativity_definition", "prompt_connection", "essay_structure"],
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.creativity_signposting", "$.hidden_techniques_discovered.the_explicit_signposting"]
+    },
+    {
+      "dataset": "SubmissionMomentum|PsychologicalBoost",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses real-time submissions during sessions to build psychological momentum."},
+        {"role": "user", "content": "I'm ready to submit UT Austin. Should I wait until after our session or do it now while we're meeting?"},
+        {"role": "assistant", "content": "Let's submit it right now during our session! There's psychological power in hitting submit while we're together. Go ahead - I'll wait. [Student submits] Yay congratulations! How do you feel? This is your 6th Common App school submitted. That momentum you're feeling right now - that's real. Submitting during our session serves multiple purposes: immediate celebration reinforcement, shared milestone marking, and psychological boost for the next applications. You can carry this 'feel good' energy into working on your UC essays and MIT applications. Each submission builds confidence for the next one. You've now proven to yourself six times that you CAN complete and submit strong applications. That self-efficacy matters as much as the application quality itself. So yes, always submit during sessions when possible - it transforms submissions from solitary anxious moments into celebrated milestones we share together."}
+      ],
+      "labels": ["submission_psychology", "momentum_building", "celebration_timing", "confidence_reinforcement"],
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.submission_celebration", "$.hidden_techniques_discovered.the_submission_momentum"]
+    },
+    {
+      "dataset": "YieldProtection|AdmissionsReality",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who explains counterintuitive admissions realities like yield protection."},
+        {"role": "user", "content": "I'm applying to UC Riverside as a safety school with my high GPA and test scores. I should definitely get in, right?"},
+        {"role": "assistant", "content": "Actually, you might get rejected - and here's why that's not a bad sign. It's called yield protection. UC Riverside knows that with your stats, you'll likely get into Berkeley or UCLA. If they admit you, you probably won't attend, which hurts their yield statistics (percentage of admitted students who enroll). So they might reject you even though you're qualified, because they know you're using them as a safety. This is why 'safety schools' aren't always safe for high-achieving students. Also understand UC realities: For competitive CS majors, they auto-filter by GPA. Only a small portion of essays actually get read thoroughly. Your perfect essay matters less than you think - the numbers do most of the work. This doesn't mean write carelessly, but it does mean you can relax a bit. Focus your energy on schools you actually want to attend. If UC Riverside rejects you while Berkeley accepts you, that's yield protection in action - evidence you were TOO qualified, not under-qualified."}
+      ],
+      "labels": ["yield_protection", "admissions_reality", "safety_school_myth", "strategic_awareness"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.uc_filtering_reality", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.yield_protection_honesty", "$.hidden_techniques_discovered.the_yield_protection_awareness"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Creativity Framework - Skill vs Synthesis Distinction",
+      "summary": "Skills apply concepts → Creativity synthesizes new ideas → Interview is skill, transformation is creativity → Key decisions: music, elements, emphasis → Magic space between interview and story → Authentic + inspiring ways",
+      "tags": ["creativity_definition", "skill_distinction", "storytelling_framework", "P5-SENIOR"],
+      "evidence_excerpt": "Skills apply concepts across situations. Creativity synthesizes new relationships. Not just telling story but changing into something valuable - what music, elements, emphasis shapes perception",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.creativity_framework_development", "$.hidden_techniques_discovered.the_creativity_definition_process"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Single Activity Depth Strategy - UC Essay Focus",
+      "summary": "Multiple activities planned → Example essays show single focus → Narrow to strongest activity → Depth beats breadth → Full creative arc demonstrable → Folklift chosen for UC values alignment",
+      "tags": ["single_activity_depth", "uc_strategy", "focus_technique", "P5-SENIOR"],
+      "evidence_excerpt": "All 3 examples focus on single activity → Mentioning all 3 might be detrimental → Narrow to just Folklift → Matches UC values, more projects, very creative → Depth exploration possible",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.folklift_positioning", "$.hidden_techniques_discovered.the_single_activity_depth"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "MIT Unexpected Formula - Context Makes Extraordinary",
+      "summary": "Common achievement + unusual context = unexpected → Rural town + game development = unexpected → Woman + gaming field = unexpected → Formula: ordinary courage in unusual circumstances → Environment defies expectations",
+      "tags": ["mit_unexpected", "context_formula", "achievement_framing", "P5-SENIOR"],
+      "evidence_excerpt": "Rural context: not many pursue game development → Gender: few women in field → Becoming game developer unexpected given environment → Different from expected educational path",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.mit_unexpected_framing", "$.hidden_techniques_discovered.the_mit_unexpected_formula"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Submission Momentum Psychology - Real-Time Celebration",
+      "summary": "Submit during session not after → Immediate celebration reinforcement → Shared milestone marking → Psychological boost for next apps → 6th Common App submitted → Feel good energy carries forward",
+      "tags": ["submission_psychology", "momentum_building", "celebration_timing", "P5-SENIOR"],
+      "evidence_excerpt": "UT Austin submitted during session → Yay congratulations! How do you feel? → Feel good now → Psychological boost builds confidence for remaining applications",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.submission_celebration", "$.hidden_techniques_discovered.the_submission_momentum"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal identifiers", "Generalized geographic specifics", "Protected student identity", "Maintained authentic narrative elements"]
+  },
+
+  "scoring": {
+    "empathy": 0.96,
+    "clarity": 0.98,
+    "actionability": 0.97,
+    "proofability": 0.97
+  },
+
+  "fuzzy_map": {
+    "specificity": ["skills_apply_concepts_creativity_synthesizes", "6_common_app_schools_submitted", "folklift_single_focus", "rural_town_game_development", "question_differentiation_food_vs_clothing", "auto_filter_by_gpa"],
+    "normalization": ["thats_what_mit_wants", "yield_protection_might_reject", "prompts_are_vague"],
+    "warmth": ["yay_congratulations", "tell_me_more", "let_me_find_examples"],
+    "permissioning": ["what_do_you_think", "can_you_say_more", "post_stanford_strategy_flexible"],
+    "identity_reinforcement": ["youve_got_the_hang_of_it", "you_know_youre_qualified"],
+    "celebration": ["6_colleges_submitted", "submission_milestone", "feel_good_now"],
+    "future_pacing": ["post_stanford_contingency", "scale_down_less_passionate_schools"],
+    "trust_microacts": ["collaborative_structure_building", "patience_with_confusion", "example_provision", "real_time_submission"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "question_crafting_differentiation",
+      "value": "Different questions for food (family recipes) vs clothing (manufacturing) businesses - creativity through adaptation",
+      "reason": "Specific tactical technique for Folklift not fully captured in tactical intelligence"
+    },
+    {
+      "key": "college_essay_guy_resource",
+      "value": "External resource deployed during session - essays 5, 6, 7 examined for single activity pattern",
+      "reason": "Resource deployment method partially in multi-channel but specific example notable"
+    },
+    {
+      "key": "honors_program_skip",
+      "value": "UT Austin honors program intentionally skipped as non-essential during submission",
+      "reason": "Strategic prioritization decision not in systems intelligence"
+    },
+    {
+      "key": "gazette_format_choice",
+      "value": "Why gazette format over documentary - structural creativity decision for Folklift",
+      "reason": "Format choice rationale partially in essay structure but specific reasoning notable"
+    },
+    {
+      "key": "summer_vs_college_difficulty",
+      "value": "Summer programs harder (no experience) → college apps easier (got the hang) - growth trajectory",
+      "reason": "Longitudinal growth comparison partially in relationship but specific contrast notable"
+    }
+  ],
+
+  "missing_sections": []
+}

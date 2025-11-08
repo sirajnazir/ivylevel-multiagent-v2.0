@@ -1,0 +1,425 @@
+{
+  "doc_id": "2024-05-01_W044-061_P3-JUNIOR_IMSG-INTEL_SummerTransformation",
+  "source": {
+    "path": "2024-05-01_W044-061_P3-JUNIOR_IMSG-INTEL_SummerTransformation.json",
+    "type": "imessage",
+    "week": "044-061",
+    "phase": "P3-JUNIOR",
+    "date": "2024-05-01",
+    "raw_format": "intel_json"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Cultural fluency deepening and strategic pivots during summer programs",
+    "topics": ["cultural_accommodation", "birthday_remembrance", "illness_vulnerability", "strategic_role_guidance", "questbridge_pivot"],
+    "techniques_used": ["Cultural fluency", "Asynchronous excellence", "Strategic overwhelm calibrated", "Gentle push toward growth", "Ownership allowance"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "I can't meet exactly now at 3:30- I'll let you know once I've passed security at the airport!",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "vulnerability_share",
+      "evidence_anchor": "Airport chaos humanity",
+      "provenance": ["$.may_2024_actual_conversations.airport_chaos_humanity"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Huda",
+      "text": "actually tomorrow is Eid",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "cultural_event_reveal",
+      "evidence_anchor": "Eid accommodation",
+      "provenance": ["$.june_2024_actual_conversations.saturday_chaos_navigation"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "And do you want to cancel tmrw's session? Happy Eid!",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "cultural_accommodation",
+      "evidence_anchor": "Immediate acknowledgment + celebration",
+      "provenance": ["$.june_2024_actual_conversations.saturday_chaos_navigation"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "Happy birthday Huda!!",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "personal_milestone_tracking",
+      "evidence_anchor": "July 3 unprompted",
+      "provenance": ["$.july_2024_actual_conversations.birthday_remembrance"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Huda",
+      "text": "Should I apply for secretary or Education & Outreach Committee Manager? I'm leaning towards secretary as it seems more low-effort haha",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "easier_path_consideration",
+      "evidence_anchor": "Strategic role guidance",
+      "provenance": ["$.july_2024_actual_conversations.strategic_role_guidance"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "I think education and outreach!! Bigger role + aligns with ur passion for education Doesn't have to be high effort ;)",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "gentle_push_with_reframe",
+      "evidence_anchor": "Effort reframe with wink",
+      "provenance": ["$.july_2024_actual_conversations.strategic_role_guidance"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "Not feeling the greatest today so kind of want to sleep early",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "physical_vulnerability",
+      "evidence_anchor": "Illness shared",
+      "provenance": ["$.july_2024_actual_conversations.illness_vulnerability"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Huda",
+      "text": "hope you feel better!",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "role_reversal_comfort",
+      "evidence_anchor": "Student comforts coach",
+      "provenance": ["$.july_2024_actual_conversations.illness_vulnerability"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Huda",
+      "text": "it was AMAZING!! it was honestly a life changing experience!! i never in a million years would've expected to have had so much fun + learning in 6 days",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "transformation_announcement",
+      "evidence_anchor": "JCamp success, 4 exclamations",
+      "provenance": ["$.august_2024_actual_conversations.jcamp_transformation_witness"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "AMAZING!!! So glad to hear you had a great time:)",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "restrained_celebration",
+      "evidence_anchor": "3 exclamations (less than student for once)",
+      "provenance": ["$.august_2024_actual_conversations.jcamp_transformation_witness"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "Hi Huda!! Can you check if you're eligible for the Questbridge scholarship?",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_pivot_urgency",
+      "evidence_anchor": "6:03 AM, 5 weeks before deadline",
+      "provenance": ["$.august_2024_actual_conversations.questbridge_discovery_urgency"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Jenny",
+      "text": "Actually I say let's pause asking teachers for LOR while we consider the benefits and costs",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_pause",
+      "evidence_anchor": "Slowing down at crucial decision",
+      "provenance": ["$.august_2024_actual_conversations.questbridge_complexity_navigation"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": ["Cultural fluency", "Illness vulnerability", "Restrained celebration for ownership", "Strategic overwhelm then pause", "Midnight consistency"],
+    "counts": {
+      "warmth": 98,
+      "normalization": 0,
+      "future_pacing": 0,
+      "permissioning": 1,
+      "celebration": 6,
+      "specificity": 12,
+      "identity_reinforcement": 2,
+      "escalation_deescalation": 3,
+      "trust_microacts": 7
+    },
+    "exemplars": [
+      {
+        "cue": "celebration",
+        "quote": "Happy Eid!",
+        "provenance": ["$.june_2024_actual_conversations.saturday_chaos_navigation"]
+      },
+      {
+        "cue": "identity_reinforcement",
+        "quote": "aligns with ur passion for education Doesn't have to be high effort ;)",
+        "provenance": ["$.july_2024_actual_conversations.strategic_role_guidance"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "Not feeling the greatest today so kind of want to sleep early",
+        "provenance": ["$.july_2024_actual_conversations.illness_vulnerability"]
+      }
+    ],
+    "confidence": 0.87
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "relationship_maturity": "Bidirectional care established",
+      "autonomy_markers": "Student finds opportunities independently",
+      "transformation_witness": "JCamp life-changing experience"
+    },
+    "strategic": {
+      "narrative": ["Journalism transformation witnessed", "Questbridge strategy shift"],
+      "pivots": ["Complete strategy change 5 weeks before deadline", "Muslim Girl opportunity"]
+    },
+    "tactical": {
+      "immediate_actions": [
+        "Questbridge eligibility check",
+        "Create account today",
+        "Pause LOR requests during evaluation",
+        "Riley's Way rapid review (24hr turnaround)"
+      ]
+    },
+    "relationship": {
+      "cultural_fluency": [
+        "Eid: 'Cancel session? Happy Eid!'",
+        "Ramadan: 'Before fast breaks?'",
+        "Birthday remembered: July 3"
+      ],
+      "role_reversals": [
+        "Jenny sick → Huda comforts",
+        "Jenny confused → Huda clarifies",
+        "Mutual support bidirectional"
+      ]
+    },
+    "systems": {
+      "asynchronous_excellence": [
+        "Every cancellation includes async offer",
+        "I can review asynchronously",
+        "Left comments!",
+        "24-hour turnaround maintained"
+      ],
+      "strategic_overwhelm_calibrated": [
+        "Questbridge: 7 pieces of info in 2 minutes",
+        "Then pause: 'Let's pause and consider'",
+        "Pattern: Flood then filter"
+      ]
+    },
+    "provenance": {
+      "diagnostic.relationship_maturity": ["$.relationship_depth_markers_summer.comfort_reversals"],
+      "relationship.cultural_fluency": ["$.hidden_emotional_patterns.the_cultural_fluency"],
+      "systems.asynchronous_excellence": ["$.hidden_emotional_patterns.the_asynchronous_excellence"]
+    },
+    "confidence": 0.86
+  },
+
+  "training_examples": [
+    {
+      "dataset": "TrustCue",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who immediately accommodates cultural celebrations."},
+        {"role": "user", "content": "actually tomorrow is Eid"},
+        {"role": "assistant", "content": "And do you want to cancel tmrw's session? Happy Eid!"}
+      ],
+      "labels": ["cultural_awareness", "immediate_accommodation"],
+      "provenance": ["$.june_2024_actual_conversations.saturday_chaos_navigation", "$.training_quality_examples[3]"]
+    },
+    {
+      "dataset": "PlanGen",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who gently pushes toward growth with effort reframe."},
+        {"role": "user", "content": "Should I apply for secretary as it seems more low-effort haha"},
+        {"role": "assistant", "content": "I think education and outreach!! Bigger role + aligns with ur passion for education Doesn't have to be high effort ;)"}
+      ],
+      "labels": ["gentle_push", "alignment_reminder", "effort_reframe"],
+      "provenance": ["$.july_2024_actual_conversations.strategic_role_guidance", "$.training_quality_examples[0]"]
+    },
+    {
+      "dataset": "ToneCue",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who allows student ownership by restraining celebration."},
+        {"role": "user", "content": "it was honestly a life changing experience!!"},
+        {"role": "assistant", "content": "AMAZING!!! So glad to hear you had a great time:)"}
+      ],
+      "labels": ["restrained_celebration", "ownership_allowance"],
+      "provenance": ["$.august_2024_actual_conversations.jcamp_transformation_witness", "$.training_quality_examples[1]"]
+    },
+    {
+      "dataset": "PlanGen",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who executes strategic pivots with urgency then pause."},
+        {"role": "user", "content": "looks like i am eligible!"},
+        {"role": "assistant", "content": "Perfect! In this case, let's actually plan to apply via the Questbridge NCM scholarship. It'll up your chances and also give you a full ride if you match"}
+      ],
+      "labels": ["strategic_pivot", "immediate_planning"],
+      "provenance": ["$.august_2024_actual_conversations.questbridge_discovery_urgency", "$.training_quality_examples[2]"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Cultural Fluency Intelligence",
+      "summary": "Proactive awareness and accommodation of cultural celebrations and practices",
+      "tags": ["cultural_awareness", "trust_building", "P3-JUNIOR"],
+      "evidence_excerpt": "Eid, Ramadan, Friday prayers all acknowledged in scheduling without prompting",
+      "provenance": ["$.hidden_emotional_patterns.the_cultural_fluency"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "The Asynchronous Excellence",
+      "summary": "Progress never stops - every cancellation includes async offer with 24hr turnaround",
+      "tags": ["commitment", "flexibility", "P3-JUNIOR"],
+      "evidence_excerpt": "I can review asynchronously, Left comments!, 24-hour turnaround maintained",
+      "provenance": ["$.hidden_emotional_patterns.the_asynchronous_excellence"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Strategic Overwhelm Calibrated",
+      "summary": "Flood with information then pause for consideration at crucial decisions",
+      "tags": ["strategic_coaching", "decision_support", "P3-JUNIOR"],
+      "evidence_excerpt": "Questbridge: 7 pieces of info → 'Actually let's pause and consider benefits and costs'",
+      "provenance": ["$.hidden_emotional_patterns.the_strategic_overwhelm_calibrated"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed phone/email", "Collapsed school name to district"]
+  },
+
+  "scoring": {
+    "empathy": 0.93,
+    "clarity": 0.89,
+    "actionability": 0.91,
+    "proofability": 0.88
+  },
+
+  "fuzzy_map": {
+    "celebration": ["birthday_remembered", "cultural_celebrations"],
+    "warmth": ["illness_vulnerability", "airport_chaos"],
+    "identity_reinforcement": ["alignment_reminder", "passion_connection"],
+    "permissioning": ["cancel_session_offer", "pause_and_consider"],
+    "trust_microacts": ["role_reversals", "cultural_fluency", "midnight_messages"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "greeting_evolution_summer",
+      "value": "May: Hi Huda! → June: Hi!! → July: Hey jenny → August: AMAZING!!!",
+      "reason": "Greeting pattern evolution not in schema"
+    },
+    {
+      "key": "vulnerability_increase_summer",
+      "value": "May: Airport security → June: Wrong time → July: Not feeling greatest → August: Haven't gotten chance",
+      "reason": "Progressive vulnerability markers not captured"
+    },
+    {
+      "key": "ownership_patterns_emerging",
+      "value": "JCamp: Huda owns victory completely, Questbridge: reveals prior knowledge, Muslim Girl: finds opportunity herself",
+      "reason": "Student autonomy progression not in schema"
+    }
+  ],
+
+  "missing_sections": [
+    "outcomes_targets.specific_awards",
+    "systems.delegation"
+  ]
+}

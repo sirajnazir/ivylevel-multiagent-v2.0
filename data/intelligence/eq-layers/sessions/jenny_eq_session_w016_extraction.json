@@ -1,0 +1,520 @@
+{
+  "doc_id": "2023-10-15_W016_P2-BUILDING_TRANS-INTEL_SATSandwichMethod",
+  "source": {
+    "path": "2023-10-15_W016_P2-BUILDING_TRANS-INTEL_SatReadingStrategyDeepDive.json",
+    "type": "session_transcript",
+    "week": "016",
+    "phase": "P2-BUILDING",
+    "date": "2023-10-05",
+    "raw_format": "intel_json",
+    "duration": "~41 minutes"
+  },
+
+  "conversation_summary": {
+    "one_liner": "SAT reading breakthrough with sandwich method for paired passages, mindset as performance driver, evidence hunting protocol",
+    "topics": ["sat_reading_strategy", "paired_passages", "mindset_optimization", "evidence_based_answering", "time_management"],
+    "techniques_used": ["Sandwich method", "Evidence hunting protocol", "Mindset as performance driver", "Process of elimination teaching", "Zone focus"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "How is you? Give me that breakdown like? Which might be? Is that? What is that between them?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "rapid_diagnostic_assessment",
+      "evidence_anchor": "Immediate score breakdown request",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.rapid_assessment"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Huda",
+      "text": "I took like a bunch of practice tests. And I was actually able to get 1490 like, 2 times",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "achievement_announcement",
+      "evidence_anchor": "720 reading, 770 math",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.progress_calibration"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "That's been a huge jump in the math since we last talk",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "pattern_recognition_celebration",
+      "evidence_anchor": "Math improvement highlighted",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.celebration_calibration"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Huda",
+      "text": "the language is kinda like throws me off... especially for the ones where there's like 2 passages like in one",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "weakness_identification",
+      "evidence_anchor": "Paired passage confusion",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.root_cause_analysis"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "I feel like a lot of your performance that I've noticed has to do with your mindset",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "root_cause_diagnosis",
+      "evidence_anchor": "Focus determines performance",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.root_cause_analysis", "$.hidden_techniques_discovered.mindset_as_performance_driver"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "treat every single section, every single problem as its own individual battle... You should treat every single question as if it were the only one that mattered",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "mindset_engineering",
+      "evidence_anchor": "Zone focus philosophy",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.mindset_engineering"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "First only read the first passage, then answer the questions that pertain to the first passage. I'll usually be 3 to 4, sometimes 5, and then read the second passage",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "sandwich_method_teaching",
+      "evidence_anchor": "Paired passage protocol",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.paired_passage_protocol", "$.hidden_techniques_discovered.the_sandwich_method"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Jenny",
+      "text": "every single question like you should have a direct correspondence to the passage about where it talks about whatever the topic is",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "evidence_hunting_instruction",
+      "evidence_anchor": "Find specific line for every answer",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.evidence_finding_technique", "$.hidden_techniques_discovered.evidence_hunting_protocol"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Jenny",
+      "text": "10 to 12 min per passage. Physical watch or desk timer - no smart watches",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "time_management_protocol",
+      "evidence_anchor": "Timer specifications",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.time_management"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "See? That wasn't so painful. Right? Like you did that",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": true
+      },
+      "move_type": "immediate_competence_validation",
+      "evidence_anchor": "All paired passage questions correct",
+      "provenance": ["$.intelligence_layers_extracted.7_outcome_intelligence.confidence_building"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "Give me 1 s. Let me just reconnect my earpods. I'm getting a little bit of lag. It's on my end",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "technical_vulnerability",
+      "evidence_anchor": "Normalizes imperfection",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.technical_vulnerability", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.technical_imperfection"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Jenny",
+      "text": "would you share your screen? And just like taking to the test number most recent tests",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "methodology_shift_to_practice",
+      "evidence_anchor": "From explanation to hands-on",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.real_time_methodology_shift"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Jenny",
+      "text": "I think, going off of that framework of kind of like a sandwich",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "memorable_mental_model",
+      "evidence_anchor": "Sandwich metaphor creation",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.process_refinement", "$.hidden_techniques_discovered.the_sandwich_method"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Jenny",
+      "text": "if you have other questions, you can text me. And like, I'll respond later",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "asynchronous_support_offer",
+      "evidence_anchor": "Post-session availability",
+      "provenance": ["$.intelligence_layers_extracted.8_multi_channel_intelligence.follow_up_support"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": ["Give me 1 s", "That's really interesting, because...", "Does that make sense?", "Cool, awesome", "Let's look at...", "Why don't we...", "Exactly"],
+    "counts": {
+      "warmth": 14,
+      "normalization": 7,
+      "future_pacing": 3,
+      "permissioning": 6,
+      "celebration": 9,
+      "specificity": 38,
+      "identity_reinforcement": 4,
+      "escalation_deescalation": 2,
+      "trust_microacts": 9
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "First only read passage 1, answer its 3-4 questions, then read passage 2",
+        "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.paired_passage_protocol"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "Give me 1 s. Let me reconnect my earpods. I'm getting lag on my end",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.technical_imperfection"]
+      },
+      {
+        "cue": "celebration",
+        "quote": "That's really good to hear. I'm really happy about your math progress - huge jump",
+        "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.celebration_calibration"]
+      },
+      {
+        "cue": "identity_reinforcement",
+        "quote": "See? That wasn't so painful. Right? Like you did that",
+        "provenance": ["$.intelligence_layers_extracted.7_outcome_intelligence.confidence_building"]
+      }
+    ],
+    "confidence": 0.95
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "score_achievement": "1490 SAT achieved twice (720 R, 770 M)",
+      "math_transformation": "Unknown baseline to 770 = huge improvement",
+      "reading_weakness": "Historical language, paired passages confusing",
+      "root_cause": "Mindset and focus area determine performance",
+      "calculator_discovery": "Programs/apps on calculator = immense math improvement"
+    },
+    "strategic": {
+      "narrative": ["Every question is individual battle", "Mindset drives performance", "Evidence-based answering required"],
+      "pivots": ["Math focus → Balanced approach", "Explanation → Hands-on practice"]
+    },
+    "tactical": {
+      "immediate_actions": [
+        "Implement sandwich method for all paired passages",
+        "Find direct textual evidence for every answer",
+        "Practice with physical timer (10-12 min per passage)",
+        "Treat each question with zone focus",
+        "Screen share for collaborative practice"
+      ],
+      "sandwich_method_steps": [
+        "1. Read title for context",
+        "2. Read passage 1 only",
+        "3. Answer questions 1-4 (passage 1 specific)",
+        "4. Read passage 2",
+        "5. Answer passage 2 questions",
+        "6. Answer relationship questions"
+      ],
+      "evidence_protocol": "Every answer must correspond to specific paragraph or sentence"
+    },
+    "relationship": {
+      "technical_humanization": [
+        "Admits lag, needs to reconnect earpods",
+        "Makes technical imperfection normal",
+        "Has time constraints ('need to go in a couple minutes')"
+      ],
+      "celebration_specificity": [
+        "Huge jump in math acknowledged",
+        "Immediate validation after correct answers",
+        "Progress calibration (baseline to current)"
+      ],
+      "collaborative_learning": [
+        "'Let's look at questions together'",
+        "'We can walk through'",
+        "Student shares screen for agency"
+      ]
+    },
+    "systems": {
+      "sandwich_method": "Passage 1 → its questions → Passage 2 → its questions → relationship = prevents confusion",
+      "evidence_hunting_protocol": "Direct textual correspondence required for every answer",
+      "mindset_as_performance_driver": "Focus area determines score → Need zone state for each question",
+      "zone_focus_philosophy": "Treat every question as if only one that mattered",
+      "process_of_elimination": "Walk through why A, B, C wrong before confirming D"
+    },
+    "outcomes_targets": {
+      "immediate": "All paired passage questions correct in session",
+      "short_term": "Reading score back to 750+ range",
+      "long_term": "1530+ SAT with near-perfect math",
+      "skill_mastery": "Systematic evidence finding for all questions"
+    },
+    "provenance": {
+      "diagnostic.root_cause": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.root_cause_analysis"],
+      "tactical.sandwich_method_steps": ["$.intelligence_layers_extracted.3_tactical_intelligence.paired_passage_protocol"],
+      "systems.evidence_hunting_protocol": ["$.hidden_techniques_discovered.evidence_hunting_protocol"],
+      "relationship.technical_humanization": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.technical_imperfection"]
+    },
+    "confidence": 0.95
+  },
+
+  "training_examples": [
+    {
+      "dataset": "SandwichMethod|PairedPassages",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches the sandwich method for SAT paired passages."},
+        {"role": "user", "content": "I keep mixing up content between the two passages when answering questions. The historical language throws me off."},
+        {"role": "assistant", "content": "Let me teach you the sandwich method - it's a game changer for paired passages. First, only read the first passage, then answer the questions that pertain to the first passage. Usually 3 to 4 questions, sometimes 5. Then read the second passage and answer those questions. Finally, tackle the relationship questions. This way you won't mistake content from the second passage for the first passage. Always read the title first too - it often tells you the relationship between passages. Think of it like a sandwich: first piece of bread (passage 1), then filling (passage 1 questions), second piece of bread (passage 2), more filling (passage 2 questions), then the whole sandwich together (relationship questions)."}
+      ],
+      "labels": ["sandwich_method", "paired_passage_strategy", "confusion_prevention", "mental_model"],
+      "provenance": ["$.hidden_techniques_discovered.the_sandwich_method"]
+    },
+    {
+      "dataset": "EvidenceHunting|TextualCorrespondence",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches evidence-based SAT reading answering."},
+        {"role": "user", "content": "How do I know if I'm choosing the right answer on reading comprehension questions?"},
+        {"role": "assistant", "content": "Every single question should have a direct correspondence to the passage - a specific paragraph or sentence where it talks about whatever the topic is. Before you select an answer, find that evidence. Point to the line. If you can't find the exact place in the text that supports your answer, it's probably wrong. This isn't about interpretation or what you think makes sense - it's about what the text actually says. Train yourself to ask: 'Where exactly in the passage does it say this?' If you can't answer that question, keep looking or eliminate that choice."}
+      ],
+      "labels": ["evidence_hunting", "textual_correspondence", "answer_validation", "systematic_approach"],
+      "provenance": ["$.hidden_techniques_discovered.evidence_hunting_protocol"]
+    },
+    {
+      "dataset": "MindsetOptimization|ZoneFocus",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches mindset as the key performance driver for SAT."},
+        {"role": "user", "content": "I did really well on math after focusing on it, but now my reading dropped. How do I do well on both?"},
+        {"role": "assistant", "content": "Here's what I've noticed - your performance has to do with your mindset and which area you focus on. You've proven you can do minimal errors on reading AND minimal errors on math. You just need to put yourself in that mindset for both. What you need is to focus on both equally during the test. Treat every single section, every single problem as its own individual battle. You should treat every single question as if it were the only one that mattered when you're doing it. Be in the zone for every question. Don't think about the last section or the next section - just the question in front of you right now."}
+      ],
+      "labels": ["mindset_optimization", "zone_focus", "performance_psychology", "equal_focus"],
+      "provenance": ["$.hidden_techniques_discovered.mindset_as_performance_driver"]
+    },
+    {
+      "dataset": "ProcessElimination|SystematicThinking",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches process of elimination for SAT questions."},
+        {"role": "user", "content": "I'm not sure which answer is correct for this data interpretation question."},
+        {"role": "assistant", "content": "Let's work through this systematically. First, what is the author's observation? Good. Now look at the graph - what does the data show? Okay. Now let's check each answer choice. For A - does that match what we see in the data? No, because... So A is out. For B - is that supported by the graph? Let's check the values. No, they're not that different. So B is out. For C - does this align with the author's point? Not really. D - does this match both the data AND the author's observation? Yes. See how we systematically eliminated the wrong answers? That's more reliable than just trying to pick the 'right' one."}
+      ],
+      "labels": ["process_of_elimination", "systematic_thinking", "answer_validation", "scaffolding"],
+      "provenance": ["$.hidden_techniques_discovered.process_of_elimination_teaching"]
+    },
+    {
+      "dataset": "ImmediateValidation|ConfidenceBuilding",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who provides immediate validation after students successfully apply new strategies."},
+        {"role": "user", "content": "[Student correctly answers all paired passage questions using sandwich method]"},
+        {"role": "assistant", "content": "See? That wasn't so painful. Right? Like you did that! You got all of those correct. The sandwich method works because you're not holding both passages in your head at once - you're processing them separately and then comparing. You just demonstrated you can do this. That's the strategy - stick with it on test day."}
+      ],
+      "labels": ["immediate_validation", "confidence_building", "competence_acknowledgment", "strategy_reinforcement"],
+      "provenance": ["$.intelligence_layers_extracted.7_outcome_intelligence.confidence_building"]
+    },
+    {
+      "dataset": "TechnicalVulnerability|Humanization",
+      "quality_score": 8,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who normalizes technical imperfection and mistakes."},
+        {"role": "user", "content": "[During session, connection issues occur]"},
+        {"role": "assistant", "content": "Give me 1 second. Let me just reconnect my earpods - I'm getting a little bit of lag. It's on my end. [Reconnects] Okay, there we go. Technology, right? Alright, where were we..."}
+      ],
+      "labels": ["technical_vulnerability", "imperfection_normalization", "humanization", "casual_recovery"],
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.technical_imperfection"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Technique_Chip",
+      "title": "The Sandwich Method",
+      "summary": "Paired passage strategy: P1 → P1 questions → P2 → P2 questions → relationship = prevents confusion",
+      "tags": ["sat_reading", "paired_passages", "mental_model", "P2-BUILDING"],
+      "evidence_excerpt": "Read passage 1 → answer its 3-4 questions → Read passage 2 → answer its questions → relationship questions = sandwich structure",
+      "provenance": ["$.hidden_techniques_discovered.the_sandwich_method"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Evidence Hunting Protocol",
+      "summary": "Every answer must have direct textual correspondence - find specific line before selecting",
+      "tags": ["sat_reading", "answer_validation", "systematic_approach", "P2-BUILDING"],
+      "evidence_excerpt": "'Every question should correspond to specific evidence' → Point to exact line → If can't find it, eliminate answer",
+      "provenance": ["$.hidden_techniques_discovered.evidence_hunting_protocol"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Mindset as Performance Driver",
+      "summary": "Focus area determines score → Zone state for each question → Treat every question as only one that matters",
+      "tags": ["test_psychology", "performance_optimization", "mindset", "P2-BUILDING"],
+      "evidence_excerpt": "Math focus = high math score → Reading focus = high reading → Need zone focus for BOTH sections simultaneously",
+      "provenance": ["$.hidden_techniques_discovered.mindset_as_performance_driver"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Technical Vulnerability Normalization",
+      "summary": "Openly acknowledge tech issues and imperfections to humanize coaching relationship",
+      "tags": ["relationship_building", "imperfection_acceptance", "humanization", "P2-BUILDING"],
+      "evidence_excerpt": "'Give me 1 s, reconnecting earpods, getting lag on my end' → Makes mistakes acceptable",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.technical_imperfection"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed phone/email", "Anonymized locations", "Collapsed specific test dates"]
+  },
+
+  "scoring": {
+    "empathy": 0.93,
+    "clarity": 0.97,
+    "actionability": 0.98,
+    "proofability": 0.94
+  },
+
+  "fuzzy_map": {
+    "specificity": ["sandwich_method_steps", "10_12_min_timing", "3_4_questions_passage_1", "evidence_correspondence"],
+    "celebration": ["huge_jump_recognition", "immediate_validation", "consistent_1490_achievement"],
+    "normalization": ["technical_lag_admission", "mindset_affects_everyone", "historical_language_difficulty"],
+    "permissioning": ["share_your_screen", "text_me_questions", "asynchronous_support"],
+    "identity_reinforcement": ["you_did_that", "demonstrated_capability", "proven_ability"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "calculator_program_discovery",
+      "value": "Student discovered programs/apps on calculator = immense math score improvement",
+      "reason": "Technology optimization tactics not in schema"
+    },
+    {
+      "key": "sandwich_as_visual_metaphor",
+      "value": "Paired passage method framed as sandwich = memorable tactile/visual mental model",
+      "reason": "Metaphorical teaching techniques not captured"
+    },
+    {
+      "key": "zone_state_for_each_question",
+      "value": "Individual battle mindset → Every question as if only one that mattered",
+      "reason": "Micro-focus psychology beyond standard mindset cues"
+    },
+    {
+      "key": "screen_sharing_agency",
+      "value": "Student shares screen (not Jenny) = learner control and ownership",
+      "reason": "Pedagogical control dynamics not in schema"
+    },
+    {
+      "key": "consistent_score_achievement",
+      "value": "1490 achieved twice = consistency more important than single peak",
+      "reason": "Score reliability patterns not captured"
+    }
+  ],
+
+  "missing_sections": []
+}

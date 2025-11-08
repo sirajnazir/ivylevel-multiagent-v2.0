@@ -1,0 +1,783 @@
+{
+  "doc_id": "2024-11-20_W087_P5-SENIOR_TRANS-INTEL_UCEssayRefinement",
+  "source": {
+    "path": "2024-11-20_W087_P5-SENIOR_TRANS-INTEL_UcessayRefinementandcollegeListFinalizat.json",
+    "type": "session_transcript",
+    "week": "087",
+    "phase": "P5-SENIOR",
+    "date": "2024-11-20",
+    "raw_format": "intel_json",
+    "duration": "01:03:00"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Essay differentiation matrix, Trump era political safety, 2-3 school weekly pace, Thanksgiving acceleration strategy, alternate major wisdom, priority ranking system",
+    "topics": ["essay_portfolio_balance", "timeline_management", "political_considerations", "major_selection", "workload_reframing", "thanksgiving_sprint"],
+    "techniques_used": ["Essay differentiation matrix", "Political safety consideration", "Timeline reframing", "Priority ranking", "Thanksgiving acceleration", "Alternate major strategy"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "Awesome. Well, congratulations! UC submitted this morning",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "milestone_celebration",
+      "evidence_anchor": "Independent submission acknowledged",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.uc_essay_assessment"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "Change 12 cleansers to 8. The repetition of 12 looks confusing",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "precision_editing",
+      "evidence_anchor": "Number clarity improvement",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.data_science_essay_refinement"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "Determination for reasoning, not clear skin. Hints at data science truth-revealing power",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "theme_elevation",
+      "evidence_anchor": "Deeper intellectual framing",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.data_science_essay_refinement"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "Belief to conviction. More complex, sophisticated word",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "vocabulary_sophistication",
+      "evidence_anchor": "Word choice upgrade",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.data_science_essay_refinement"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "as personal → personal. Saves 2 words. Exactly 350 achieved",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "word_count_surgery",
+      "evidence_anchor": "Precise cutting technique",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.word_count_management", "$.hidden_techniques_discovered.the_word_count_surgery"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "Essay 1: why major. Essay 2: background. Essay 3: storytelling. Essay 4: creative teaching. Zero overlap",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "essay_differentiation_matrix",
+      "evidence_anchor": "Four distinct themes mapped",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_differentiation_strategy", "$.hidden_techniques_discovered.the_essay_differentiation_matrix"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Huda",
+      "text": "Berkeley - should I apply data science or media studies? DS might be too competitive",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_major_uncertainty",
+      "evidence_anchor": "Competition anxiety",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.berkeley_strategy_uncertainty"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Jenny",
+      "text": "Data science LESS competitive than CS. That's why major exists. You have CS background. Just apply data science",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "strategic_reassurance",
+      "evidence_anchor": "Profile alignment confirmation",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.major_selection_logic", "$.hidden_techniques_discovered.the_alternate_major_strategy"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Huda",
+      "text": "I have 16 more schools by January 1. Cornell has 11 essays. I'm overwhelmed",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "workload_anxiety_expression",
+      "evidence_anchor": "Timeline pressure overwhelming",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.application_timeline_pressure"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "That's not as bad as seems. Many essays reused. 2-3 SCHOOLS not essays per week",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "cognitive_reframing",
+      "evidence_anchor": "Mental model shift",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.essay_reuse_recognition", "$.hidden_techniques_discovered.the_2-3_school_pace"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "Rank schools in priority order. If overwhelmed, drop bottom schools",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "priority_system_deployment",
+      "evidence_anchor": "Strategic optionality created",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.college_prioritization_system", "$.hidden_techniques_discovered.the_priority_ranking_system"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Jenny",
+      "text": "Not to be a downer but... 4 years in Trump presidency. Think about environment. Women's healthcare rights",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "political_reality_check",
+      "evidence_anchor": "Honest environmental concern",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.trump_era_consideration", "$.hidden_techniques_discovered.the_political_safety_consideration"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Jenny",
+      "text": "Why not Brown, Columbia, Williams? Blue states, women's rights protected",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "school_suggestion_rationale",
+      "evidence_anchor": "Safety-based recommendations",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.college_additions"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Jenny",
+      "text": "Meeting 2-3 times per week minimum. Review before each submission",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "support_intensification",
+      "evidence_anchor": "Frequency increase commitment",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.meeting_intensification"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Jenny",
+      "text": "Thanksgiving week - front-load applications. Like fall break when we got so much done. I'm also home, more free",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_opportunity_identification",
+      "evidence_anchor": "Break as acceleration tool",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.thanksgiving_acceleration", "$.hidden_techniques_discovered.the_thanksgiving_acceleration"]
+    },
+    {
+      "turn": 16,
+      "speaker": "Jenny",
+      "text": "Tag me on doc for quick feedback. Text, email, comments. Asynchronous anytime",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "continuous_availability_offer",
+      "evidence_anchor": "Multi-channel support access",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.asynchronous_support", "$.hidden_techniques_discovered.the_asynchronous_efficiency"]
+    },
+    {
+      "turn": 17,
+      "speaker": "Huda",
+      "text": "Dad wants to add UW. Already missed deadline",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "parent_pressure_disclosure",
+      "evidence_anchor": "Family dynamics revealed",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.parent_dynamics"]
+    },
+    {
+      "turn": 18,
+      "speaker": "Jenny",
+      "text": "Mom doesn't want you too far. We can balance their wishes with strategy",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "parent_mediation",
+      "evidence_anchor": "Family navigation support",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.parent_dynamics", "$.hidden_techniques_discovered.the_parent_school_management"]
+    },
+    {
+      "turn": 19,
+      "speaker": "Jenny",
+      "text": "Impact → learning process. YouTube self-teaching. $20 investment parallel. Tenacity emphasis",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "essay_focus_shift",
+      "evidence_anchor": "MHT jobs reframing",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.mht_jobs_essay_restructure"]
+    },
+    {
+      "turn": 20,
+      "speaker": "Huda",
+      "text": "Diary entry style. Self stories → community stories. No objective truth, only perspectives",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "storytelling_philosophy_articulation",
+      "evidence_anchor": "Sophisticated narrative approach",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.storytelling_essay_approach"]
+    },
+    {
+      "turn": 21,
+      "speaker": "Jenny",
+      "text": "What you have is good. Just add here",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "validation_with_direction",
+      "evidence_anchor": "Confidence building plus guidance",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.essay_ownership"]
+    },
+    {
+      "turn": 22,
+      "speaker": "Jenny",
+      "text": "Rice, Williams College, Emory finalized. CS programs, blue state preference",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "college_list_finalization",
+      "evidence_anchor": "20 school Common App limit reached",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.college_additions"]
+    },
+    {
+      "turn": 23,
+      "speaker": "Jenny",
+      "text": "Thursday 8:30pm next. Can we do that time?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "collaborative_scheduling",
+      "evidence_anchor": "Student preference respected",
+      "provenance": ["$.intelligence_layers_extracted.8_multi_channel_intelligence.scheduling_complexity"]
+    },
+    {
+      "turn": 24,
+      "speaker": "Jenny",
+      "text": "Cornell 11 essays is a lot. But many will be reused. Plus scholarships on top",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "workload_acknowledgment_and_reframe",
+      "evidence_anchor": "Empathy plus efficiency reminder",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.workload_empathy"]
+    },
+    {
+      "turn": 25,
+      "speaker": "Jenny",
+      "text": "UC essays exactly 350 words. Berkeley DS primary, media alternate. College list complete. Next Thursday review",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "session_summary_and_action_items",
+      "evidence_anchor": "Clear deliverables established",
+      "provenance": ["$.intelligence_layers_extracted.7_outcome_intelligence.session_deliverables"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "Not to be a downer but... (introducing harsh realities)",
+      "That's not as bad as it seems (cognitive reframing)",
+      "What you have is good (validation before refinement)",
+      "Can we just do 8:30? (collaborative scheduling)",
+      "Tag me on the doc (availability signaling)",
+      "Why not? (encouraging reaches)",
+      "Think about the environment (holistic consideration)",
+      "2-3 schools not essays (workload reframing)",
+      "Many will be reused (efficiency reminder)",
+      "Let's front-load (strategic planning)"
+    ],
+    "counts": {
+      "warmth": 21,
+      "normalization": 18,
+      "future_pacing": 7,
+      "permissioning": 9,
+      "celebration": 4,
+      "specificity": 102,
+      "identity_reinforcement": 3,
+      "escalation_deescalation": 0,
+      "trust_microacts": 22
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "2-3 SCHOOLS not essays per week - cognitive reframe transforms overwhelming 16 schools into manageable pace",
+        "provenance": ["$.hidden_techniques_discovered.the_2-3_school_pace"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "Not to be a downer but... 4 years Trump presidency - honest political reality with sensitive framing",
+        "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.trump_era_consideration"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "I'm also home, more free - Thanksgiving solidarity creates shared sprint opportunity",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.thanksgiving_solidarity"]
+      },
+      {
+        "cue": "permissioning",
+        "quote": "If overwhelmed, drop bottom schools - priority ranking system creates psychological relief",
+        "provenance": ["$.hidden_techniques_discovered.the_priority_ranking_system"]
+      },
+      {
+        "cue": "identity_reinforcement",
+        "quote": "You have CS background. Just apply data science - profile validation counters competition anxiety",
+        "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.major_selection_logic"]
+      }
+    ],
+    "confidence": 0.98
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "uc_essay_assessment": "Data science essay at 353 words, info dump in AI ethics paragraph, needs refinement",
+      "essay_portfolio_gaps": "Journalism and filmmaking not reflected, Empowering AI mentioned twice, storytelling skill absent",
+      "college_list_status": "Common App 20 school limit, separate UC/MIT/CSU systems, ~30 schools possible total",
+      "application_timeline_pressure": "16 schools in 6 weeks, UT Austin Dec 1, Cornell 11 essays, average 2-3 schools weekly needed",
+      "berkeley_strategy_uncertainty": "Data science vs media studies dilemma, competitiveness concern, needs strategic clarity"
+    },
+    "strategic": {
+      "essay_differentiation_strategy": [
+        "Essay 1: Why major - data science unique lens",
+        "Essay 2: Background - underrepresented rural",
+        "Essay 3: Storytelling - journalism/filmmaking",
+        "Essay 4: Creative teaching through different mediums",
+        "Principle: Zero thematic overlap across portfolio"
+      ],
+      "major_selection_logic": [
+        "Berkeley strategy: Data science primary, media studies alternate",
+        "Jenny reasoning: DS less competitive than CS",
+        "Profile match: CS background supports DS application",
+        "Avoid mismatch: Media studies doesn't align with CS essays"
+      ],
+      "college_prioritization_system": [
+        "Ranking task: Order schools by priority in Notion",
+        "Drop strategy: Bottom schools if overwhelmed",
+        "Focus allocation: Top choices get best essays",
+        "Psychological relief: Knowing some droppable reduces pressure"
+      ],
+      "meeting_intensification": [
+        "Frequency: 2-3 times per week minimum",
+        "Rationale: Review before each submission",
+        "Thanksgiving opportunity: Front-load applications",
+        "Asynchronous option: Tag for quick feedback between sessions"
+      ],
+      "trump_era_consideration": [
+        "Political reality: 4 years under Trump presidency",
+        "Safety concerns: Women's healthcare rights",
+        "Location impact: State policies matter",
+        "Blue state preference: Brown, Columbia, Williams suggested"
+      ]
+    },
+    "tactical": {
+      "data_science_essay_refinement": [
+        "Number adjustment: 12 cleansers → 8 (less confusing)",
+        "Theme clarification: determination for reasoning not clear skin",
+        "Skin tone addition: Different detection accuracies by demographic",
+        "Conviction word: belief → conviction (more sophisticated)",
+        "Ethics integration: Natural flow from personal discovery"
+      ],
+      "word_count_management": [
+        "Cutting strategy: Delete flowery sentences",
+        "Precision edits: as personal → personal (saves 2 words)",
+        "Exact target: 350 words exactly achieved",
+        "Technology access: Remove 'unequal' for space"
+      ],
+      "mht_jobs_essay_restructure": [
+        "Focus shift: Impact → learning process",
+        "YouTube learning: Emphasize self-teaching resourcefulness",
+        "Connection: $20 investment parallel shows pattern",
+        "Tenacity emphasis: Determination despite barriers"
+      ],
+      "storytelling_essay_approach": [
+        "Diary entry style: Personal narrative format",
+        "Evolution arc: Self stories → community stories",
+        "Folklift integration: Muslim entrepreneur narratives",
+        "Perspective theme: No objective truth, only perspectives"
+      ],
+      "college_additions": [
+        "Final schools: Rice, Williams College, Emory",
+        "Considerations: CS programs, location, political climate",
+        "Rejections: Rochester IT, Georgetown (policy focus)",
+        "Rationale: CS alignment, blue state preference where possible"
+      ]
+    },
+    "relationship": {
+      "technical_collaboration": [
+        "Google Docs glitch: Cursor visibility issues",
+        "Patient resolution: Close and reopen tab",
+        "Seamless continuation: No frustration shown",
+        "Real-time editing: Collaborative document work"
+      ],
+      "parent_dynamics": [
+        "Dad additions: UW suggestion (deadline missed)",
+        "Mom concern: Not too far from California",
+        "Jenny mediation: Balance parent wishes with strategy",
+        "Compromise: Consider reasonable additions only"
+      ],
+      "strategic_validation": [
+        "Berkeley concern: Student worried about competition",
+        "Jenny reassurance: You have CS background for DS",
+        "Confidence building: DS less competitive than CS",
+        "Profile confirmation: Perfect fit for data science"
+      ],
+      "essay_ownership": [
+        "Student request: Brainstorming help needed",
+        "Jenny response: What you have is good",
+        "Balance: Guidance without overwriting",
+        "Autonomy preservation: Student maintains voice"
+      ],
+      "political_awareness": [
+        "Jenny directness: Trump era consideration necessary",
+        "Sensitive framing: Not to be a downer but...",
+        "Practical concern: Women's healthcare access important",
+        "Honest guidance: Location matters for safety"
+      ]
+    },
+    "systems": {
+      "application_ecosystem": "UC system: 4 essays Nov 30 | Common App: 20 school limit | Separate systems: MIT, CSU | Total reach: ~30 schools possible",
+      "essay_architecture": "Essay 1: Data science + KWK + Empowering AI | Essay 2: Background + self-taught CS | Essay 3: Storytelling + journalism + Folklift | Essay 4: Creative teaching + ELD + mosque",
+      "timeline_management": "Immediate: UC Nov 30, UT Austin Dec 1 | Weekly pace: 2-3 schools minimum | Thanksgiving: Acceleration opportunity | End date: January 1 for most",
+      "school_categories": "Submitted: Stanford, UNC | Separate apps: UC system, MIT, CSUs | Reaches: Harvard, Brown, Columbia | Targets: USC, Rice, Emory | Safeties: SJSU, Cal Poly SLO"
+    },
+    "outcomes_targets": {
+      "immediate": "UC essay 1 refined to 350 words exactly, 4 distinct essay themes mapped, college list finalized at 20 Common App schools, Berkeley DS strategy confirmed",
+      "application": "Essay differentiation matrix implemented, priority ranking system established, political considerations integrated, 2-3 school weekly pace framework created",
+      "narrative_victories": "Workload reframed from overwhelming to manageable, Thanksgiving acceleration planned, parent school additions managed, asynchronous support channels opened"
+    },
+    "provenance": {
+      "strategic.essay_differentiation_strategy": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_differentiation_strategy", "$.hidden_techniques_discovered.the_essay_differentiation_matrix"],
+      "tactical.word_count_management": ["$.intelligence_layers_extracted.3_tactical_intelligence.word_count_management", "$.hidden_techniques_discovered.the_word_count_surgery"],
+      "strategic.trump_era_consideration": ["$.intelligence_layers_extracted.2_strategic_intelligence.trump_era_consideration", "$.hidden_techniques_discovered.the_political_safety_consideration"],
+      "strategic.college_prioritization_system": ["$.intelligence_layers_extracted.2_strategic_intelligence.college_prioritization_system", "$.hidden_techniques_discovered.the_priority_ranking_system"]
+    },
+    "confidence": 0.98
+  },
+
+  "training_examples": [
+    {
+      "dataset": "EssayDifferentiationMatrix|ZeroOverlap",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who creates essay portfolios where each piece shows a completely distinct aspect of identity with zero thematic overlap."},
+        {"role": "user", "content": "I'm working on four UC essays and I'm worried they're all about the same things. I mention Empowering AI twice, and my journalism and filmmaking work don't appear anywhere. How do I make sure each essay is different?"},
+        {"role": "assistant", "content": "Let's create an essay differentiation matrix with zero overlap. Map each essay to a completely distinct theme: Essay 1 - Why major: Data science lens specifically. Focus on your skincare tracking leading to KWK acne detector, showing how you think like a data scientist. Essay 2 - Background: Your underrepresented rural identity. Self-taught CS journey, lack of resources, how you built opportunities. Essay 3 - Storytelling: This is where journalism and filmmaking belong! Show your evolution from personal stories to community narratives through Folklift. Essay 4 - Creative teaching: Teaching through different mediums - ELD students at mosque using various communication styles. Now check for repetition: Empowering AI appears in Essay 1 only. Synthoria mentioned in Essay 2 only. Journalism and filmmaking ONLY in Essay 3. The rule: Each major experience should appear in maximum ONE essay as the primary focus. Brief mentions elsewhere are okay, but the deep dive happens once. This creates four completely different windows into who you are rather than four variations of the same story."}
+      ],
+      "labels": ["essay_differentiation", "zero_overlap", "matrix_mapping", "portfolio_coherence"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_differentiation_strategy", "$.hidden_techniques_discovered.the_essay_differentiation_matrix"]
+    },
+    {
+      "dataset": "TimelineReframing|SchoolsNotEssays",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who transforms overwhelming application workloads through cognitive reframing."},
+        {"role": "user", "content": "I just realized I have 16 schools left to apply to by January 1st. That's only 6 weeks! Cornell alone has 11 essays. Plus I have scholarship applications on top of everything. This feels impossible. How do people do this?"},
+        {"role": "assistant", "content": "Let's reframe this completely because you're thinking about it wrong. You're NOT writing 16 schools worth of new essays. You're submitting to 2-3 SCHOOLS per week, mostly reusing content you've already created. Here's the reality: Your 'why major' essay? You'll adapt it for 10+ schools. Your background essay? Works for every 'challenge' or 'identity' prompt. That Cornell with 11 essays? Probably 6 are shorter versions of essays you've written. Most will be 200-300 word adaptations, not 650-word originals. The math changes completely: 16 schools ÷ 6 weeks = 2-3 schools per week. And each 'school' isn't starting from scratch - it's: Read prompts (30 min), adapt existing essays (1-2 hours), school-specific research (1 hour), final polish (1 hour). That's 4-5 hours per school, not 20+ hours of new writing. Totally doable. Plus scholarships often reuse your main essays. And we're meeting 2-3 times weekly to review everything before submission. Think schools-per-week, not essays-per-week. That mental shift changes everything."}
+      ],
+      "labels": ["timeline_reframing", "cognitive_shift", "workload_management", "reuse_efficiency"],
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.essay_reuse_recognition", "$.hidden_techniques_discovered.the_2-3_school_pace", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.workload_empathy"]
+    },
+    {
+      "dataset": "PoliticalSafetyConsideration|TrumpEraReality",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who honestly discusses political considerations in college selection while being sensitive to student circumstances."},
+        {"role": "user", "content": "My dad wants me to apply to schools in Georgia, Texas, and Tennessee because they have good CS programs. My mom just doesn't want me too far from California. Should location really matter that much beyond distance?"},
+        {"role": "assistant", "content": "Not to be a downer, but I need to be completely honest with you: All four years of your college will be during Trump's presidency. This isn't just about politics - it's about the environment you'll live in every single day. Think about what matters for YOU specifically: as a Muslim woman in tech, you need to consider women's healthcare access, campus culture around diversity, state policies that might impact your daily life and safety. That's why I suggested schools like Brown, Columbia, and Williams College - they're in states that actively protect women's rights and tend to have more inclusive environments. Southern schools like Emory and Rice have excellent programs, but you need to research the state political climate carefully. Will you feel safe? Will you have access to the healthcare you might need? Will the campus culture support you or will you be fighting upstream for four years? Your mom's concern about distance isn't just emotional - California's protections matter. If you're open to distance, consider blue states: Northeast schools, Colorado, Washington (though UW deadline passed). This isn't about limiting options - it's about making informed choices for where you'll actually THRIVE, not just study. You deserve to spend these four years in an environment that supports all of who you are."}
+      ],
+      "labels": ["political_safety", "location_strategy", "muslim_woman_considerations", "honest_guidance"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.trump_era_consideration", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.political_reality_check", "$.hidden_techniques_discovered.the_political_safety_consideration"]
+    },
+    {
+      "dataset": "PriorityRankingSystem|StrategicOptionalit",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who reduces application anxiety through priority ranking systems that create strategic optionality."},
+        {"role": "user", "content": "Looking at this list of 20 schools makes me anxious. What if I can't finish them all? Should I just apply to fewer schools from the start?"},
+        {"role": "assistant", "content": "No - keep all 20 but do this RIGHT NOW: Rank every school in order of priority in your Notion. Put them in the exact order of which you'd choose if accepted to all of them. This does two powerful things: First, psychological relief - you know which schools are actually optional. If you get overwhelmed in December, you can drop the bottom 5 schools without guilt because you've already decided they're lowest priority. They're bonus applications, not requirements. Second, strategic focus - your top 10 schools get your absolute best work. Middle schools get solid adapted essays. Bottom schools get whatever time remains. The ranking clarifies where to invest energy. For example: Stanford, MIT, Berkeley are probably top tier - those get 100% effort. Schools 15-20 might be 'nice to have' options that you'd only attend in specific circumstances - those get 60% effort or get dropped if time runs out. This transforms the question from 'Can I finish 20 schools?' to 'How many of my top schools can I make excellent?' Very different psychology. You're not failing if you don't finish all 20 - you're succeeding at prioritizing correctly."}
+      ],
+      "labels": ["priority_ranking", "strategic_optionality", "anxiety_reduction", "focus_allocation"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.college_prioritization_system", "$.hidden_techniques_discovered.the_priority_ranking_system"]
+    },
+    {
+      "dataset": "ThanksgivingAcceleration|BreakSprint",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who leverages break weeks as strategic acceleration opportunities."},
+        {"role": "user", "content": "Thanksgiving break is coming up. Should I try to relax since I've been working so hard, or should I use it to work on applications? I feel guilty either way."},
+        {"role": "assistant", "content": "Use Thanksgiving week to FRONT-LOAD applications - and here's why this isn't about guilt, it's about strategy. Remember fall break when we got so much done? This is the same opportunity. You'll have a full week without classes, and honestly, you'll probably be bored by day 3 anyway. Here's what makes this different from regular work: I'm also going home for Thanksgiving, which means I'm more available than during regular weeks. We can meet more frequently, do quick async reviews, and knock out multiple schools together. The goal isn't to work every minute - it's to front-load 4-6 school applications so December isn't desperate. Think of it as future-you sending a gift to December-you. Imagine starting December with 10 schools done instead of 6. That changes everything about your stress level during finals. We'll structure it: 2-3 solid work days, built-in breaks, but real productivity. By November 30th, you could have UC done, UT Austin done, and 2-3 reach schools drafted. Then December becomes polishing, not panic. This is strategic acceleration, not grinding yourself down. And you'll still have time for actual Thanksgiving with family."}
+      ],
+      "labels": ["thanksgiving_acceleration", "strategic_break_use", "front_loading", "future_self_gift"],
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.thanksgiving_acceleration", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.thanksgiving_solidarity", "$.hidden_techniques_discovered.the_thanksgiving_acceleration"]
+    },
+    {
+      "dataset": "AlternateMajorStrategy|BerkeleyDS",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches strategic alternate major selection to increase admission chances while maintaining profile coherence."},
+        {"role": "user", "content": "I want to apply to Berkeley but I'm scared data science is too competitive. Should I apply to media studies as my first choice since it might be easier to get into, and put data science as alternate?"},
+        {"role": "assistant", "content": "No - apply to data science as your FIRST choice, and here's exactly why: Data science at Berkeley is actually LESS competitive than computer science. That's literally why they created the major - to have a less crowded path for students interested in CS + stats. You're worried about the wrong thing. Second, your entire profile is CS-heavy: Empowering AI, Synthoria, self-taught coding, KWK, hackathon organizing. If you apply to media studies, admissions will read your CS-focused essays and wonder why you're not applying to CS or data science. It creates a disconnect that undermines your whole narrative. Third, data science IS the perfect major for your profile - it's literally CS + data analysis + ethics, which matches your AI fairness work exactly. You have the ideal background. If you want the safety of an alternate, put media studies as your ALTERNATE major, not primary. But honestly, with your profile, data science makes more sense than media studies anyway. The strategy isn't 'apply to easier major' - it's 'apply to major that fits your profile AND has reasonable admission rates.' Data science checks both boxes. Media studies primary would only work if your essays were about storytelling and communication - which they're not. Trust your profile. Apply data science first."}
+      ],
+      "labels": ["alternate_major", "berkeley_strategy", "profile_alignment", "strategic_selection"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.major_selection_logic", "$.intelligence_layers_extracted.1_diagnostic_intelligence.berkeley_strategy_uncertainty", "$.hidden_techniques_discovered.the_alternate_major_strategy"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Essay Differentiation Matrix - Zero Overlap Portfolio",
+      "summary": "Map 4 essays to distinct themes → Essay 1: Why major → Essay 2: Background → Essay 3: Storytelling → Essay 4: Creative teaching → Zero thematic repetition → Each experience maximum 1 deep dive",
+      "tags": ["essay_differentiation", "portfolio_coherence", "zero_overlap", "P5-SENIOR"],
+      "evidence_excerpt": "Journalism not reflected → Empowering AI mentioned twice → Four distinct angles needed → CS, background, storytelling, teaching → No repetitive themes across essays",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_differentiation_strategy", "$.hidden_techniques_discovered.the_essay_differentiation_matrix"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Timeline Reframing - Schools Not Essays Pace",
+      "summary": "16 schools feels overwhelming → Reframe: 2-3 SCHOOLS not essays per week → Most content reused and adapted → 4-5 hours per school not 20+ → Cornell 11 essays but 6 are adaptations → Mental model shift reduces anxiety",
+      "tags": ["timeline_management", "cognitive_reframing", "workload_reduction", "P5-SENIOR"],
+      "evidence_excerpt": "16 schools in 6 weeks overwhelming → That's not as bad as seems → Many essays reused → 2-3 schools not essays weekly → Makes task manageable through reframing",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.essay_reuse_recognition", "$.hidden_techniques_discovered.the_2-3_school_pace"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Political Safety Consideration - Trump Era Strategy",
+      "summary": "Not to be a downer but... → 4 years Trump presidency reality → Women's healthcare access matters → Blue state preference for safety → Brown, Columbia, Williams suggested → Honest guidance about environment impact",
+      "tags": ["political_safety", "location_strategy", "honest_guidance", "P5-SENIOR"],
+      "evidence_excerpt": "Think about environment → All 4 years in Trump presidency → Women's healthcare rights consideration → Blue states protect rights → Inclusive environments matter for Muslim woman",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.trump_era_consideration", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.political_reality_check", "$.hidden_techniques_discovered.the_political_safety_consideration"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Priority Ranking System - Strategic Dropping Option",
+      "summary": "Rank all schools in Notion by priority → Top schools get 100% effort → Middle schools solid work → Bottom schools optional if overwhelmed → Psychological relief knowing some droppable → Strategic focus on what matters most",
+      "tags": ["priority_ranking", "anxiety_reduction", "strategic_optionality", "P5-SENIOR"],
+      "evidence_excerpt": "Order schools by priority → If overwhelmed, drop bottom schools → Top choices get best essays → Know which droppable reduces pressure → Focus allocation clarity",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.college_prioritization_system", "$.hidden_techniques_discovered.the_priority_ranking_system"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal identifiers", "Generalized geographic specifics", "Protected political views sensitively", "Maintained authentic timeline pressure"]
+  },
+
+  "scoring": {
+    "empathy": 0.97,
+    "clarity": 0.98,
+    "actionability": 0.99,
+    "proofability": 0.98
+  },
+
+  "fuzzy_map": {
+    "specificity": ["2_3_schools_not_essays_weekly", "350_words_exactly", "cornell_11_essays", "data_science_less_competitive_than_cs", "blue_state_womens_rights", "thanksgiving_week_front_load"],
+    "normalization": ["not_to_be_a_downer_but", "thats_not_as_bad_as_seems", "cornell_is_a_lot"],
+    "warmth": ["im_also_home_more_free", "what_you_have_is_good", "awesome_well_congratulations"],
+    "permissioning": ["tag_me_on_doc", "if_overwhelmed_drop_bottom", "can_we_do_8_30"],
+    "identity_reinforcement": ["you_have_cs_background", "just_apply_data_science"],
+    "celebration": ["uc_submitted_congratulations"],
+    "future_pacing": ["front_load_applications", "thursday_next_meeting", "think_about_environment"],
+    "trust_microacts": ["asynchronous_anytime", "meeting_2_3_times_weekly", "parent_mediation_balance", "technical_glitch_patience"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "counselor_transcript_deadline",
+      "value": "December 2 deadline for counselor to submit transcripts - coordination requirement",
+      "reason": "School counselor coordination partially in systems but specific deadline notable"
+    },
+    {
+      "key": "csu_payment_coordination",
+      "value": "Parent needs to pay for CSU applications (SJSU, Cal Poly SLO) - financial logistics",
+      "reason": "Payment coordination with parents not in parent dynamics or systems"
+    },
+    {
+      "key": "georgetown_policy_focus",
+      "value": "Georgetown rejected because policy focus doesn't match CS profile - major alignment filter",
+      "reason": "School elimination rationale partially in tactical but specific reasoning notable"
+    },
+    {
+      "key": "notion_tracking_system",
+      "value": "Notion used for college list tracking and priority ranking - specific tool mentioned",
+      "reason": "Notion as organizational tool partially in multi-channel but specific platform use notable"
+    },
+    {
+      "key": "google_docs_cursor_glitch",
+      "value": "Real-time editing cursor visibility issue resolved by tab refresh - technical workaround",
+      "reason": "Specific technical issue and solution not fully captured in collaboration intelligence"
+    }
+  ],
+
+  "missing_sections": []
+}

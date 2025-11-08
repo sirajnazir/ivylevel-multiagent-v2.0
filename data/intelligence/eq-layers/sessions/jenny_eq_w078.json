@@ -1,0 +1,683 @@
+{
+  "doc_id": "2024-10-17_W078_P4-SUMMER_TRANS-INTEL_USCEssayDifferentiation",
+  "source": {
+    "path": "2024-10-17_W078_P4-SUMMER_TRANS-INTEL_UscEssayDifferentiationandnarrativeDevel.json",
+    "type": "session_transcript",
+    "week": "078",
+    "phase": "P4-SUMMER",
+    "date": "2024-10-17",
+    "raw_format": "intel_json",
+    "duration": "64:14"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Essay portfolio monotony diagnosis, same project different lenses strategy, sound pattern word surgery, strength over adversity reframe, active voice transformation, unexplored territory mapping",
+    "topics": ["essay_differentiation", "narrative_diversity", "sound_patterns", "strength_framing", "activity_distribution", "usc_specificity"],
+    "techniques_used": ["Portfolio differentiation", "Sound pattern technique", "Essay parking strategy", "Strength narrative", "Activity distribution matrix", "Evolution storytelling"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "a lot of these are about gaming. I feel like it doesn't really show enough of your character, because I think all your essays are about games",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "portfolio_diagnosis",
+      "evidence_anchor": "Narrative monotony identified",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.essay_repetition_diagnosis"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "because you have so much that you haven't covered",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "unexplored_territory_mapping",
+      "evidence_anchor": "8 uncovered activities listed",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.unexplored_territory_mapping"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "make sure that they're unique enough so that they don't repeat the same themes",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "differentiation_directive",
+      "evidence_anchor": "Strategic variety required",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_differentiation_framework"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "kisses → meets → crosses → captures... crosses and captures",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "sound_pattern_exploration",
+      "evidence_anchor": "Iterative word refinement",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.word_level_precision", "$.hidden_techniques_discovered.sound_pattern_technique"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "Let's come back to this beginning after we look at some of your other essays",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "essay_parking_strategy",
+      "evidence_anchor": "Strategic postponement",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_scaffolding_technique", "$.hidden_techniques_discovered.essay_parking_strategy"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "you're kind of plopping the reader into a scene where they don't have very much context",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "transition_weakness_diagnosis",
+      "evidence_anchor": "Setting establishment needed",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.transition_weakness_identification"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "I love this framework",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "validation_before_critique",
+      "evidence_anchor": "Praise precedes suggestion",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.validation_with_direction"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Jenny",
+      "text": "My mind was filled with scenes → As imaginative 9 year old, scenes of castles and skyscrapers filled my mind",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "active_voice_transformation",
+      "evidence_anchor": "Subject performs action",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.active_voice_transformation"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Jenny",
+      "text": "I saw farmland → I saw piles of dirt as castles",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "showing_not_telling",
+      "evidence_anchor": "Demonstrates imagination actively",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.showing_not_telling"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "Look at your Stanford essay right now",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "cross_reference_strategy",
+      "evidence_anchor": "Leverage successful content",
+      "provenance": ["$.intelligence_layers_extracted.8_multi_channel_intelligence.reference_management", "$.hidden_techniques_discovered.the_comparison_method"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "don't paint it so much in terms of your adversity. Paint it more so in the context of your strengths",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strength_narrative_reframe",
+      "evidence_anchor": "From struggle to power",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.cultural_identity_positioning"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Huda",
+      "text": "iconic tree for USC is like palm trees",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "usc_cultural_knowledge",
+      "evidence_anchor": "Student researches specifics",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.usc_cultural_knowledge"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Huda",
+      "text": "what should be my main focus for this essay?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_clarity_request",
+      "evidence_anchor": "Student seeks direction",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.focus_shift_management"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Jenny",
+      "text": "why do you want to create games? Is it just for education?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "purpose_probing_question",
+      "evidence_anchor": "Uncover deeper motivation",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.focus_shift_management"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Jenny",
+      "text": "as you play the role of a character, you were able to experience their challenges",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "narrative_evolution_framework",
+      "evidence_anchor": "Gaming for empathy/advocacy",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.narrative_evolution_strategy"]
+    },
+    {
+      "turn": 16,
+      "speaker": "Jenny",
+      "text": "other schools have interdisciplinary learning. Other schools have game majors. So why is USC so special",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "specificity_challenge",
+      "evidence_anchor": "Generic won't work",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.usc_specific_gap"]
+    },
+    {
+      "turn": 17,
+      "speaker": "Jenny",
+      "text": "I'm actually going to LA this weekend... won't be at USC but I'll be in LA",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "personal_life_sharing",
+      "evidence_anchor": "Humanization through travel",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.scheduling_flexibility", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.travel_flexibility"]
+    },
+    {
+      "turn": 18,
+      "speaker": "Jenny",
+      "text": "if you just text me, I can look at stuff and give you comments asynchronously",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "continuous_support_offer",
+      "evidence_anchor": "Beyond session availability",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.asynchronous_support_offer"]
+    },
+    {
+      "turn": 19,
+      "speaker": "Jenny",
+      "text": "I still don't love this... It's one sentence",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "vulnerability_in_critique",
+      "evidence_anchor": "Admits when struggling",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.writing_struggle_acknowledgment"]
+    },
+    {
+      "turn": 20,
+      "speaker": "Jenny",
+      "text": "Brief mention in Essay 1, focus in Essay 3",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "content_redistribution_strategy",
+      "evidence_anchor": "Strategic allocation",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.content_redistribution", "$.hidden_techniques_discovered.activity_distribution_matrix"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "Let me look at... (research mode)",
+      "I love this... (validation before critique)",
+      "Let's come back to this (strategic postponement)",
+      "What do you think? (autonomy building)",
+      "How are you feeling about this? (emotional check-in)",
+      "Maybe something you could do is... (gentle suggestion)",
+      "I don't think you need to... (boundary setting)",
+      "Why don't we... (collaborative framing)",
+      "Is there another way you can... (reframing prompt)",
+      "That would be really good (affirmation)"
+    ],
+    "counts": {
+      "warmth": 27,
+      "normalization": 16,
+      "future_pacing": 5,
+      "permissioning": 12,
+      "celebration": 8,
+      "specificity": 97,
+      "identity_reinforcement": 4,
+      "escalation_deescalation": 1,
+      "trust_microacts": 18
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "All your essays are about gaming - portfolio monotony diagnosis leads to differentiation strategy",
+        "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.essay_repetition_diagnosis"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "I still don't love this - vulnerability when something isn't working creates collaborative problem-solving",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.writing_struggle_acknowledgment"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "Going to LA this weekend, can give asynchronous feedback via text - continuous availability beyond sessions",
+        "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.asynchronous_support_offer"]
+      },
+      {
+        "cue": "permissioning",
+        "quote": "Let's come back to this beginning after looking at other essays - strategic postponement prevents getting stuck",
+        "provenance": ["$.hidden_techniques_discovered.essay_parking_strategy"]
+      }
+    ],
+    "confidence": 0.98
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "portfolio_monotony": "All essays about gaming - lacks character breadth",
+      "unexplored_activities": "8 activities not covered: journalism, Code with Klossy, data viz, Women in Games, tech TikToks, hackathons, JCamp, Filmmakers",
+      "transition_weakness": "Plopping reader into scene without context",
+      "usc_specificity_gap": "Generic features don't distinguish from other schools"
+    },
+    "strategic": {
+      "essay_differentiation_framework": [
+        "Essay 1: Gaming + CS interests → storytelling focus",
+        "Essay 2: Rural background → diversity contribution",
+        "Essay 3: Synthoria → educational gaming",
+        "Essay 4: Cultural identity → innovation",
+        "Principle: Same project, different lenses"
+      ],
+      "narrative_evolution_strategy": [
+        "From: Gaming for education",
+        "To: Gaming for storytelling and advocacy",
+        "Framework: Games enable empathy through perspective-taking",
+        "Connection: Playing character = experiencing their challenges",
+        "Evolution shows maturity of understanding"
+      ],
+      "synthoria_angle_diversification": [
+        "Essay 1: Character design and coding process",
+        "Essay 2: Distribution to 200+ classrooms",
+        "Essay 3: Educational game development focus",
+        "Strategic reasoning: Same project, different impact lenses",
+        "Avoids repetition while maintaining authenticity"
+      ],
+      "cultural_identity_positioning": [
+        "Don't paint primarily in adversity terms",
+        "Paint in context of strengths",
+        "Shift: From struggle narrative to strength narrative",
+        "Example: Being only Muslim girl → Innovation from diverse perspective",
+        "Result: Agency and power, not victimhood"
+      ]
+    },
+    "tactical": {
+      "sound_pattern_technique": [
+        "Find words with similar sounds for poetic effect",
+        "Evolution: kisses → meets → crosses → captures",
+        "Final: crosses and captures (alliteration)",
+        "Purpose: Memorable, rhythmic short answers",
+        "Technique: Iterate until sound and meaning align"
+      ],
+      "active_voice_transformation": [
+        "Passive: My mind was filled with scenes",
+        "Active: As imaginative 9 year old, scenes filled my mind",
+        "Principle: Subject performs action",
+        "Impact: Stronger, more direct writing",
+        "Demonstrates agency in narration"
+      ],
+      "showing_not_telling": [
+        "Telling: I saw farmland",
+        "Showing: I saw piles of dirt as castles",
+        "Impact: Demonstrates imagination actively",
+        "Reader experiences the imagination",
+        "Creates vivid mental image"
+      ],
+      "character_limit_optimization": [
+        "4 characters over limit identified",
+        "Solution 1: Remove period",
+        "Solution 2: Change 'of course' to 'daily'",
+        "Solution 3: Use ampersand instead of 'and'",
+        "Result: Exact character compliance"
+      ]
+    },
+    "relationship": {
+      "collaborative_problem_solving": [
+        "Joint word exploration process",
+        "Let's find words with similar sounds",
+        "Student active participation in solutions",
+        "Real-time document editing together",
+        "Partnership not prescription"
+      ],
+      "scheduling_flexibility": [
+        "Going to LA this weekend shared",
+        "Saturday night or Monday evening options",
+        "Multiple scheduling options provided",
+        "Personal travel plans disclosed",
+        "Accommodates student needs"
+      ],
+      "asynchronous_support_offer": [
+        "Text for comments between sessions",
+        "Continuous availability beyond scheduled time",
+        "Removes barriers to progress",
+        "Students can work independently",
+        "Coach available when needed"
+      ],
+      "validation_with_direction": [
+        "I love this framework... So I think that",
+        "Pattern: Praise followed by improvement",
+        "Balance of affirmation and guidance",
+        "Maintains motivation during revision",
+        "Creates psychological safety"
+      ]
+    },
+    "systems": {
+      "essay_portfolio_architecture": "Essay 1: Gaming storytelling → Essay 2: Rural diversity → Essay 3: Synthoria education → Essay 4: Cultural innovation | Experience distribution: Code with Klossy (Essay 1), Women in Games (Essay 1 mention), Empowering AI (Essay 2), Synthoria (Essay 3 focus, Essay 1 mention) | Avoiding redundancy: Each experience max 2 mentions",
+      "activity_showcase_strategy": "Covered: Synthoria, Gaming | Uncovered: JCamp, Filmmakers, Tech TikToks, Journalism, Data viz, Hackathons | Strategic placement: Distribute across remaining supplements",
+      "usc_specific_integration": "Interdisciplinary emphasis iterated repeatedly | Specific programs: CS Games major | Cultural elements: Palm trees, Trojan, McCarthy Way | Tour experience referenced"
+    },
+    "outcomes_targets": {
+      "immediate": "Short answers finalized with sound patterns, essay differentiation framework established, USC specificity gaps identified",
+      "application": "4 distinct narrative angles developed, word count compliance achieved, portfolio coherence improved",
+      "narrative_victories": "Strength-based framing established, gaming evolution from education to advocacy, unexplored activities mapped for integration"
+    },
+    "provenance": {
+      "tactical.sound_pattern_technique": ["$.intelligence_layers_extracted.3_tactical_intelligence.word_level_precision", "$.hidden_techniques_discovered.sound_pattern_technique"],
+      "strategic.narrative_evolution_strategy": ["$.intelligence_layers_extracted.2_strategic_intelligence.narrative_evolution_strategy"],
+      "strategic.essay_differentiation_framework": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_differentiation_framework", "$.hidden_techniques_discovered.activity_distribution_matrix"],
+      "relationship.asynchronous_support_offer": ["$.intelligence_layers_extracted.4_relationship_intelligence.asynchronous_support_offer"]
+    },
+    "confidence": 0.98
+  },
+
+  "training_examples": [
+    {
+      "dataset": "EssayDifferentiation|SameProjectMultipleLenses",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students differentiate multiple essays about the same project through different lenses."},
+        {"role": "user", "content": "All my essays are about my game Synthoria. Won't admissions think I only have one interest? How do I show more depth?"},
+        {"role": "assistant", "content": "The key is same project, different lenses. Essay 1 could focus on the technical challenge - how you translated ethical dilemmas into if-then statements, the coding decisions about character agency. Essay 2 could emphasize impact and distribution - reaching 200+ classrooms, feedback from teachers, scalability. Essay 3 could explore the creative process - character design, narrative development, why you chose Unity over other platforms. Each essay highlights a different dimension of the same authentic work. Also, you have so many uncovered activities - journalism, Code with Klossy, data visualization, Women in Games Ambassador, tech TikToks, hackathons, JCamp, Filmmakers Club. Weave those in briefly. The portfolio should show Synthoria is your centerpiece while demonstrating breadth through other activities. Make sure essays are unique enough that they don't repeat the same themes - each should have a primary focus with only brief mentions of other elements."}
+      ],
+      "labels": ["essay_differentiation", "multiple_lenses", "portfolio_coherence", "activity_distribution"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_differentiation_framework", "$.hidden_techniques_discovered.activity_distribution_matrix"]
+    },
+    {
+      "dataset": "StrengthNarrative|AdversityReframe",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who transforms adversity narratives into strength narratives for diversity essays."},
+        {"role": "user", "content": "I want to write about being the only Muslim girl in my tech clubs and how isolated I felt. Should I focus on the discrimination I faced?"},
+        {"role": "assistant", "content": "Don't paint it primarily in terms of your adversity - paint it in the context of your strengths and how you leveraged that position to create change. Instead of focusing on isolation and discrimination, show how being the only Muslim girl gave you a unique perspective that drove innovation. For example: 'As the only Muslim girl in tech spaces, I didn't just notice the representation gap - I built the bridge. This unique vantage point inspired me to found Empowering AI, ensuring 300+ students see themselves in STEM.' Frame yourself as an improvisational innovator. When representation didn't exist, you created it. Your identity isn't a barrier you overcame; it's the lens that lets you see problems others miss and design solutions others wouldn't imagine. Show how you'll continue using this strength at university: building inclusive communities, bringing fresh perspectives to collaborative projects, mentoring others from underrepresented backgrounds. The adversity is context; your response and impact are the story."}
+      ],
+      "labels": ["strength_narrative", "adversity_reframe", "agency_demonstration", "impact_focus"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.cultural_identity_positioning"]
+    },
+    {
+      "dataset": "SoundPattern|MemorableShortAnswers",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses sound patterns to create memorable short answers."},
+        {"role": "user", "content": "For the Istanbul short answer, I wrote 'where East kisses the Hagia Sophia.' Does that work?"},
+        {"role": "assistant", "content": "The 'kisses' feels a bit too romantic for a geography description. Let's find words with similar sounds that better match the meaning. What about 'meets'? Still not quite right - too static. Try 'crosses' - that captures the movement between East and West. Actually, what if we layer it: 'crosses and captures'? That alliteration creates rhythm and the words work together - 'crosses' for the geographic intersection, 'captures' for the cultural blending. Let's iterate: kisses → meets → crosses → final: 'crosses and captures.' The sound pattern technique is about finding words that sound good together while maintaining precise meaning. Read it aloud - if there's a pleasing rhythm, readers will remember it. This is especially powerful in short answers where every word must work hard."}
+      ],
+      "labels": ["sound_pattern", "word_precision", "iterative_refinement", "memorable_writing"],
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.word_level_precision", "$.hidden_techniques_discovered.sound_pattern_technique"]
+    },
+    {
+      "dataset": "EssayParking|StrategicPostponement",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses strategic postponement to prevent students from getting stuck on problematic sections."},
+        {"role": "user", "content": "I can't figure out how to start this essay. I've rewritten the first paragraph five times and nothing feels right. Should I keep trying?"},
+        {"role": "assistant", "content": "Let's come back to this beginning after we look at some of your other essays. Sometimes you need to see the full portfolio to understand what the opening should do. This is essay parking - temporarily setting aside a problematic section to maintain momentum. You might be stuck because you don't yet know what this essay's unique angle needs to be relative to your other essays. Once we establish your overall narrative strategy and make sure essays aren't repeating themes, you'll have clarity on what this introduction should accomplish. It's strategic postponement, not avoidance. We're gathering information that will make the solution obvious. Work on the essays where you have momentum, then return to this with fresh perspective and strategic context. You'll probably write it in 10 minutes once you understand how it fits into your portfolio."}
+      ],
+      "labels": ["essay_parking", "strategic_postponement", "momentum_maintenance", "portfolio_perspective"],
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_scaffolding_technique", "$.hidden_techniques_discovered.essay_parking_strategy"]
+    },
+    {
+      "dataset": "ActiveVoice|StrongerWriting",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who transforms passive voice to active voice for stronger, more direct writing."},
+        {"role": "user", "content": "I wrote: 'My mind was filled with scenes of castles and adventures.' Is that good?"},
+        {"role": "assistant", "content": "That's passive voice - something was done TO your mind. Let's make it active where the subject performs the action. Try: 'As an imaginative 9-year-old, scenes of castles and skyscrapers filled my mind.' Now the scenes are doing the filling - it's more dynamic. Better yet, show the specific moment: 'As an imaginative 9-year-old, I saw piles of dirt as castles, farmland as kingdoms waiting to be explored.' That's showing, not telling - we experience your imagination actively rather than being told about it. Active voice creates agency in your narration. You're not passively experiencing things; you're actively interpreting and reimagining your world. This subtle shift makes writing stronger and more direct. Look through your essays for 'was,' 'were,' 'had been' constructions - those are usually passive and can be transformed."}
+      ],
+      "labels": ["active_voice", "showing_vs_telling", "stronger_writing", "agency_demonstration"],
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.active_voice_transformation", "$.intelligence_layers_extracted.3_tactical_intelligence.showing_not_telling"]
+    },
+    {
+      "dataset": "USCSpecificity|BeyondGenericFeatures",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students develop USC-specific positioning beyond generic program features."},
+        {"role": "user", "content": "I wrote about USC's interdisciplinary learning and Computer Science Games major. But other schools have similar programs. How do I make it USC-specific?"},
+        {"role": "assistant", "content": "You're right - other schools have interdisciplinary learning and game majors. So why is USC special? Go beyond program descriptions to specific experiences and cultural elements. Reference your tour: 'When the guide mentioned for the fifth time that CS majors take classes in the School of Cinematic Arts, I knew USC understood my vision of games as storytelling.' Use specific locations: 'Walking down McCarthy Way past the palm trees, I imagined presenting my game at the USC Games Expo.' Connect to unique positioning: 'Only at USC could I be developing game mechanics in the morning and studying narrative techniques with Hollywood professionals in the afternoon - that Hollywood-Silicon Valley intersection exists nowhere else.' Look up specific professors working at the intersection of games and social impact, unique student organizations, or recent collaborations between departments. The specificity proves you've done research and can see yourself there in concrete ways, not just attracted to prestige or generic features."}
+      ],
+      "labels": ["usc_specificity", "beyond_generic", "concrete_details", "cultural_positioning"],
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.usc_specific_gap", "$.intelligence_layers_extracted.6_systems_intelligence.usc_specific_integration"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Essay Differentiation Framework - Same Project Multiple Lenses",
+      "summary": "Portfolio monotony diagnosed → Map unexplored activities → Same project different angles → Essay 1: Technical, Essay 2: Impact, Essay 3: Creative → Strategic distribution prevents repetition",
+      "tags": ["essay_differentiation", "portfolio_coherence", "multiple_lenses", "P4-SUMMER"],
+      "evidence_excerpt": "All essays about gaming → Synthoria appears everywhere → Different lens per essay: character design (1), distribution (2), education (3) → Each unique",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_differentiation_framework", "$.hidden_techniques_discovered.activity_distribution_matrix"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Sound Pattern Technique - Memorable Word Surgery",
+      "summary": "Find similar sounding words → Iterate: kisses → meets → crosses → captures → Final: crosses and captures → Alliteration creates rhythm → Memorable short answers",
+      "tags": ["sound_pattern", "word_precision", "short_answers", "P4-SUMMER"],
+      "evidence_excerpt": "Istanbul description evolution through sound similarity → crosses and captures final choice → Poetic effect through iteration",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.word_level_precision", "$.hidden_techniques_discovered.sound_pattern_technique"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Essay Parking Strategy - Strategic Postponement",
+      "summary": "Problematic section identified → Temporarily set aside → Review full portfolio first → Gain strategic context → Return with clarity → Prevents getting stuck",
+      "tags": ["essay_parking", "momentum_maintenance", "strategic_postponement", "P4-SUMMER"],
+      "evidence_excerpt": "Can't solve introduction → Let's come back after looking at other essays → Comparative analysis enables solution → Maintains momentum",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_scaffolding_technique", "$.hidden_techniques_discovered.essay_parking_strategy"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Strength Narrative Reframe - Adversity to Asset",
+      "summary": "Don't paint primarily as adversity → Paint in context of strengths → Only Muslim girl = unique perspective → Innovation catalyst not barrier → Agency and impact focus",
+      "tags": ["strength_narrative", "adversity_reframe", "cultural_positioning", "P4-SUMMER"],
+      "evidence_excerpt": "From isolation story → To innovation catalyst → Being only Muslim girl gave perspective that drove change → Strength-based framing",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.cultural_identity_positioning"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal identifiers", "Generalized geographic specifics", "Protected cultural details sensitively", "Maintained authentic narrative elements"]
+  },
+
+  "scoring": {
+    "empathy": 0.98,
+    "clarity": 0.99,
+    "actionability": 0.99,
+    "proofability": 0.98
+  },
+
+  "fuzzy_map": {
+    "specificity": ["all_essays_about_gaming", "8_uncovered_activities", "crosses_and_captures", "200_plus_classrooms", "palm_trees_trojan_mccarthy_way", "imaginative_9_year_old"],
+    "normalization": ["still_dont_love_this", "plopping_reader_into_scene", "going_to_la_weekend"],
+    "warmth": ["love_this_framework", "text_me_for_asynchronous_comments"],
+    "permissioning": ["lets_come_back_to_this", "if_you_just_text_me", "what_do_you_think"],
+    "identity_reinforcement": ["strength_based_framing", "unique_perspective_innovation"],
+    "celebration": ["love_this_framework_validation"],
+    "future_pacing": ["gaming_for_advocacy_evolution"],
+    "trust_microacts": ["collaborative_word_exploration", "vulnerability_in_critique", "asynchronous_availability", "essay_parking_prevents_stuck"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "ronald_reagan_scholarship_parallel",
+      "value": "Additional scholarship essay mentioned as remaining work - application ecosystem breadth",
+      "reason": "Scholarship strategy not captured in systems intelligence"
+    },
+    {
+      "key": "stanford_essay_cross_reference",
+      "value": "Look at Stanford essay to adapt for USC - leveraging successful content across applications",
+      "reason": "Cross-application content adaptation technique partially captured but specific example notable"
+    },
+    {
+      "key": "google_docs_real_time_editing",
+      "value": "Three draft versions visible simultaneously for comparison - document collaboration method",
+      "reason": "Multi-channel document workflow detail"
+    },
+    {
+      "key": "evolution_childhood_to_present",
+      "value": "9-year-old imagination → coding solution → game development trajectory - passion development arc",
+      "reason": "Narrative arc technique partially in hidden techniques but specific age markers notable"
+    },
+    {
+      "key": "tour_guide_repetition_observation",
+      "value": "Tour guide mentioned interdisciplinary five times - using repetition as evidence of institutional priority",
+      "reason": "Evidence gathering from campus visits not in strategic intelligence"
+    }
+  ],
+
+  "missing_sections": []
+}

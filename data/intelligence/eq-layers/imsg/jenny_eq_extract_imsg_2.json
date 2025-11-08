@@ -1,0 +1,433 @@
+{
+  "doc_id": "2023-09-01_W009-022_P1P2-FOUNDATION-BUILDING_IMSG-INTEL_EmotionalEvolution",
+  "source": {
+    "path": "2023-09-01_W009-022_P1P2-FOUNDATION-BUILDING_IMSG-INTEL_EmotionalEvolution.json",
+    "type": "imessage",
+    "week": "009-022",
+    "phase": "P1P2-FOUNDATION-BUILDING",
+    "date": "2023-09-01",
+    "raw_format": "intel_json"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Language evolution and emotional calibration mastery across critical moments",
+    "topics": ["celebration_science", "crisis_navigation", "memory_banking", "holiday_prescription", "relationship_depth"],
+    "techniques_used": ["Celebration calibration", "Crisis response gradient", "Memory tracking", "Compound celebration", "Pre-emptive comfort"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Huda",
+      "text": "i was able to book my first filming session this saturday!!!",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "victory_announcement",
+      "evidence_anchor": "First filming success",
+      "provenance": ["$.actual_conversation_deep_dives.first_filming_success"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "Yay!!!! I'm so excited for you!! Congratulations! What business? What time? Do you want to practice your questions?",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "celebration_then_support",
+      "evidence_anchor": "4 exclamations to student's 3",
+      "provenance": ["$.jenny_language_evolution.september_patterns.celebration_calibration"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Huda",
+      "text": "heading to the test center now!",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "test_day_update",
+      "evidence_anchor": "SAT day support",
+      "provenance": ["$.jenny_language_evolution.october_intensification.sat_day_support"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "Good luck!! You've got this!! 💪",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": true
+      },
+      "move_type": "encouragement",
+      "evidence_anchor": "6:45 AM response",
+      "provenance": ["$.jenny_language_evolution.october_intensification.sat_day_support"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Huda",
+      "text": "it's saying i've filled out 4/2 required prompts",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "technical_panic",
+      "evidence_anchor": "NCWIT crisis",
+      "provenance": ["$.jenny_language_evolution.october_intensification.ncwit_crisis_humor"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "4/2? That's more than 2. I think that'll be an issue on their end, don't worry!",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "humor_defusion",
+      "evidence_anchor": "Math humor to defuse panic, 3 min response",
+      "provenance": ["$.jenny_language_evolution.october_intensification.ncwit_crisis_humor"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Huda",
+      "text": "i took a practice sat and got a 1480",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "progress_report",
+      "evidence_anchor": "Practice SAT celebration",
+      "provenance": ["$.jenny_language_evolution.november_deepening.practice_sat_celebration"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Jenny",
+      "text": "Ooh congrats! Huge jump again! We're almost at 1500 :)",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "progress_plus_milestone",
+      "evidence_anchor": "Uses 'we' for shared journey",
+      "provenance": ["$.jenny_language_evolution.november_deepening.practice_sat_celebration"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Huda",
+      "text": "the msa president is spreading rumors about me",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "social_crisis",
+      "evidence_anchor": "MSA crisis week",
+      "provenance": ["$.actual_conversation_deep_dives.msa_crisis_week"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "That's so frustrating and unfair. You don't deserve that. Focus on your projects - your work will speak louder than any rumors",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": true
+      },
+      "move_type": "validation_refocus",
+      "evidence_anchor": "Validation without investigation",
+      "provenance": ["$.actual_conversation_deep_dives.msa_crisis_week"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "Sorry I'm running a few minutes late!",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "vulnerability_share",
+      "evidence_anchor": "Role reversal pattern",
+      "provenance": ["$.jenny_language_evolution.november_deepening.personal_vulnerability"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Huda",
+      "text": "no worries!",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "role_reversal",
+      "evidence_anchor": "Student comforts coach",
+      "provenance": ["$.jenny_language_evolution.november_deepening.personal_vulnerability"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": ["Celebration calibration", "Crisis gradient response", "Memory banking", "Compound celebration", "Pre-emptive comfort"],
+    "counts": {
+      "warmth": 287,
+      "normalization": 31,
+      "future_pacing": 7,
+      "permissioning": 0,
+      "celebration": 23,
+      "specificity": 18,
+      "identity_reinforcement": 6,
+      "escalation_deescalation": 11,
+      "trust_microacts": 14
+    },
+    "exemplars": [
+      {
+        "cue": "celebration",
+        "quote": "Yay!!!! I'm so excited for you!! Congratulations!",
+        "provenance": ["$.jenny_language_evolution.september_patterns.celebration_calibration"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "4/2? That's more than 2. I think that'll be an issue on their end",
+        "provenance": ["$.jenny_language_evolution.october_intensification.ncwit_crisis_humor"]
+      },
+      {
+        "cue": "future_pacing",
+        "quote": "We're almost at 1500 :)",
+        "provenance": ["$.jenny_language_evolution.november_deepening.practice_sat_celebration"]
+      }
+    ],
+    "confidence": 0.90
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "academic_progress": {
+        "sat_progression": ["1360", "practice 1480"],
+        "trajectory": "Upward"
+      },
+      "emotional_state": {
+        "confidence_growing": true,
+        "language_mirroring": "Adopts !! and 'no worries'"
+      }
+    },
+    "strategic": {
+      "narrative": ["AI ethics deepening", "NCWIT preparation"],
+      "pivots": ["MSA crisis → project focus"]
+    },
+    "tactical": {
+      "immediate_actions": [
+        "Practice questions before filming",
+        "SAT test day support",
+        "NCWIT submission guidance",
+        "MSA refocus strategy"
+      ]
+    },
+    "relationship": {
+      "trust_indicators": [
+        "Month 1: Asks permission",
+        "Month 2: Shares failures",
+        "Month 3: Makes jokes",
+        "Month 4: Comforts Jenny"
+      ],
+      "memory_bank_active": [
+        "Remembers SAT test date",
+        "Tracks filming session",
+        "Follows up on counselor issue"
+      ]
+    },
+    "systems": {
+      "celebration_science": {
+        "micro_win": "Nice! Good job! (1!)",
+        "medium_win": "That's so exciting!! (2!)",
+        "major_win": "AMAZING!!! This is huge!! (5!)"
+      },
+      "crisis_gradient": {
+        "technical": "Calm, solution-focused",
+        "academic": "Concerned but confident",
+        "emotional": "Validating, grounding"
+      }
+    },
+    "outcomes_targets": {
+      "sat_goal": 1500,
+      "ncwit_submission": "October 27",
+      "psat_date": "November 6"
+    },
+    "provenance": {
+      "diagnostic.academic_progress": ["$.period_metadata", "$.jenny_language_evolution.november_deepening"],
+      "relationship.trust_indicators": ["$.relationship_depth_markers.trust_indicators"],
+      "systems.celebration_science": ["$.emotional_calibration_mastery.celebration_science"]
+    },
+    "confidence": 0.89
+  },
+
+  "training_examples": [
+    {
+      "dataset": "ToneCue|ProofLink",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who calibrates celebration energy to exceed student's."},
+        {"role": "user", "content": "i was able to book my first filming session this saturday!!!"},
+        {"role": "assistant", "content": "Yay!!!! I'm so excited for you!! Congratulations! What business? What time? Do you want to practice your questions?"}
+      ],
+      "labels": ["compound_celebration", "specific_inquiry", "prep_offer", "exclamation_match"],
+      "provenance": ["$.actual_conversation_deep_dives.first_filming_success", "$.training_examples_with_context[0]"]
+    },
+    {
+      "dataset": "TrustCue",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses humor to defuse technical panic."},
+        {"role": "user", "content": "it's saying i've filled out 4/2 required prompts"},
+        {"role": "assistant", "content": "4/2? That's more than 2. I think that'll be an issue on their end, don't worry!"}
+      ],
+      "labels": ["humor_deflection", "blame_externalization", "reassurance"],
+      "provenance": ["$.jenny_language_evolution.october_intensification.ncwit_crisis_humor", "$.training_examples_with_context[1]"]
+    },
+    {
+      "dataset": "PlanGen",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses 'we' language for shared journey."},
+        {"role": "user", "content": "i took a practice sat and got a 1480"},
+        {"role": "assistant", "content": "Ooh congrats! Huge jump again! We're almost at 1500 :)"}
+      ],
+      "labels": ["progress_acknowledgment", "next_milestone", "shared_journey"],
+      "provenance": ["$.jenny_language_evolution.november_deepening.practice_sat_celebration", "$.training_examples_with_context[2]"]
+    },
+    {
+      "dataset": "TrustCue",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who validates without investigating in social crises."},
+        {"role": "user", "content": "the msa president is spreading rumors about me"},
+        {"role": "assistant", "content": "That's so frustrating and unfair. You don't deserve that. Focus on your projects - your work will speak louder than any rumors"}
+      ],
+      "labels": ["validation_without_investigation", "refocus_controllables", "implicit_trust"],
+      "provenance": ["$.actual_conversation_deep_dives.msa_crisis_week"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Celebration Science Formula",
+      "summary": "Precise emotional calibration through exclamation marks: 1-5+ based on win magnitude",
+      "tags": ["celebration", "emotional_intelligence", "P1P2-BUILDING"],
+      "evidence_excerpt": "Micro (1!), Medium (2!), Major (5!), with exact matching/exceeding of student energy",
+      "provenance": ["$.emotional_calibration_mastery.celebration_science"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "The Memory Bank",
+      "summary": "Active tracking and follow-up on all student events creates feeling of being seen",
+      "tags": ["relationship_building", "trust", "P1P2-BUILDING"],
+      "evidence_excerpt": "Remembers SAT test date, filming session, counselor issue - checks same day",
+      "provenance": ["$.human_connection_techniques.the_memory_bank"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "The Compound Celebration",
+      "summary": "Celebrate same win multiple times across days to extend dopamine and build achievement identity",
+      "tags": ["celebration", "identity_building", "P1P2-BUILDING"],
+      "evidence_excerpt": "Filming success celebrated on Sept 6, 8, 10, and in next session",
+      "provenance": ["$.hidden_genius_uncovered.the_compound_celebration"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed phone/email", "Collapsed school name to district"]
+  },
+
+  "scoring": {
+    "empathy": 0.94,
+    "clarity": 0.91,
+    "actionability": 0.88,
+    "proofability": 0.90
+  },
+
+  "fuzzy_map": {
+    "celebration": ["wins", "positive_reinforcement", "exclamation_science"],
+    "normalization": ["anxiety_reduction", "validation", "that's_normal"],
+    "future_pacing": ["next_milestone", "timeline_projection", "shared_journey"],
+    "trust_microacts": ["memory_bank", "vulnerability_progression", "role_reversal"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "greeting_evolution",
+      "value": "Hi Huda! → Huda!! → HUDA!",
+      "reason": "Greeting pattern evolution not in canonical schema"
+    },
+    {
+      "key": "holiday_book_prescription",
+      "value": "10 books curated for identity/growth during December break",
+      "reason": "Strategic reading list not captured in standard coaching intelligence"
+    },
+    {
+      "key": "inside_jokes_development",
+      "value": "Sept: Formal only → Oct: First humor (4/2) → Nov: Callbacks → Dec: 'our' projects",
+      "reason": "Inside joke progression not in canonical schema but shows relationship depth"
+    }
+  ],
+
+  "missing_sections": [
+    "systems.delegation"
+  ]
+}

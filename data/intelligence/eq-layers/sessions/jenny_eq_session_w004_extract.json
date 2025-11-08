@@ -1,0 +1,315 @@
+{
+  "doc_id": "2023-06-26_W004_W004.5_P1-FOUNDATION_TRANS-INTEL_StrategicProfileAssessment",
+  "source": {
+    "path": "2023-06-26_W004_W004.5_P1-FOUNDATION_TRANS-INTEL_StrategicProfileAssessmentandessayDevelo.json",
+    "type": "session_transcript",
+    "week": "004",
+    "phase": "P1-FOUNDATION",
+    "date": "2023-06-26",
+    "raw_format": "intel_json",
+    "duration": "~90 minutes (W004 + W004.5)"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Strategic profile assessment with essay development, portfolio architecture, and Stanford positioning",
+    "topics": ["profile_assessment", "essay_development", "stanford_positioning", "portfolio_architecture", "awards_strategy"],
+    "techniques_used": ["Spike theory", "Essay scaffolding", "Show don't tell", "Portfolio mapping", "Awards cascade"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "Stanford wants to see a spike. Not well-rounded - they want to see deep expertise in one area with breadth in others",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "admissions_intel",
+      "evidence_anchor": "Spike theory introduction",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.stanford_positioning.spike_theory"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "Your essay should SHOW impact, not TELL. Instead of 'I'm passionate about education,' write about the moment a student's eyes lit up when they understood AI for the first time",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "essay_technique",
+      "evidence_anchor": "Show don't tell principle",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_development.show_dont_tell"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "Let's map your portfolio: Game (Tech spike), Video business (Entrepreneurship breadth), Women in AI (Advocacy breadth), Sunday School (Cultural identity)",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "portfolio_architecture",
+      "evidence_anchor": "Visual profile mapping",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.portfolio_architecture"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "NCWIT is your best shot for a national award. Let's build everything this year around making that application bulletproof",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "awards_strategy",
+      "evidence_anchor": "NCWIT as anchor award",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.awards_cascade"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "For Common App essay, start with a specific moment. A scene. Put us in the room with you",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "essay_scaffolding",
+      "evidence_anchor": "Opening technique",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_development.scaffolding"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "Every activity on your profile should answer: How does this show my spike? How does this show breadth? How does this show values?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "coherence_test",
+      "evidence_anchor": "Three-question filter",
+      "provenance": ["$.intelligence_layers_extracted.6_systems_intelligence.coherence_framework"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": ["Spike theory", "Show don't tell", "Portfolio mapping", "Awards cascade", "Essay scaffolding"],
+    "counts": {
+      "warmth": 31,
+      "normalization": 2,
+      "future_pacing": 9,
+      "permissioning": 1,
+      "celebration": 3,
+      "specificity": 52,
+      "identity_reinforcement": 8,
+      "escalation_deescalation": 0,
+      "trust_microacts": 3
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "Stanford wants spike, not well-rounded. Deep expertise + breadth",
+        "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.stanford_positioning"]
+      },
+      {
+        "cue": "identity_reinforcement",
+        "quote": "Muslim Sunday School shows cultural identity - that's valuable",
+        "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.portfolio_architecture"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "This is going to be such a strong application!",
+        "provenance": ["$.jenny_speech_patterns.confidence_building"]
+      }
+    ],
+    "confidence": 0.92
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "profile_assessment": {
+        "spike": "Technology/AI/Game Development",
+        "breadth": "Entrepreneurship, Advocacy, Cultural leadership",
+        "gaps": "National awards, Published research, Large-scale impact"
+      },
+      "essay_baseline": "No drafts yet, strong story potential"
+    },
+    "strategic": {
+      "narrative": ["Tech innovator using games to teach AI ethics to young women"],
+      "pivots": ["Well-rounded → Spike + Breadth architecture"]
+    },
+    "tactical": {
+      "immediate_actions": [
+        "Common App essay first draft by July 15",
+        "NCWIT application research",
+        "Map all activities to spike/breadth/values",
+        "Identify 3 more award opportunities",
+        "Portfolio document creation"
+      ],
+      "essay_development": {
+        "common_app": "Start with specific moment/scene",
+        "supplementals": "Connect personal story to school programs",
+        "short_answers": "Show impact through numbers + stories"
+      }
+    },
+    "relationship": {
+      "trust_moves": [
+        "Shares Stanford admissions intel",
+        "Reveals essay writing process",
+        "Shows successful profile examples"
+      ]
+    },
+    "systems": {
+      "spike_theory": "Deep expertise in one area + breadth in 2-3 others",
+      "coherence_framework": "Every activity must answer: Spike? Breadth? Values?",
+      "essay_formula": "Specific moment → Reflection → Growth → Connection to future"
+    },
+    "outcomes_targets": {
+      "essay": "Common App draft by July 15",
+      "awards": "NCWIT National (primary target)",
+      "profile": "Clear spike in AI/Game Dev + 3 breadth areas"
+    },
+    "provenance": {
+      "diagnostic.profile_assessment": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.profile_audit"],
+      "strategic.narrative": ["$.intelligence_layers_extracted.2_strategic_intelligence.narrative_synthesis"],
+      "systems.spike_theory": ["$.intelligence_layers_extracted.2_strategic_intelligence.stanford_positioning"]
+    },
+    "confidence": 0.93
+  },
+
+  "training_examples": [
+    {
+      "dataset": "StrategicIntel|ProfileArchitecture",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches spike theory for elite college admissions."},
+        {"role": "user", "content": "Should I be well-rounded or focus on one thing?"},
+        {"role": "assistant", "content": "Stanford wants to see a spike - not well-rounded. They want deep expertise in one area with breadth in others. Your spike is AI/Game Development. Your breadth is entrepreneurship, advocacy for women in STEM, and cultural leadership. Everything you do should reinforce the spike or add breadth."}
+      ],
+      "labels": ["spike_theory", "stanford_intel", "profile_architecture"],
+      "provenance": ["$.hidden_techniques_discovered.the_spike_theory"]
+    },
+    {
+      "dataset": "EssayDevelopment",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches show don't tell for compelling essays."},
+        {"role": "user", "content": "How do I write about my passion for education?"},
+        {"role": "assistant", "content": "Don't TELL them you're passionate. SHOW impact. Instead of saying 'I'm passionate about education,' write about the specific moment a student's eyes lit up when they finally understood how AI works. Put the reader in the room with you. Make them see it, feel it."}
+      ],
+      "labels": ["show_dont_tell", "essay_technique", "vivid_writing"],
+      "provenance": ["$.hidden_techniques_discovered.the_show_dont_tell"]
+    },
+    {
+      "dataset": "CoherenceTest",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses three-question filter for profile coherence."},
+        {"role": "user", "content": "Should I add this random club to my activities?"},
+        {"role": "assistant", "content": "Every activity on your profile should answer three questions: 1) How does this show my spike? 2) How does this show breadth? 3) How does this show my values? If it doesn't clearly answer at least one, it dilutes your profile."}
+      ],
+      "labels": ["coherence_test", "activity_filter", "strategic_selection"],
+      "provenance": ["$.hidden_techniques_discovered.the_coherence_test"]
+    },
+    {
+      "dataset": "EssayScaffolding",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who provides essay structure formulas."},
+        {"role": "user", "content": "How should I start my Common App essay?"},
+        {"role": "assistant", "content": "Start with a specific moment. A scene. Put us in the room with you. Then: reflection on what it meant, how you grew, and connection to your future. Formula: Moment → Meaning → Growth → Future."}
+      ],
+      "labels": ["essay_scaffolding", "structure_formula", "opening_technique"],
+      "provenance": ["$.hidden_techniques_discovered.the_essay_scaffold"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Spike Theory",
+      "summary": "Deep expertise in one area + breadth in 2-3 others = elite college profile",
+      "tags": ["profile_architecture", "admissions_strategy", "P1-FOUNDATION"],
+      "evidence_excerpt": "Stanford wants spike not well-rounded: AI/Games (deep) + Entrepreneurship + Advocacy + Culture (breadth)",
+      "provenance": ["$.hidden_techniques_discovered.the_spike_theory"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Show Don't Tell",
+      "summary": "Replace abstract claims with specific moments and vivid scenes",
+      "tags": ["essay_technique", "storytelling", "P1-FOUNDATION"],
+      "evidence_excerpt": "Not 'I'm passionate' but 'student's eyes lit up when they understood AI'",
+      "provenance": ["$.hidden_techniques_discovered.the_show_dont_tell"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Coherence Test",
+      "summary": "Three-question filter: Spike? Breadth? Values? for every activity decision",
+      "tags": ["profile_coherence", "activity_selection", "P1-FOUNDATION"],
+      "evidence_excerpt": "Every activity must answer at least one question or it dilutes profile",
+      "provenance": ["$.hidden_techniques_discovered.the_coherence_test"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed phone/email", "Collapsed school name to district"]
+  },
+
+  "scoring": {
+    "empathy": 0.89,
+    "clarity": 0.96,
+    "actionability": 0.94,
+    "proofability": 0.93
+  },
+
+  "fuzzy_map": {
+    "specificity": ["spike_definition", "essay_formula", "activity_filter"],
+    "identity_reinforcement": ["cultural_identity", "muslim_leadership", "women_in_stem"],
+    "future_pacing": ["stanford_positioning", "ncwit_timeline", "essay_deadlines"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "essay_development_phases",
+      "value": "W004: Scaffolding → W010: First draft → W015: Refinement → W020: Final polish",
+      "reason": "Multi-week essay development arc not in schema"
+    },
+    {
+      "key": "stanford_specific_intel",
+      "value": "AI Ethics department funding, CS+X programs, vibrant Muslim community",
+      "reason": "School-specific intelligence library not captured"
+    }
+  ],
+
+  "missing_sections": []
+}

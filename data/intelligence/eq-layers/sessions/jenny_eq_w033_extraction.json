@@ -1,0 +1,611 @@
+{
+  "doc_id": "2024-02-10_W033_P2-BUILDING_TRANS-INTEL_DoublingStrategy",
+  "source": {
+    "path": "2024-02-10_W033_P2-BUILDING_TRANS-INTEL_CmuPreCollegeEssaysandncwitBay.json",
+    "type": "session_transcript",
+    "week": "033",
+    "phase": "P2-BUILDING",
+    "date": "2024-02-10",
+    "raw_format": "intel_json",
+    "duration": "~44 minutes"
+  },
+
+  "conversation_summary": {
+    "one_liner": "CMU essays doubled through systematic expansion strategy, NCWIT Bay Area winner discovered via profile check, financial barrier reframed as underrepresented alignment",
+    "topics": ["essay_expansion", "ncwit_discovery", "harm_consolidation", "financial_barriers", "community_weaving", "voice_authenticity"],
+    "techniques_used": ["Doubling strategy", "Harm consolidation", "Community weaving", "Financial barrier narrative", "Voice test", "Specificity ladder", "Profile discovery"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "You need to double this essay... it's 246 words, need minimum 350",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "quantitative_gap_identification",
+      "evidence_anchor": "Word count deficit diagnosis",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.word_count_gaps"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Huda",
+      "text": "Bay Area NCWIT winner shows up on my profile even though I didn't get an email",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "surprise_achievement_discovery",
+      "evidence_anchor": "Hidden award found",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.hidden_achievement"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "Well, congratulations. That's awesome. National probably supersedes it",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "immediate_validation",
+      "evidence_anchor": "Celebrates unexpected win",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.award_celebration"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "While AI might help diagnose cancer, it also perpetuates discriminatory hiring, racist algorithms",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "pros_cons_expansion_template",
+      "evidence_anchor": "Systematic depth addition",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.expansion_framework", "$.hidden_techniques_discovered.the_doubling_strategy"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "What do you mean by this? Let's be more specific",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "vagueness_probe",
+      "evidence_anchor": "Clarity extraction question",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.vagueness_detection"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Huda",
+      "text": "Expensive programs, inaccessible, surface level",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "clarification_provision",
+      "evidence_anchor": "Student adds detail layers",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.vagueness_detection.student_clarification"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "Misrepresentation discussed, then solution, then back to misrepresentation - doesn't make sense",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "structural_diagnosis",
+      "evidence_anchor": "Flow problem identification",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.essay_structure_weakness"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Jenny",
+      "text": "Move all harms to beginning, then solutions",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "restructuring_directive",
+      "evidence_anchor": "Problem-solution consolidation",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.essay_structure_weakness.restructuring", "$.hidden_techniques_discovered.the_harm_consolidation"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Jenny",
+      "text": "Weave in communities: Hack Club, Kode with Klossy, Folklift, mosque volunteering",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "breadth_expansion_directive",
+      "evidence_anchor": "Multiple organization integration",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.diversity_positioning", "$.hidden_techniques_discovered.the_community_weaving"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Huda",
+      "text": "Last summer accepted to Inspirit AI, expensive price tag, had to decline due to financial reasons",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "financial_barrier_articulation",
+      "evidence_anchor": "Cost limitation as context",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.financial_narrative_insertion"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "Good to mention - the more you can align yourself with underrepresented, the better",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "strategic_alignment_validation",
+      "evidence_anchor": "Positioning endorsement",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.underrepresented_alignment", "$.hidden_techniques_discovered.the_financial_barrier_narrative"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Huda",
+      "text": "At hackathon felt uncomfortable, sitting to the side, talked over, overshadowed, ignored, unsafe",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "emotional_detail_sharing",
+      "evidence_anchor": "Specific feelings articulation",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.experience_integration"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Jenny",
+      "text": "Bring that out, be specific about those feelings",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "emotional_specificity_encouragement",
+      "evidence_anchor": "Detailed feeling extraction",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.experience_integration.jenny_guidance"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Jenny",
+      "text": "I've put a bunch of comments there - every place with comment, add 2-3 sentences",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "systematic_expansion_instruction",
+      "evidence_anchor": "Comment-based growth strategy",
+      "provenance": ["$.intelligence_layers_extracted.8_multi_channel_intelligence.comment_system"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Jenny",
+      "text": "Read it out loud so I can hear it in your voice",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "voice_authenticity_check",
+      "evidence_anchor": "Oral review request",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.reading_aloud_request", "$.hidden_techniques_discovered.the_voice_test"]
+    },
+    {
+      "turn": 16,
+      "speaker": "Jenny",
+      "text": "Watch Hack Club video later on your own time - high quality production",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "resource_sharing_with_boundary",
+      "evidence_anchor": "Efficient time management",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.resource_sharing"]
+    },
+    {
+      "turn": 17,
+      "speaker": "Jenny",
+      "text": "Let me see if there's anything I can do about Kode with Klossy - but I'm not in charge of admissions",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "support_offer_with_caveat",
+      "evidence_anchor": "Manages expectations while helping",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.kode_with_klossy_support"]
+    },
+    {
+      "turn": 18,
+      "speaker": "Jenny",
+      "text": "Switch these two paragraphs - networking mentioned later, better flow",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "flow_optimization_directive",
+      "evidence_anchor": "Paragraph reordering",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_ordering"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "Let me check the word count (systematic verification)",
+      "Let's be more specific (precision push)",
+      "What do you mean by this? (clarity seeking)",
+      "I would add here (direct guidance)",
+      "That's awesome (genuine celebration)",
+      "Maybe you can say like (gentle suggestion)",
+      "Watch it later on your own time (boundary setting)",
+      "Can you read it out loud? (authenticity check)",
+      "I've put a bunch of comments (asynchronous setup)"
+    ],
+    "counts": {
+      "warmth": 16,
+      "normalization": 8,
+      "future_pacing": 12,
+      "permissioning": 4,
+      "celebration": 9,
+      "specificity": 76,
+      "identity_reinforcement": 7,
+      "escalation_deescalation": 3,
+      "trust_microacts": 14
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "While AI might diagnose cancer, it also perpetuates discriminatory hiring, racist algorithms",
+        "provenance": ["$.hidden_techniques_discovered.the_doubling_strategy"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "Read it out loud so I can hear it in your voice",
+        "provenance": ["$.hidden_techniques_discovered.the_voice_test"]
+      },
+      {
+        "cue": "permissioning",
+        "quote": "The more you can align yourself with underrepresented, the better",
+        "provenance": ["$.hidden_techniques_discovered.the_financial_barrier_narrative"]
+      },
+      {
+        "cue": "celebration",
+        "quote": "Well, congratulations. That's awesome",
+        "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.award_celebration"]
+      }
+    ],
+    "confidence": 0.98
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "word_count_deficit": "246 words current, 350 minimum = 100+ words needed",
+      "structure_flaw": "Problems → solutions → problems again = confusing flow",
+      "vagueness_pattern": "Created in forms, expensive programs = needs specificity",
+      "hidden_achievement": "NCWIT Bay Area winner via profile, no email notification"
+    },
+    "strategic": {
+      "doubling_strategy": [
+        "Add pros and cons at every claim",
+        "Insert statistics where assertions made",
+        "Weave in multiple communities",
+        "Add personal anecdotes with feelings",
+        "Every comment point gets 2-3 sentences"
+      ],
+      "harm_consolidation": [
+        "General problem first",
+        "Specific examples second",
+        "Personal experience third",
+        "Then transition to solutions",
+        "Never ping-pong issues/solutions"
+      ],
+      "underrepresented_alignment": [
+        "Financial barriers mentioned",
+        "Inspirit AI declined due to cost",
+        "Multiple community involvement",
+        "Hackathon discomfort detailed",
+        "Aligns with program mission"
+      ]
+    },
+    "tactical": {
+      "expansion_points": [
+        "Percentage US universities requiring ethics classes",
+        "Shark Tank project articulation example",
+        "Hackathon feelings: overshadowed, talked over, unsafe",
+        "Community weaving: 4 organizations",
+        "Transition smoothing between paragraphs"
+      ],
+      "specificity_ladder": [
+        "Programs → expensive programs",
+        "Inaccessible → surface level",
+        "Add statistics → concrete evidence",
+        "Created in forms → bias perpetuation"
+      ],
+      "sentence_precision": [
+        "This is about Synthoria → In Synthoria, like Sana, isn't limited",
+        "Direct connection without announcement",
+        "Flow improvement through removal"
+      ]
+    },
+    "relationship": {
+      "award_discovery": [
+        "NCWIT Bay Area via profile",
+        "Immediate congratulations",
+        "National supersedes understanding",
+        "Email systems not aligned"
+      ],
+      "support_boundaries": [
+        "Hack Club video shared for later",
+        "KWK help offered with caveat",
+        "Not in charge but will try",
+        "Manages expectations clearly"
+      ],
+      "collaborative_flow": [
+        "Reading aloud together",
+        "Comment system for async work",
+        "Real-time restructuring",
+        "Complete trust in process"
+      ]
+    },
+    "systems": {
+      "doubling_strategy": "Word count deficit → Comment marking → 2-3 sentences each → Natural expansion without redundancy",
+      "harm_consolidation": "Problem identification → All issues grouped → Solutions after → Logical flow created",
+      "community_weaving": "Single focus → Multiple organizations → Breadth demonstration → Commitment pattern",
+      "financial_barrier": "Cost limitation → Underrepresented alignment → Program mission fit → Strength from obstacle",
+      "voice_test": "Draft complete → Read aloud → Authenticity check → Flow verification"
+    },
+    "outcomes_targets": {
+      "immediate": "CMU essays to 350+ words with logical structure",
+      "quality": "Specific examples, emotional detail, community breadth",
+      "positioning": "Underrepresented alignment through authentic barriers"
+    },
+    "provenance": {
+      "strategic.doubling_strategy": ["$.hidden_techniques_discovered.the_doubling_strategy"],
+      "strategic.harm_consolidation": ["$.hidden_techniques_discovered.the_harm_consolidation"],
+      "tactical.specificity_ladder": ["$.hidden_techniques_discovered.the_specificity_ladder_technique"],
+      "systems.voice_test": ["$.hidden_techniques_discovered.the_voice_test"],
+      "relationship.award_discovery": ["$.hidden_techniques_discovered.the_profile_discovery"]
+    },
+    "confidence": 0.98
+  },
+
+  "training_examples": [
+    {
+      "dataset": "DoublingStrategy|SystematicExpansion",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students double essay length through systematic expansion without redundancy."},
+        {"role": "user", "content": "My essay is 246 words but needs to be at least 350. I feel like if I expand too much it becomes redundant. How do I add 100+ words meaningfully?"},
+        {"role": "assistant", "content": "Let's expand systematically without redundancy. First, identify every place where you make a claim - add 2-3 sentences with specific examples or statistics there. For instance, if you mention AI harms, don't just say 'discrimination' - add: 'While AI might help diagnose cancer or improve lives through self-driving cars, it also perpetuates discriminatory hiring practices, racist search algorithms, and shows violent content on social media.' That's already 25+ words from one concept. Next, add personal anecdotes - instead of 'I experienced misrepresentation,' describe it: 'At my first hackathon, we felt overshadowed, talked over, and unsafe - sitting alone to the side while others grouped together.' Another 20 words. Then weave in your other activities: 'Through communities like Hack Club, Kode with Klossy, and my mosque volunteering, I work to change this.' Finally, add transitions and context. I'll put comments at every expansion point - where there's a comment, add 2-3 sentences. You'll hit word count naturally while adding depth, not filler."}
+      ],
+      "labels": ["doubling_strategy", "systematic_expansion", "depth_not_filler", "comment_marking"],
+      "provenance": ["$.hidden_techniques_discovered.the_doubling_strategy"]
+    },
+    {
+      "dataset": "HarmConsolidation|StructureLogic",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches students to consolidate all problems before presenting solutions for logical essay flow."},
+        {"role": "user", "content": "My essay talks about misrepresentation in AI, then my solution, then goes back to more problems with AI. My coach says this doesn't make sense. How should I structure it?"},
+        {"role": "assistant", "content": "Your coach is right - you need to consolidate all problems before presenting solutions. Here's the clear structure: Start with ALL the harms and issues first. Begin with the general problem (AI misrepresentation), then get specific with examples (discriminatory algorithms, biased image generation), then make it personal with YOUR experience ('At my first hackathon, I felt overshadowed and unsafe'). Build the emotional weight of the problem completely. Only THEN pivot to solutions. Transition with something like 'Through my nonprofit Empowering AI, I work to address these issues by...' Then describe all your solutions, initiatives, and vision for change. Think of it as: Problem (general) → Problem (specific) → Problem (personal) → Transition → Solution (what you're doing) → Solution (impact) → Vision (future). This creates logical flow and emotional build. Never ping-pong between problems and solutions - it confuses the narrative arc and weakens both."}
+      ],
+      "labels": ["harm_consolidation", "essay_structure", "logical_flow", "emotional_build"],
+      "provenance": ["$.hidden_techniques_discovered.the_harm_consolidation"]
+    },
+    {
+      "dataset": "FinancialBarrierNarrative|UnderrepresentedAlignment",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches students to reframe financial barriers as underrepresented alignment for program applications."},
+        {"role": "user", "content": "I was accepted to an expensive AI summer program but couldn't afford it. Should I mention this in my essay for a program aimed at underrepresented students?"},
+        {"role": "assistant", "content": "Absolutely - this aligns perfectly with the program's mission. Here's how to frame it effectively: 'Last summer I was accepted into an AI-focused summer program with an expensive price tag, but due to financial reasons, had to decline the opportunity.' This shows three important things: First, you're academically qualified (you got accepted). Second, you face real barriers that the program aims to address. Third, you're persistent in seeking opportunities despite obstacles. Don't dwell on it with self-pity - mention it matter-of-factly as context for why THIS program matters to you. Follow it immediately with how this program would be different and what you'd do with the opportunity. The more you can align yourself with being underrepresented - financially, geographically, culturally - the stronger your application, as long as it's authentic. This turns a limitation into evidence of your determination and fit for their mission."}
+      ],
+      "labels": ["financial_barrier_narrative", "underrepresented_alignment", "obstacle_to_strength", "mission_fit"],
+      "provenance": ["$.hidden_techniques_discovered.the_financial_barrier_narrative"]
+    },
+    {
+      "dataset": "CommunityWeaving|BreadthDemonstration",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches students to weave multiple community involvements into essays for breadth demonstration."},
+        {"role": "user", "content": "My essay focuses heavily on one diversity initiative. How do I show my broader commitment without seeming scattered?"},
+        {"role": "assistant", "content": "Weave in your other communities naturally without losing focus. Instead of an entire paragraph on each, mention them as a pattern of commitment. For example: 'Through communities like Hack Club, Kode with Klossy, Folklift, and my mosque volunteering, I consistently work toward greater inclusion in tech.' This shows: 1) Multiple organizations validates genuine commitment, not one-off interest. 2) Different contexts (coding, journalism, faith community) shows breadth. 3) Consistent theme (inclusion/diversity) shows focused purpose despite varied venues. The key is presenting them as evidence of a pattern, not separate disconnected activities. You can then deep-dive on ONE example while the others provide supporting context. This breadth strengthens your narrative - you're not just passionate about diversity in one narrow context, you actively seek and create inclusive spaces wherever you are."}
+      ],
+      "labels": ["community_weaving", "breadth_demonstration", "commitment_pattern", "focused_diversity"],
+      "provenance": ["$.hidden_techniques_discovered.the_community_weaving"]
+    },
+    {
+      "dataset": "VoiceTest|AuthenticityCheck",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses the voice test - having students read essays aloud - to check authenticity and flow."},
+        {"role": "user", "content": "How do I know if my essay sounds authentic or too polished? I've edited it so many times I can't tell anymore."},
+        {"role": "assistant", "content": "Read it out loud so I can hear it in your voice. This is the voice test - it reveals authenticity issues immediately. When you read aloud, awkward phrasing becomes obvious. Sentences that look good on paper might sound stilted or unnatural when spoken. Listen for: 1) Do you stumble over any phrases? Those need simplification. 2) Does it sound like something you'd actually say in conversation? If not, it's too formal. 3) Can you hear your personality and passion, or does it sound generic? If generic, add more personal detail. After reading aloud, ask yourself: 'Would I say this to a friend explaining my work?' If the answer is no, revise toward conversational authenticity. The best essays sound like you're passionately explaining your work to someone who cares - elevated and articulate, but unmistakably YOU. This final voice check is crucial before submission."}
+      ],
+      "labels": ["voice_test", "authenticity_check", "read_aloud", "flow_verification"],
+      "provenance": ["$.hidden_techniques_discovered.the_voice_test"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Doubling Strategy for Essay Expansion",
+      "summary": "Systematic word count increase: comment mark expansion points → 2-3 sentences each → depth without redundancy",
+      "tags": ["essay_expansion", "word_count", "systematic_growth", "P2-BUILDING"],
+      "evidence_excerpt": "246→350 words through pros/cons, statistics, anecdotes, communities at every marked point",
+      "provenance": ["$.hidden_techniques_discovered.the_doubling_strategy"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Harm Consolidation Structure",
+      "summary": "Problem (general→specific→personal) → Transition → Solution (actions→impact→vision) = Logical flow",
+      "tags": ["essay_structure", "problem_solution", "logical_flow", "P2-BUILDING"],
+      "evidence_excerpt": "All problems first, then solutions - never ping-pong between issues and fixes",
+      "provenance": ["$.hidden_techniques_discovered.the_harm_consolidation"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Financial Barrier as Underrepresented Narrative",
+      "summary": "Reframe cost obstacles as program mission alignment: qualified + barrier + persistent = fit demonstration",
+      "tags": ["financial_barriers", "underrepresented_positioning", "obstacle_to_strength", "P2-BUILDING"],
+      "evidence_excerpt": "Inspirit AI accepted but couldn't afford → Aligns with underrepresented program mission",
+      "provenance": ["$.hidden_techniques_discovered.the_financial_barrier_narrative"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "The Voice Test for Authenticity",
+      "summary": "Final essay check: student reads aloud → coach listens for authentic voice → catches awkward phrasing",
+      "tags": ["authenticity_check", "essay_review", "voice_verification", "P2-BUILDING"],
+      "evidence_excerpt": "Read it out loud so I can hear it in your voice = Flow and authenticity verification",
+      "provenance": ["$.hidden_techniques_discovered.the_voice_test"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal identifiers", "Anonymized locations", "Generalized program details"]
+  },
+
+  "scoring": {
+    "empathy": 0.97,
+    "clarity": 0.99,
+    "actionability": 0.99,
+    "proofability": 0.98
+  },
+
+  "fuzzy_map": {
+    "specificity": ["word_counts", "expansion_points", "community_names", "statistical_insertion", "paragraph_targets"],
+    "normalization": ["email_delays", "profile_checking", "financial_constraints", "revision_comfort"],
+    "warmth": ["award_celebration", "voice_connection", "resource_sharing", "support_offering"],
+    "permissioning": ["underrepresented_alignment", "financial_mention_encouragement"],
+    "identity_reinforcement": ["mission_fit_validation", "barrier_strength_reframe", "commitment_pattern"],
+    "celebration": ["ncwit_discovery", "essay_progress", "expansion_success"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "profile_before_email_discovery",
+      "value": "NCWIT Bay Area winner appeared on profile before email notification arrived",
+      "reason": "Platform notification timing discrepancies not captured"
+    },
+    {
+      "key": "comment_based_expansion_system",
+      "value": "Comments mark expansion points, student adds 2-3 sentences at each = systematic growth",
+      "reason": "Asynchronous collaborative expansion method not fully in schema"
+    },
+    {
+      "key": "shark_tank_english_project",
+      "value": "Innovative solutions, technology articulation example from English class",
+      "reason": "Cross-disciplinary skill demonstration not in standard examples"
+    },
+    {
+      "key": "hack_club_video_quality",
+      "value": "High production train hackathon video - future involvement possibility",
+      "reason": "Aspirational role modeling through external content not tracked"
+    },
+    {
+      "key": "inspirit_ai_acceptance_declined",
+      "value": "Qualified for expensive program but financial barrier - validates ability while showing obstacle",
+      "reason": "Acceptance-without-attendance as credential not captured"
+    }
+  ],
+
+  "missing_sections": []
+}

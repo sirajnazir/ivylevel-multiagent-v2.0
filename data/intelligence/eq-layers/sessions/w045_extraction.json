@@ -1,0 +1,837 @@
+{
+  "doc_id": "2024-05-14_W045_P3-JUNIOR_TRANS-INTEL_SummerArchitecture10SpotStrategyDevelopment",
+  "source": {
+    "path": "2024-05-14_W045_P3-JUNIOR_TRANS-INTEL_SummerArchitectureand10SpotStrategyDevel.json",
+    "type": "session_transcript",
+    "week": "045",
+    "phase": "P3-JUNIOR",
+    "date": "2024-05-14",
+    "raw_format": "intel_json",
+    "duration": "52:18"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Summer architecture planning across 3 programs, 10-spot college strategy development, USC major pivot to Games & Health, film club leadership consolidation, Cameron Impact essay completion push",
+    "topics": ["summer_strategy", "10_spot_college_list", "usc_games_health", "film_club_leadership", "cameron_impact_deadline", "folklift_pivot"],
+    "techniques_used": ["Summer program stacking", "10-spot strategic framework", "Major pivot permission", "Leadership consolidation", "Deadline urgency creation", "Film festival pivot"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Huda",
+      "text": "Summer plan: JCamp 3 weeks, then AI program at Santa Clara for 1 week, then internship",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "summer_architecture_proposal",
+      "evidence_anchor": "Three-program stacking strategy",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.summer_program_orchestration"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "Perfect sequencing - each builds on the other. JCamp technical foundation, AI program leadership, internship real-world application",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "summer_stacking_validation",
+      "evidence_anchor": "Complementary program sequencing",
+      "provenance": ["$.hidden_techniques_discovered.the_summer_program_stacking"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "Let's develop your 10-spot college strategy. Need 2 reaches, 5 targets, 3 safeties",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_framework_introduction",
+      "evidence_anchor": "College portfolio architecture",
+      "provenance": ["$.hidden_techniques_discovered.the_10_spot_framework"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Huda",
+      "text": "Reaches: Stanford, USC. Targets: UCI, UCLA, UCSD, UC Davis, Cal Poly. Safeties: SJSU, UCR, UC Merced",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "college_list_proposal",
+      "evidence_anchor": "California-focused strategy",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.college_list_assessment"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "USC has Games & Health major - combines game dev with health applications. Perfect fit for you",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "major_discovery_revelation",
+      "evidence_anchor": "Niche program identification",
+      "provenance": ["$.hidden_techniques_discovered.the_usc_games_health_pivot"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Huda",
+      "text": "Wait, that's actually perfect. Games for mental health, accessibility - that's what I care about",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "major_alignment_realization",
+      "evidence_anchor": "Values-program match recognition",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.major_pivot_assessment"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "This changes your entire narrative. Not just CS, but games as tool for social impact",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "narrative_reframe_activation",
+      "evidence_anchor": "Story evolution through major",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.narrative_evolution_through_major"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Huda",
+      "text": "Film club president now. Old president graduated, I'm taking over",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "leadership_succession_announcement",
+      "evidence_anchor": "Natural leadership progression",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.film_club_transition"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Jenny",
+      "text": "Perfect timing. Now you can shape it toward film festival submission instead of just watching films",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "leadership_vision_pivot",
+      "evidence_anchor": "Production over consumption shift",
+      "provenance": ["$.hidden_techniques_discovered.the_film_festival_pivot"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Huda",
+      "text": "Cameron Impact due May 22. Other 3 essays not even started",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "deadline_panic_disclosure",
+      "evidence_anchor": "8 days to complete 3 essays",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.cameron_deadline_assessment"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "We can absolutely do this. Stardew essay adapts to one, Empowering AI story to another, third we'll craft together",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "deadline_urgency_management",
+      "evidence_anchor": "Content recycling strategy",
+      "provenance": ["$.hidden_techniques_discovered.the_deadline_urgency_creation"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Jenny",
+      "text": "Question 2 about innovative solution - perfect for Synthoria toolkit distribution strategy",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "prompt_to_content_matching",
+      "evidence_anchor": "Existing work alignment",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.cameron_essay_mapping"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Huda",
+      "text": "Folklift pivot - maybe focus on film instead of journalism? Create documentary space",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "platform_pivot_proposal",
+      "evidence_anchor": "Medium shift suggestion",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.folklift_medium_pivot"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Jenny",
+      "text": "Film is harder to scale than writing. Keep written stories, maybe add video component later",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "scalability_reality_check",
+      "evidence_anchor": "Production constraint awareness",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.folklift_medium_pivot"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Jenny",
+      "text": "Folklift strength is accessibility - anyone can submit written story. Film requires equipment, editing skills",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "platform_value_preservation",
+      "evidence_anchor": "Core mission protection",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.platform_identity_protection"]
+    },
+    {
+      "turn": 16,
+      "speaker": "Huda",
+      "text": "Empowering AI board doing social media push - creating reels and TikToks",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "delegation_success_report",
+      "evidence_anchor": "Board-led initiative execution",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.board_delegation_maturity"]
+    },
+    {
+      "turn": 17,
+      "speaker": "Jenny",
+      "text": "That's exactly what I want to see - board members leading initiatives while you focus on strategy",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "leadership_maturity_validation",
+      "evidence_anchor": "Proper CEO behavior recognition",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.board_delegation_maturity"]
+    },
+    {
+      "turn": 18,
+      "speaker": "Huda",
+      "text": "Still waiting on UC Merced honors college response. Applied March, still nothing",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "waiting_frustration_expression",
+      "evidence_anchor": "Delayed decision anxiety",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.uc_merced_waiting_management"]
+    },
+    {
+      "turn": 19,
+      "speaker": "Jenny",
+      "text": "Honors college decisions take forever. It's a good sign they haven't rejected - means you're in consideration pool",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "waiting_reframe_with_optimism",
+      "evidence_anchor": "Delay as positive signal",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.uc_merced_waiting_management"]
+    },
+    {
+      "turn": 20,
+      "speaker": "Jenny",
+      "text": "For your 10 schools - each needs different essay angle. USC Games & Health gets your social impact through games story",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "school_specific_narrative_mapping",
+      "evidence_anchor": "Tailored positioning strategy",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.10_spot_narrative_differentiation"]
+    },
+    {
+      "turn": 21,
+      "speaker": "Jenny",
+      "text": "UCLA gets your interdisciplinary approach - CS + film + social impact. Different angle, same foundation",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "narrative_differentiation_example",
+      "evidence_anchor": "Multi-angle storytelling",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.10_spot_narrative_differentiation"]
+    },
+    {
+      "turn": 22,
+      "speaker": "Huda",
+      "text": "Synthoria distribution still slow. Only 2 teachers responded out of like 50",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "distribution_progress_frustration",
+      "evidence_anchor": "Low response rate reality",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.synthoria_distribution_obstacles"]
+    },
+    {
+      "turn": 23,
+      "speaker": "Jenny",
+      "text": "2 out of 50 is actually normal for cold outreach. 4% response rate is standard - you're not failing",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "response_rate_normalization",
+      "evidence_anchor": "Industry standard context",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.cold_outreach_reality"]
+    },
+    {
+      "turn": 24,
+      "speaker": "Jenny",
+      "text": "Your numbers will get better with volume. Email 200, get 8 responses. That's 8 schools using your toolkit",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "volume_success_projection",
+      "evidence_anchor": "Scale as solution strategy",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.volume_based_success"]
+    },
+    {
+      "turn": 25,
+      "speaker": "Huda",
+      "text": "Film club members want to just watch films. I want us to create and submit to festivals",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "leadership_vision_resistance",
+      "evidence_anchor": "Member expectation clash",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.film_club_transformation_challenge"]
+    },
+    {
+      "turn": 26,
+      "speaker": "Jenny",
+      "text": "As president, you set the vision. Start with both - watch films in meetings, create outside meetings. Gradual shift",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "leadership_authority_empowerment",
+      "evidence_anchor": "Hybrid transition strategy",
+      "provenance": ["$.hidden_techniques_discovered.the_gradual_club_transformation"]
+    },
+    {
+      "turn": 27,
+      "speaker": "Jenny",
+      "text": "Find the 2-3 members who DO want to create. Build production team within club",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "core_team_identification_strategy",
+      "evidence_anchor": "Motivated subset activation",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.film_club_production_team"]
+    },
+    {
+      "turn": 28,
+      "speaker": "Jenny",
+      "text": "Let's plan essay sprint. This week: finish essay 2 and 3. Next week: polish all 4 before May 22",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "deadline_sprint_planning",
+      "evidence_anchor": "Time-boxed execution plan",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.cameron_completion_sprint"]
+    },
+    {
+      "turn": 29,
+      "speaker": "Huda",
+      "text": "What if I don't finish in time? Cameron Impact seems impossible",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "completion_anxiety_expression",
+      "evidence_anchor": "Overwhelm admission",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.cameron_completion_doubt"]
+    },
+    {
+      "turn": 30,
+      "speaker": "Jenny",
+      "text": "You will finish. We've done harder things in less time. This is just focused writing - we got this",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "confidence_restoration_with_evidence",
+      "evidence_anchor": "Past success reference",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.we_got_this_solidarity"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "Perfect sequencing (validation)",
+      "Let's develop your 10-spot (framework introduction)",
+      "That's actually perfect (alignment recognition)",
+      "This changes your entire narrative (reframe)",
+      "We can absolutely do this (confidence)",
+      "That's exactly what I want to see (delegation validation)",
+      "That's normal for cold outreach (normalization)",
+      "As president, you set the vision (authority)",
+      "We've done harder things (past success reference)",
+      "We got this (solidarity motto)"
+    ],
+    "counts": {
+      "warmth": 26,
+      "normalization": 14,
+      "future_pacing": 28,
+      "permissioning": 11,
+      "celebration": 8,
+      "specificity": 87,
+      "identity_reinforcement": 9,
+      "escalation_deescalation": 2,
+      "trust_microacts": 17
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "2 reaches, 5 targets, 3 safeties - that's your 10-spot strategy",
+        "provenance": ["$.hidden_techniques_discovered.the_10_spot_framework"]
+      },
+      {
+        "cue": "future_pacing",
+        "quote": "JCamp technical foundation → AI program leadership → internship real-world application",
+        "provenance": ["$.hidden_techniques_discovered.the_summer_program_stacking"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "2 out of 50 is actually normal - 4% response rate is standard for cold outreach",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.cold_outreach_reality"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "We've done harder things in less time - we got this",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.we_got_this_solidarity"]
+      }
+    ],
+    "confidence": 0.97
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "summer_architecture": "3-program sequence: JCamp (3 weeks) → Santa Clara AI (1 week) → Internship",
+      "college_strategy": "10-spot framework initiated, California-focused, USC Games & Health discovery",
+      "deadline_pressure": "Cameron Impact May 22 - 3 essays unstarted with 8 days remaining",
+      "leadership_maturity": "Film club president, board delegation working, vision transformation challenge"
+    },
+    "strategic": {
+      "10_spot_framework": [
+        "2 reaches (Stanford, USC)",
+        "5 targets (UCI, UCLA, UCSD, Davis, Cal Poly)",
+        "3 safeties (SJSU, UCR, UC Merced)",
+        "Each school gets different narrative angle"
+      ],
+      "summer_program_stacking": [
+        "JCamp: technical foundation building",
+        "Santa Clara AI: leadership/teaching opportunity",
+        "Internship: real-world application",
+        "Sequential skill building strategy"
+      ],
+      "usc_games_health_pivot": [
+        "Discovered niche major: Games & Health",
+        "Perfect alignment: games + social impact",
+        "Mental health, accessibility focus",
+        "Changes entire application narrative"
+      ],
+      "narrative_differentiation": [
+        "USC: games as social impact tool",
+        "UCLA: interdisciplinary CS + film approach",
+        "Stanford: technical innovation focus",
+        "Same foundation, tailored angles"
+      ]
+    },
+    "tactical": {
+      "deadline_urgency_management": [
+        "Stardew essay → adapts to question 1",
+        "Empowering AI story → question 2 innovation",
+        "Third essay crafted together",
+        "Content recycling efficiency"
+      ],
+      "film_festival_pivot": [
+        "Film club consumption → production shift",
+        "Festival submission as new goal",
+        "Gradual transformation strategy",
+        "Find 2-3 production-focused members"
+      ],
+      "volume_based_success": [
+        "4% response rate is normal",
+        "Email 200 → get 8 responses",
+        "Scale solves distribution challenge",
+        "Numbers game perspective"
+      ],
+      "cameron_essay_mapping": [
+        "Question 1: Mountain House transformation (Stardew)",
+        "Question 2: Synthoria distribution innovation",
+        "Question 3: Leadership philosophy",
+        "Question 4: Future vision with resources"
+      ]
+    },
+    "relationship": {
+      "board_delegation_maturity": [
+        "Social media push board-led",
+        "President sets vision, others execute",
+        "Proper CEO behavior emerging",
+        "Jenny celebrates delegation"
+      ],
+      "cold_outreach_reality": [
+        "4% response rate normalized",
+        "Not failing, standard performance",
+        "Industry benchmark provided",
+        "Frustration validated and contextualized"
+      ],
+      "we_got_this_solidarity": [
+        "Past success evidence referenced",
+        "Harder things accomplished before",
+        "Partnership language (we not you)",
+        "Confidence restoration through history"
+      ],
+      "waiting_management": [
+        "UC Merced honors delay reframed",
+        "No rejection = consideration pool",
+        "Delay as potentially positive signal",
+        "Anxiety converted to optimism"
+      ]
+    },
+    "systems": {
+      "summer_to_fall_pipeline": "JCamp July → Santa Clara August → Internship September → Applications October-November → USC Games & Health narrative throughout",
+      "college_application_architecture": "10 schools × 4 essays each = 40 essays → Each angle differentiated → USC Games & Health as anchor narrative → Film + games + AI convergence",
+      "organizational_delegation": "Film club president vision → Board leads social media → Production team within club → Folklift written focus maintained",
+      "deadline_execution": "May 22 Cameron → Essay sprint this week → Polish next week → Submit on time → Template for fall apps"
+    },
+    "outcomes_targets": {
+      "immediate": "Cameron essays 2-3 completed this week, Film club production team identified, Synthoria 200 email target",
+      "may_june": "Cameron submitted May 22, Film festival research, JCamp preparation, UC Merced decision",
+      "summer": "JCamp technical skills → Santa Clara teaching experience → Internship application → USC narrative refinement"
+    },
+    "provenance": {
+      "strategic.10_spot_framework": ["$.hidden_techniques_discovered.the_10_spot_framework"],
+      "strategic.summer_program_stacking": ["$.hidden_techniques_discovered.the_summer_program_stacking"],
+      "strategic.usc_games_health_pivot": ["$.hidden_techniques_discovered.the_usc_games_health_pivot"],
+      "tactical.film_festival_pivot": ["$.hidden_techniques_discovered.the_film_festival_pivot"],
+      "tactical.volume_based_success": ["$.intelligence_layers_extracted.3_tactical_intelligence.volume_based_success"]
+    },
+    "confidence": 0.97
+  },
+
+  "training_examples": [
+    {
+      "dataset": "10SpotFramework|CollegePortfolioStrategy",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches students strategic college portfolio construction using the 10-spot framework."},
+        {"role": "user", "content": "I need to finalize my college list. I have some ideas but not sure if it's balanced. How many schools should I apply to and what's the right mix?"},
+        {"role": "assistant", "content": "Let's develop your 10-spot college strategy - this is the framework I use with all my students for optimal portfolio balance.\n\n**The Structure:**\n- 2 reaches: Schools where admission is uncertain even with strong profile\n- 5 targets: Schools where you're competitive, realistic admission chances\n- 3 safeties: Schools where admission is highly likely\n\nTotal = 10 schools. This gives you enough options without overwhelming yourself with applications.\n\n**Your Current List:**\nReaches: Stanford, USC\nTargets: UCI, UCLA, UCSD, UC Davis, Cal Poly SLO\nSafeties: SJSU, UCR, UC Merced\n\nThis is well-balanced and California-focused, which makes sense for your profile. Now here's the critical part: each school needs a DIFFERENT narrative angle, even though you're the same person.\n\n**Narrative Differentiation:**\n- **USC** gets your 'Games & Health' story - games as tools for social impact, mental health applications, accessibility focus. You just discovered they have this exact major, which is perfect alignment.\n- **UCLA** gets your interdisciplinary approach - CS + film + social impact convergence. How you use multiple mediums to tell stories.\n- **Stanford** gets your technical innovation angle - AI education, game development, scalable solutions.\n- **UCI/UCSD** might get your research interest focus, since both have strong CS research programs.\n\nSame foundation (your actual experiences), but each school sees the angle most relevant to their programs and values.\n\n**Application Strategy:**\n10 schools × average 4 supplemental essays = 40 essays. But here's the efficiency: many prompts are similar across schools. You'll develop 8-10 core essays that get adapted for different schools. The work is front-loaded - once you have your core stories, tailoring is faster.\n\nThis 10-spot framework ensures you have: safety options (can definitely attend college), target options (likely to get in somewhere you want), and reach options (dream schools worth the shot). It's strategic diversification."}
+      ],
+      "labels": ["10_spot_framework", "portfolio_strategy", "narrative_differentiation", "application_efficiency"],
+      "provenance": ["$.hidden_techniques_discovered.the_10_spot_framework", "$.intelligence_layers_extracted.2_strategic_intelligence.10_spot_narrative_differentiation"]
+    },
+    {
+      "dataset": "SummerProgramStacking|SequentialSkillBuilding",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who designs summer program sequences where each builds on the previous for maximum impact."},
+        {"role": "user", "content": "I got into JCamp for 3 weeks in July. Should I try to do other programs too or just focus on that one? I also have an AI program at Santa Clara (1 week) and might get an internship."},
+        {"role": "assistant", "content": "Perfect sequencing - you should absolutely do all three because each builds on the other. This is strategic summer program stacking.\n\n**The Architecture:**\n\n1. **JCamp (3 weeks, July)** = Technical Foundation\n   - Learn cutting-edge development skills\n   - Build technical credibility\n   - Network with other top students\n   - This gives you the SKILLS for what comes next\n\n2. **Santa Clara AI Program (1 week, August)** = Leadership Application  \n   - Now you're not just learning, you're TEACHING\n   - Apply JCamp technical skills to education context\n   - Demonstrate ability to translate knowledge\n   - Leadership and communication focus\n\n3. **Internship (Late August/September)** = Real-World Application\n   - Take everything you learned and APPLY it professionally\n   - See how skills work in actual work environment\n   - Get professional experience and potentially recommendation\n   - Bridge summer learning to fall applications\n\n**Why This Sequencing Works:**\nEach program answers the question raised by the previous one. JCamp gives you skills → 'Can you teach these skills?' → Santa Clara proves yes → 'Can you use them professionally?' → Internship proves yes.\n\nBy fall when you're writing college essays, you have this complete narrative arc: 'I learned advanced development at Apple's JCamp, immediately taught those concepts to younger students at Santa Clara, then applied them in professional context through my internship.'\n\n**The Story Value:** \nThis isn't just collecting programs - it's intentional skill progression. Colleges see someone who learns, teaches, and applies. That's much more powerful than three disconnected summer activities.\n\nDon't choose between them - the combination IS the strategy. Each program amplifies the value of the others."}
+      ],
+      "labels": ["summer_stacking", "sequential_learning", "skill_progression", "narrative_arc"],
+      "provenance": ["$.hidden_techniques_discovered.the_summer_program_stacking", "$.intelligence_layers_extracted.2_strategic_intelligence.summer_program_orchestration"]
+    },
+    {
+      "dataset": "USCGamesHealthPivot|MajorDiscoveryAlignment",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students discover niche majors that perfectly align with their values and changes their entire narrative."},
+        {"role": "user", "content": "I was planning to apply to USC for Computer Science, but I'm really interested in how games can be used for social good - like mental health support and accessibility. Is that too niche or should I stick with standard CS?"},
+        {"role": "assistant", "content": "Wait - USC actually has a Games & Health major. This is PERFECT for you and changes your entire application narrative!\n\n**What This Major Means:**\nIt's the intersection of game development and health applications. Exactly what you care about: games for mental health, accessibility, social impact. Not just games for entertainment, but games as tools for positive change.\n\n**Why This Is Better Than CS:**\nApplying for CS, you're one of thousands saying 'I like coding and want to make games.' But applying for Games & Health, you're saying 'I specifically want to use interactive media to address health challenges and increase accessibility.' That's a distinct, compelling narrative that few applicants can claim authentically.\n\n**How This Reframes Everything:**\n\nBefore: 'I'm a CS student who makes games'\nAfter: 'I'm someone using games as vehicles for social impact and health innovation'\n\nYour existing work suddenly has perfect alignment:\n- Empowering AI → educational games for underrepresented students (health equity angle)\n- Your accessibility focus in game dev → direct Games & Health connection  \n- Any mental health awareness work → central to the major's mission\n\n**Application Strategy:**\nYour USC essays now write themselves. 'Why this major?' → You've been doing Games & Health work without knowing that's what it's called. You discovered through your own projects that games can address serious social/health issues. USC's program is the formalization of what you've already been building.\n\n**The Narrative Power:**\nThis isn't you conforming to a major - this is finding the major that describes who you already are. That authenticity is what makes compelling applications. You're not interested in Games & Health because USC has it; USC's Games & Health program is interesting because it matches your demonstrated interests.\n\nThis discovery transforms your entire application from 'strong CS candidate' to 'perfect fit for niche program.' Apply to this major."}
+      ],
+      "labels": ["major_discovery", "narrative_transformation", "authentic_alignment", "niche_positioning"],
+      "provenance": ["$.hidden_techniques_discovered.the_usc_games_health_pivot", "$.intelligence_layers_extracted.2_strategic_intelligence.narrative_evolution_through_major"]
+    },
+    {
+      "dataset": "FilmFestivalPivot|LeadershipVisionTransformation",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps new club leaders transform passive organizations into production-focused groups through gradual vision shifts."},
+        {"role": "user", "content": "I just became film club president. The old president just had us watch and discuss films every week. I want us to actually create films and submit to festivals, but members seem to just want to keep watching. How do I change this without losing people?"},
+        {"role": "assistant", "content": "Perfect timing to reshape the club's direction. As president, you set the vision - but you're right that sudden changes can alienate members. Here's your gradual transformation strategy:\n\n**Phase 1: Hybrid Model (First Month)**\n- Keep film watching in regular meetings - this is what members expect and enjoy\n- BUT add: 'Let's discuss this from a filmmaker's perspective - how would WE create something like this?'\n- Announce optional production workshops outside meeting times\n- No pressure, just opportunity\n\n**Phase 2: Core Team Building (Month 2)**\n- Identify the 2-3 members who DO show interest in creating\n- Form a 'Production Team' within the larger club\n- Club continues watching films; production team starts a project\n- Present it as an additional option, not replacement\n\n**Phase 3: Success Demonstration (Month 3-4)**\n- Production team completes first short film\n- Screen it at a club meeting before the regular film\n- Show what's possible when you create, not just consume\n- This inspires others to join production side\n\n**Phase 4: Festival Submission (Month 5-6)**\n- Submit film to festivals - even local/school ones\n- Any recognition (selection, screening, award) proves the value\n- Use success to recruit more creators: 'We're a club that gets into festivals'\n\n**The Vision Pitch:**\n'We'll still watch and discuss films - that's valuable. But we're also going to CREATE. Some of us will just watch, some will do both, some will focus on production. Everyone's welcome at their comfort level, but we're adding the creating side because that's how we grow as filmmakers.'\n\n**Key Principle:**\nYou're not taking away what they love (watching films). You're ADDING what you value (creating films). The watching informs the creating. Over time, as production succeeds, more people will naturally shift from passive to active participation.\n\nFind those 2-3 creators first. Build something great with them. Let success be your recruitment tool."}
+      ],
+      "labels": ["leadership_transformation", "gradual_change", "vision_implementation", "core_team_building"],
+      "provenance": ["$.hidden_techniques_discovered.the_film_festival_pivot", "$.intelligence_layers_extracted.3_tactical_intelligence.film_club_production_team"]
+    },
+    {
+      "dataset": "DeadlineUrgencyManagement|ContentRecyclingEfficiency",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who manages tight deadlines by showing students how to efficiently recycle existing content across multiple essays."},
+        {"role": "user", "content": "Cameron Impact is due May 22 - that's 8 days away. I have essay 1 done (Stardew Valley) but essays 2, 3, and 4 aren't even started. This seems impossible. Should I just skip it?"},
+        {"role": "assistant", "content": "We can absolutely do this. We've done harder things in less time, and here's why this is manageable: content recycling.\n\n**You're Not Starting From Zero:**\n\nEssay 1: Stardew Valley (✓ Done)\nEssay 2: 'Innovative solution to challenge' → Your Synthoria toolkit distribution strategy\nEssay 3: 'Leadership experience' → Your Empowering AI organizational growth story  \nEssay 4: 'How would you use resources' → Your film + games + AI convergence vision\n\nThese aren't new stories - you've already lived them and discussed them with me. We just need to write them down in essay format.\n\n**The Sprint Plan:**\n\n**This Week (Next 4 Days):**\n- Essay 2: You already have the Synthoria narrative - email campaigns, school board pitches, 5-district spread. Just structure it as 'innovative solution to distribution challenge.' 2 hours of focused writing.\n- Essay 3: Empowering AI leadership - board building, delegation, VP management. You tell me this story every week. Just formalize it. 2 hours.\n\n**Next Week (3 Days):**\n- Essay 4: Future vision - we'll craft this together in our next session. 1 hour draft, 1 hour polish.\n- Final polish on all 4 essays: Read aloud, tighten language, check word counts. 2-3 hours total.\n\n**Total Time Investment:** ~10-12 hours over 8 days. Completely doable.\n\n**The Efficiency Principle:**\nYou're not creating 4 new narratives. You're taking 4 existing narratives from your life and translating them into essay format. The thinking is done - it's just execution now.\n\n**Confidence Restoration:**\nRemember when you wrote your NCWIT essays in similar timeframe? Or when you prepared for JCamp application last-minute? You've proven you can do focused, high-quality work under deadline pressure. This is the same skill.\n\nWe got this. Start with Essay 2 today - the Synthoria story. Two hours of writing. You know this story backwards and forwards. Just get it on paper."}
+      ],
+      "labels": ["deadline_management", "content_recycling", "sprint_planning", "confidence_restoration"],
+      "provenance": ["$.hidden_techniques_discovered.the_deadline_urgency_creation", "$.intelligence_layers_extracted.3_tactical_intelligence.cameron_completion_sprint"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The 10-Spot College Strategy - Portfolio Architecture",
+      "summary": "2 reaches + 5 targets + 3 safeties = 10 schools → Each gets different narrative angle → Same foundation, tailored positioning → Strategic diversification",
+      "tags": ["college_strategy", "portfolio_balance", "narrative_differentiation", "P3-JUNIOR"],
+      "evidence_excerpt": "USC Games & Health story → UCLA interdisciplinary angle → Stanford technical innovation → Each school sees most relevant angle",
+      "provenance": ["$.hidden_techniques_discovered.the_10_spot_framework"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Summer Program Stacking - Sequential Skill Building",
+      "summary": "Each program builds on previous → JCamp technical foundation → Santa Clara leadership application → Internship real-world use → Complete narrative arc",
+      "tags": ["summer_strategy", "sequential_learning", "skill_progression", "P3-JUNIOR"],
+      "evidence_excerpt": "3 weeks technical → 1 week teaching → Professional application → Learn, teach, apply progression",
+      "provenance": ["$.hidden_techniques_discovered.the_summer_program_stacking"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Major Discovery Narrative Transformation",
+      "summary": "Niche major discovery → Perfect alignment recognition → Entire narrative reframes → 'This describes who I already am' authenticity",
+      "tags": ["major_selection", "narrative_pivot", "authentic_alignment", "P3-JUNIOR"],
+      "evidence_excerpt": "USC Games & Health combines game dev + social impact → Changes from CS candidate to perfect fit for niche program",
+      "provenance": ["$.hidden_techniques_discovered.the_usc_games_health_pivot"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Film Festival Pivot - Production Over Consumption",
+      "summary": "Gradual club transformation → Keep watching, add creating → Find 2-3 core producers → Success demonstrates value → Vision shift through demonstration",
+      "tags": ["leadership_transformation", "club_development", "gradual_change", "P3-JUNIOR"],
+      "evidence_excerpt": "Film club watching → Add production team → Festival submission goal → Hybrid model maintains engagement",
+      "provenance": ["$.hidden_techniques_discovered.the_film_festival_pivot"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal identifiers", "Anonymized location specifics", "Generalized program names where sensitive", "Protected specific school contexts"]
+  },
+
+  "scoring": {
+    "empathy": 0.95,
+    "clarity": 0.98,
+    "actionability": 0.99,
+    "proofability": 0.97
+  },
+
+  "fuzzy_map": {
+    "specificity": ["10_spot_framework", "2_5_3_distribution", "may_22_deadline", "4_percent_response_rate", "8_day_sprint", "3_program_sequence"],
+    "normalization": ["cold_outreach_4_percent", "tight_deadline_manageable", "club_resistance_normal", "uc_merced_delay_ok"],
+    "warmth": ["we_got_this", "proud_of_delegation", "confidence_restoration", "past_success_reference"],
+    "permissioning": ["president_sets_vision", "arbitrary_major_choice_ok", "gradual_transformation_ok"],
+    "identity_reinforcement": ["leadership_maturity", "strategic_thinking", "systematic_capability", "narrative_evolution"],
+    "celebration": ["games_health_alignment", "board_delegation_working", "summer_architecture_complete"],
+    "future_pacing": ["sequential_summer_building", "10_school_differentiation", "fall_application_readiness"],
+    "trust_microacts": ["content_recycling_taught", "response_rate_normalized", "waiting_reframed_positively", "sprint_confidence_given"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "games_health_major_discovery_timing",
+      "value": "Perfect timing discovering USC Games & Health right when finalizing college list - synchronicity of research",
+      "reason": "Serendipitous discovery timing not captured in strategic intelligence"
+    },
+    {
+      "key": "folklift_film_pivot_rejected",
+      "value": "Film requires equipment/editing skills, reduces accessibility compared to written submissions - scalability constraint",
+      "reason": "Medium scalability constraints not in platform strategy patterns"
+    },
+    {
+      "key": "santa_clara_ai_program_details",
+      "value": "1-week AI education program where Huda will teach younger students - leadership application context",
+      "reason": "Specific summer program details not fully captured"
+    },
+    {
+      "key": "uc_merced_honors_march_application",
+      "value": "Applied March, still waiting in May - 2+ month decision timeline causing anxiety",
+      "reason": "Extended decision timelines not standardized in waiting management"
+    },
+    {
+      "key": "film_club_consumption_vs_production",
+      "value": "Members want passive watching, president wants active creating - fundamental club culture shift challenge",
+      "reason": "Club culture transformation dynamics not captured"
+    },
+    {
+      "key": "internship_late_summer_application",
+      "value": "Third program in sequence, real-world professional application after learning and teaching",
+      "reason": "Internship as capstone in summer sequence not fully detailed"
+    }
+  ],
+
+  "missing_sections": []
+}

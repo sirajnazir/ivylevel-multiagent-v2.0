@@ -1,0 +1,314 @@
+{
+  "doc_id": "2023-08-08_W008_P1-FOUNDATION_TRANS-INTEL_SummerProgramStrategy",
+  "source": {
+    "path": "2023-08-08_W008_P1-FOUNDATION_TRANS-INTEL_SummerProgramStrategyandncwitAppStorytel.json",
+    "type": "session_transcript",
+    "week": "008",
+    "phase": "P1-FOUNDATION",
+    "date": "2023-08-08",
+    "raw_format": "intel_json",
+    "duration": "~80 minutes"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Summer program positioning with NCWIT application storytelling and narrative architecture",
+    "topics": ["summer_programs", "ncwit_strategy", "storytelling_technique", "impact_quantification", "application_narrative"],
+    "techniques_used": ["Story arc construction", "Impact quantification", "Reverse engineering awards", "Narrative threading", "Evidence stacking"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "For summer programs, you want AI4All at Stanford. It's perfect positioning - AI ethics, women in tech, and Stanford exposure",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_targeting",
+      "evidence_anchor": "AI4All positioning",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.summer_program_strategy"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "NCWIT wants a story. Not just 'I built a game' - they want the WHY, the IMPACT, and the JOURNEY",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "application_coaching",
+      "evidence_anchor": "Story > facts",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.ncwit_application_strategy"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "Start with: 'I watched my younger sister struggle with math anxiety. She'd say girls aren't good at math.' That's your opening. Personal, emotional, stakes are clear",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "story_construction",
+      "evidence_anchor": "Emotional hook opening",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.storytelling_framework"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "Quantify everything. Not 'some users' - '100 users, 60% girls, 40% reported increased confidence in STEM'",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "impact_quantification",
+      "evidence_anchor": "Numbers prove impact",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.impact_measurement"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "Let's reverse engineer NCWIT. They gave awards to: AI ethics projects, games for social good, tech education platforms. Your game fits all three",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "award_reverse_engineering",
+      "evidence_anchor": "Past winner analysis",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.award_strategy"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "Thread your narrative: Sister's struggle → Game creation → 100 users impacted → AI ethics education → Future CS research. Everything connects",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "narrative_threading",
+      "evidence_anchor": "Past → present → future arc",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.narrative_architecture"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": ["Story arc construction", "Impact quantification", "Award reverse engineering", "Narrative threading", "Evidence stacking"],
+    "counts": {
+      "warmth": 32,
+      "normalization": 4,
+      "future_pacing": 10,
+      "permissioning": 1,
+      "celebration": 3,
+      "specificity": 48,
+      "identity_reinforcement": 6,
+      "escalation_deescalation": 0,
+      "trust_microacts": 4
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "Not 'some users' - '100 users, 60% girls, 40% increased STEM confidence'",
+        "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.impact_measurement"]
+      },
+      {
+        "cue": "identity_reinforcement",
+        "quote": "Start with: 'I watched my younger sister struggle with math anxiety'",
+        "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.storytelling_framework"]
+      },
+      {
+        "cue": "future_pacing",
+        "quote": "AI4All at Stanford = perfect positioning for your goals",
+        "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.summer_program_strategy"]
+      }
+    ],
+    "confidence": 0.94
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "current_projects": {
+        "game": "100 users, AI ethics theme, 60% girls",
+        "impact_measured": "40% reported increased STEM confidence"
+      },
+      "application_readiness": "Story needs structure, impact needs quantification"
+    },
+    "strategic": {
+      "narrative": ["Personal experience → Tech solution → Measured impact → Future vision"],
+      "pivots": ["Facts-based application → Story-driven application"]
+    },
+    "tactical": {
+      "immediate_actions": [
+        "Draft NCWIT essay with story arc",
+        "Quantify game impact with surveys",
+        "Apply to AI4All Stanford",
+        "Research past NCWIT winners"
+      ],
+      "ncwit_strategy": {
+        "opening": "Sister's math anxiety story",
+        "body": "Game creation + impact data",
+        "close": "Future AI ethics research vision",
+        "evidence": "100 users, 60% girls, confidence data"
+      }
+    },
+    "relationship": {
+      "trust_moves": [
+        "Shares Stanford program insider knowledge",
+        "Reveals award reverse engineering technique",
+        "Teaches professional storytelling"
+      ]
+    },
+    "systems": {
+      "story_arc_formula": "Personal stake → Problem → Solution → Impact → Future",
+      "impact_quantification": "Always include: numbers, demographics, outcomes measured",
+      "award_reverse_engineering": "Study past winners → identify patterns → match your work"
+    },
+    "outcomes_targets": {
+      "ncwit_application": "Complete by October 1",
+      "ai4all_application": "Submit by November",
+      "impact_survey": "Get user feedback by September"
+    },
+    "provenance": {
+      "diagnostic.current_projects": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.project_status"],
+      "strategic.narrative": ["$.intelligence_layers_extracted.2_strategic_intelligence.narrative_architecture"],
+      "systems.story_arc_formula": ["$.intelligence_layers_extracted.2_strategic_intelligence.storytelling_framework"]
+    },
+    "confidence": 0.95
+  },
+
+  "training_examples": [
+    {
+      "dataset": "StorytellingTechnique",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches story arc construction for applications."},
+        {"role": "user", "content": "How do I write about my game project?"},
+        {"role": "assistant", "content": "NCWIT wants a story, not just facts. Start with: 'I watched my younger sister struggle with math anxiety. She'd say girls aren't good at math.' That's your opening - personal, emotional, stakes are clear. Then show how you built the solution."}
+      ],
+      "labels": ["story_arc", "emotional_hook", "personal_stakes"],
+      "provenance": ["$.hidden_techniques_discovered.the_story_construction"]
+    },
+    {
+      "dataset": "ImpactQuantification",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who demands specific numbers and measurable outcomes."},
+        {"role": "user", "content": "My game has helped some users."},
+        {"role": "assistant", "content": "Quantify everything. Not 'some users' - give me exact numbers: '100 users, 60% girls, 40% reported increased confidence in STEM.' Numbers prove impact. Vague claims don't win awards."}
+      ],
+      "labels": ["impact_measurement", "specificity_requirement", "evidence_based"],
+      "provenance": ["$.hidden_techniques_discovered.the_impact_quantification"]
+    },
+    {
+      "dataset": "AwardStrategy",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who reverse engineers awards by studying past winners."},
+        {"role": "user", "content": "How do I win NCWIT?"},
+        {"role": "assistant", "content": "Let's reverse engineer NCWIT. They gave awards to: AI ethics projects, games for social good, tech education platforms. Your game fits all three categories. Now we position it exactly how past winners did."}
+      ],
+      "labels": ["reverse_engineering", "pattern_matching", "strategic_positioning"],
+      "provenance": ["$.hidden_techniques_discovered.the_award_reverse_engineering"]
+    },
+    {
+      "dataset": "NarrativeArchitecture",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who threads narratives from past to future."},
+        {"role": "user", "content": "How do I connect all my activities?"},
+        {"role": "assistant", "content": "Thread your narrative: Sister's struggle → Game creation → 100 users impacted → AI ethics education → Future CS research. Everything connects. Past experience led to present work, which proves future potential."}
+      ],
+      "labels": ["narrative_threading", "coherence_building", "past_present_future"],
+      "provenance": ["$.hidden_techniques_discovered.the_narrative_threading"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Story Arc Construction",
+      "summary": "Personal stake → Problem → Solution → Impact → Future vision",
+      "tags": ["storytelling", "application_strategy", "P1-FOUNDATION"],
+      "evidence_excerpt": "Sister's math anxiety → Game built → 100 users → AI ethics → Future research",
+      "provenance": ["$.hidden_techniques_discovered.the_story_arc"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Award Reverse Engineering",
+      "summary": "Study past winners → identify patterns → position work accordingly",
+      "tags": ["award_strategy", "competitive_intelligence", "P1-FOUNDATION"],
+      "evidence_excerpt": "NCWIT past winners: AI ethics + games + education = match project to all 3",
+      "provenance": ["$.hidden_techniques_discovered.the_award_reverse_engineering"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "The Impact Quantification",
+      "summary": "Always include: exact numbers, demographics, measured outcomes",
+      "tags": ["evidence_building", "measurement", "P1-FOUNDATION"],
+      "evidence_excerpt": "Not 'some users' but '100 users, 60% girls, 40% increased confidence'",
+      "provenance": ["$.hidden_techniques_discovered.the_impact_quantification"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed phone/email", "Collapsed school name to district"]
+  },
+
+  "scoring": {
+    "empathy": 0.90,
+    "clarity": 0.96,
+    "actionability": 0.95,
+    "proofability": 0.95
+  },
+
+  "fuzzy_map": {
+    "specificity": ["exact_numbers", "demographics", "measured_outcomes"],
+    "future_pacing": ["summer_programs", "future_research", "vision_threading"],
+    "identity_reinforcement": ["personal_story", "sister_connection", "cultural_background"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "competitive_intelligence",
+      "value": "AI4All acceptance rate, past NCWIT winner profiles, award criteria evolution",
+      "reason": "Competitive intelligence database not in schema"
+    },
+    {
+      "key": "application_timeline",
+      "value": "NCWIT Oct 1, AI4All Nov, survey data Sept = reverse timeline planning",
+      "reason": "Multi-application coordination not captured"
+    }
+  ],
+
+  "missing_sections": []
+}

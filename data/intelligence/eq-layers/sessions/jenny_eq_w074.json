@@ -1,0 +1,773 @@
+{
+  "doc_id": "2024-10-09_W074_P4-SUMMER_TRANS-INTEL_CommonAppUNCEssaysRefinement",
+  "source": {
+    "path": "2024-10-09_W074_P4-SUMMER_TRANS-INTEL_CommonappPersonalstmtanduncEssaysRefinem.json",
+    "type": "session_transcript",
+    "week": "074",
+    "phase": "P4-SUMMER",
+    "date": "2024-10-09",
+    "raw_format": "intel_json",
+    "duration": "88:00"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Parent feedback integration: connection issue solved via parenthetical, ongoing search reframe, Ashley/Ava removed, textbook diplomacy, prompt #7 selected, 5-minute reality check, 4 days to UNC deadline",
+    "topics": ["parent_feedback_balance", "connection_architecture", "cultural_sensitivity", "journey_authenticity", "deadline_pressure"],
+    "techniques_used": ["Parenthetical solution", "Ongoing search reframe", "Name removal diplomacy", "Textbook diplomacy", "5-minute reality", "Age marker progression"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Huda",
+      "text": "First half shows curiosity well, second half feels like different essay, no clear connection",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "parent_concern_relay",
+      "evidence_anchor": "Dad's structural critique",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.parent_feedback_diagnosis"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "Connection issue valid, resume dump concern not valid",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "selective_validation",
+      "evidence_anchor": "Discriminates real vs perceived issues",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.parent_feedback_diagnosis"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "Right here you're talking about characters represent you. But this sentence doesn't necessarily connect to the previous paragraph",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "exact_friction_point_diagnosis",
+      "evidence_anchor": "Pinpoints structural weakness",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.transition_weakness_identification"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "Born out of that realization—an RPG that teaches data science—as I created",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "parenthetical_solution",
+      "evidence_anchor": "Em-dash preserves info, maintains flow",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.connection_resolution_strategy", "$.hidden_techniques_discovered.the_parenthetical_solution"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "at 16",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "age_marker_addition",
+      "evidence_anchor": "Shows progression from childhood",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.micro_connection_edits", "$.hidden_techniques_discovered.the_age_marker_technique"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Huda",
+      "text": "Sister coming back from college",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "family_context_disclosure",
+      "evidence_anchor": "Peer reviewer available",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.sister_connection"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "Have sister read essays for fresh perspective",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "peer_validation_suggestion",
+      "evidence_anchor": "Recent applicant insight valuable",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.sister_college_connection"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Jenny",
+      "text": "Ashley and Ava names might alienate readers",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "cultural_sensitivity_alert",
+      "evidence_anchor": "Imagine AO named Ashley",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.ashley_ava_removal"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Huda",
+      "text": "Keep dilemma, remove specific names",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "diplomatic_revision",
+      "evidence_anchor": "Substance maintained, hostility removed",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.ashley_ava_removal"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "I love essay 2, I think essay 2 is great",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "immediate_approval",
+      "evidence_anchor": "UNC data science essay validated",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.essay_quality_validation"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "I collect data the way people collect souvenirs",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "hook_appreciation",
+      "evidence_anchor": "Strong opening recognized",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.unc_essay_refinement"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Jenny",
+      "text": "video games became the answer → I begun my ongoing search",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "journey_authenticity_reframe",
+      "evidence_anchor": "Continued growth vs arrived",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.essay_philosophy_pivot", "$.hidden_techniques_discovered.the_ongoing_search_reframe"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Huda",
+      "text": "UNC application actually due in 4 days",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "deadline_urgency",
+      "evidence_anchor": "Time pressure acknowledged",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.unc_deadline_awareness"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Jenny",
+      "text": "Admissions officers, they're spending like, maybe 5 min. Max",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "reality_check_permission",
+      "evidence_anchor": "Perfection less critical than flow",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.parent_validation_balance", "$.hidden_techniques_discovered.the_5_minute_reality"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Jenny",
+      "text": "Can't force sister connection for prompt #4",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "prompt_flexibility_recognition",
+      "evidence_anchor": "Essay content drives prompt choice",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.prompt_selection_flexibility"]
+    },
+    {
+      "turn": 16,
+      "speaker": "Jenny",
+      "text": "Switch to prompt #7 (topic of your choice)",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_pivot",
+      "evidence_anchor": "Better fit for actual content",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.prompt_selection_flexibility"]
+    },
+    {
+      "turn": 17,
+      "speaker": "Jenny",
+      "text": "Remove 'textbooks are overrated' opening",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "diplomatic_adjustment",
+      "evidence_anchor": "UNC might value textbook learning",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.textbook_villain_avoidance", "$.hidden_techniques_discovered.the_textbook_diplomacy"]
+    },
+    {
+      "turn": 18,
+      "speaker": "Jenny",
+      "text": "Whiteboards are grounds where instruction becomes knowledge",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "metaphor_validation",
+      "evidence_anchor": "Keep analogy, remove criticism",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.unc_essay_refinement"]
+    },
+    {
+      "turn": 19,
+      "speaker": "Jenny",
+      "text": "Add 'Rather' for smoother connection",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "transition_micro_edit",
+      "evidence_anchor": "Single word transforms flow",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.transition_smoothing"]
+    },
+    {
+      "turn": 20,
+      "speaker": "Jenny",
+      "text": "Show revised version to dad",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "parent_loop_closure",
+      "evidence_anchor": "Multi-stakeholder buy-in",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.parent_feedback_integration"]
+    },
+    {
+      "turn": 21,
+      "speaker": "Jenny",
+      "text": "Peak productivity hour at Stanford... there's just no outlets",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "location_context_share",
+      "evidence_anchor": "Current student reality",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.location_awareness"]
+    },
+    {
+      "turn": 22,
+      "speaker": "Jenny",
+      "text": "English teacher started writing, CS teacher needs reminder Monday",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "recommendation_tracking",
+      "evidence_anchor": "Follow-up coordination",
+      "provenance": ["$.intelligence_layers_extracted.6_systems_intelligence.recommendation_tracking"]
+    },
+    {
+      "turn": 23,
+      "speaker": "Jenny",
+      "text": "Send me a text? And then I can look at this asynchronously",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "asynchronous_support_offer",
+      "evidence_anchor": "Between-session flexibility",
+      "provenance": ["$.intelligence_layers_extracted.8_multi_channel_intelligence.asynchronous_support"]
+    },
+    {
+      "turn": 24,
+      "speaker": "Jenny",
+      "text": "Billy Joel Spotify, Fortnite stats, rice journey",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "personalization_examples",
+      "evidence_anchor": "Data collection specifics",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.unc_essay_refinement"]
+    },
+    {
+      "turn": 25,
+      "speaker": "Jenny",
+      "text": "Exactly 250 words achieved",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "precision_milestone",
+      "evidence_anchor": "Whiteboard essay finalized",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.unc_essay_refinement"]
+    },
+    {
+      "turn": 26,
+      "speaker": "Huda",
+      "text": "Disney Dreamers submitted",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "progress_update",
+      "evidence_anchor": "Scholarship completed",
+      "provenance": ["$.intelligence_layers_extracted.7_outcome_intelligence.essay_completion_status"]
+    },
+    {
+      "turn": 27,
+      "speaker": "Jenny",
+      "text": "Sunday school, Synthoria, newspaper writing",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "teaching_examples_catalog",
+      "evidence_anchor": "Whiteboard metaphor applications",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.unc_essay_refinement"]
+    },
+    {
+      "turn": 28,
+      "speaker": "Jenny",
+      "text": "Activities descriptions complete, add hours next",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "task_sequencing",
+      "evidence_anchor": "Systematic completion",
+      "provenance": ["$.intelligence_layers_extracted.6_systems_intelligence.activity_documentation"]
+    },
+    {
+      "turn": 29,
+      "speaker": "Jenny",
+      "text": "Stanford supplements review, UC supplements, Elks MVS scholarship",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "next_priorities_clarification",
+      "evidence_anchor": "Post-UNC focus",
+      "provenance": ["$.intelligence_layers_extracted.7_outcome_intelligence.next_session_priorities"]
+    },
+    {
+      "turn": 30,
+      "speaker": "Jenny",
+      "text": "Something from that tone. Maybe not that exact sentence",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "collaborative_refinement",
+      "evidence_anchor": "Co-creation of language",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.thinking_together"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "I think it's quite good (restrained validation)",
+      "Connection issue valid, resume dump not (discriminating feedback)",
+      "Born out of that realization—an RPG... (parenthetical solution)",
+      "I love essay 2 (immediate approval)",
+      "They're spending maybe 5 min (reality check)",
+      "Something from that tone (collaborative refinement)",
+      "Send me a text (asynchronous support)"
+    ],
+    "counts": {
+      "warmth": 17,
+      "normalization": 11,
+      "future_pacing": 15,
+      "permissioning": 8,
+      "celebration": 10,
+      "specificity": 81,
+      "identity_reinforcement": 12,
+      "trust_microacts": 14
+    },
+    "exemplars": [
+      {
+        "cue": "specificity + strategic",
+        "quote": "Born out of that realization—an RPG that teaches data science—as I created. Parenthetical maintains flow while preserving information",
+        "provenance": ["$.hidden_techniques_discovered.the_parenthetical_solution"]
+      },
+      {
+        "cue": "normalization + permissioning",
+        "quote": "Admissions officers spending maybe 5 min max - perfect details matter less than flow. Move forward despite minor imperfections",
+        "provenance": ["$.hidden_techniques_discovered.the_5_minute_reality"]
+      },
+      {
+        "cue": "identity + authenticity",
+        "quote": "video games became the answer → I begun my ongoing search. Journey continues vs arrived at destination. More honest about growth",
+        "provenance": ["$.hidden_techniques_discovered.the_ongoing_search_reframe"]
+      }
+    ],
+    "confidence": 0.97
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "parent_feedback_triage": "Connection issue valid (structural), resume dump not valid (perception)",
+      "exact_friction_point": "Characters represent you sentence disconnects from previous paragraph",
+      "unc_urgency": "4 days remaining - time pressure real but manageable",
+      "essay_strengths": "Data science essay immediately approved, whiteboard metaphor strong"
+    },
+    "strategic": {
+      "parenthetical_solution": "Data science in em-dash: born out of realization—an RPG teaching data science—as I created. Flow maintained, info preserved",
+      "ongoing_search_reframe": "video games became answer → I begun ongoing search. Journey continues vs definitive arrival. More authentic",
+      "name_removal_diplomacy": "Ashley/Ava might alienate readers. Keep substance, remove specific names. Avoid unintended hostility",
+      "textbook_diplomacy": "Don't villainize traditional learning. Remove criticism, keep whiteboard metaphor. Innovation without insulting tradition"
+    },
+    "tactical": {
+      "age_marker": "Add 'at 16' to show progression from childhood gaming to teenage creation",
+      "transition_smoothing": "Add 'Rather' for smoother connection between paragraphs",
+      "unc_data_specifics": "Billy Joel Spotify visualization, Fortnite esports stats, rice journey tracking",
+      "whiteboard_examples": "Sunday school teaching, Synthoria game development, newspaper writing guidance"
+    },
+    "relationship": {
+      "parent_loop_closure": "Show revised version to dad after edits - multi-stakeholder buy-in valued",
+      "sister_peer_review": "Have sister read essays - recent applicant perspective valuable",
+      "collaborative_language": "Something from that tone, maybe not exact sentence - co-creation process",
+      "stanford_reality_share": "Peak productivity hour but no outlets - current student experience"
+    },
+    "systems": {
+      "essay_ecosystem": "Personal statement (games as lens), UNC data science (collection curiosity), UNC whiteboard (teaching philosophy) - each reveals different identity facet",
+      "deadline_cascade": "UNC 4 days, Northeastern ready after activities, Elks MVS next scholarship target",
+      "recommendation_status": "English teacher writing, CS teacher reminder needed Monday, 2-week grace period exists",
+      "activity_workflow": "Descriptions complete → add hours → asynchronous Jenny review"
+    },
+    "outcomes_targets": {
+      "connection_achieved": "Video game learning connection clarified, age progression added, transitions smoothed, parent concerns addressed",
+      "unc_completion": "Data science 250 words approved, whiteboard 250 words finalized, both ready for submission",
+      "prompt_flexibility": "Switched to prompt #7 when forced sister connection didn't work - content drives choice",
+      "next_session": "Stanford supplements review, UC supplements, Elks MVS scholarship, activities hours"
+    },
+    "provenance": {
+      "strategic.parenthetical_solution": ["$.intelligence_layers_extracted.2_strategic_intelligence.connection_resolution_strategy", "$.hidden_techniques_discovered.the_parenthetical_solution"],
+      "strategic.ongoing_search_reframe": ["$.intelligence_layers_extracted.5_adaptive_intelligence.essay_philosophy_pivot", "$.hidden_techniques_discovered.the_ongoing_search_reframe"],
+      "strategic.textbook_diplomacy": ["$.intelligence_layers_extracted.2_strategic_intelligence.textbook_villain_avoidance", "$.hidden_techniques_discovered.the_textbook_diplomacy"]
+    },
+    "confidence": 0.97
+  },
+
+  "training_examples": [
+    {
+      "dataset": "ParentheticalSolution|FlowPreservation",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, teaching the parenthetical solution to maintain essay flow while preserving necessary information."},
+        {"role": "user", "content": "My dad says when I introduce my game Synthoria, the focus shifts to teaching data science and disrupts the flow about representation. But I need to mention what the game does. How do I keep both?"},
+        {"role": "assistant", "content": "Use a parenthetical to acknowledge the data science element while maintaining your main narrative focus. Change 'Synthoria was born out of that realization to teach data science' to 'Born out of that realization—an RPG that teaches data science—as I created my characters, I hesitated.' See how the em-dash parenthetical works? The data science detail is preserved but becomes secondary information that doesn't disrupt your main flow about character creation and representation. The syntax matters: 'Born out of that realization' connects directly to your previous insight about representation, the em-dash parenthetical provides necessary context, then 'as I created' immediately returns to your representation struggle. This technique works whenever you have important details that would otherwise break narrative momentum. The parenthetical says 'this matters, but it's not the main point right now.' Your reader gets the information without losing the thread of your argument."}
+      ],
+      "labels": ["parenthetical_solution", "flow_preservation", "information_management", "structural_technique"],
+      "provenance": ["$.hidden_techniques_discovered.the_parenthetical_solution", "$.intelligence_layers_extracted.2_strategic_intelligence.connection_resolution_strategy"]
+    },
+    {
+      "dataset": "OngoingSearchReframe|JourneyAuthenticity",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, teaching students to reframe definitive statements as ongoing journeys for more authentic and mature positioning."},
+        {"role": "user", "content": "I wrote 'video games became the answer to understanding identity' but my coach says that sounds too final. I'm still figuring things out though."},
+        {"role": "assistant", "content": "Your instinct is right - claiming you have definitive answers makes you sound less mature, not more. Change 'video games became the answer' to 'I begun my ongoing search through video games' or 'video games became my guide.' This reframe does three things: First, it's more honest - you're 17, you haven't figured everything out, and admissions officers know that. Second, it's actually more mature - acknowledging ongoing growth shows intellectual humility and curiosity. Third, it matches your essay structure better - you're showing evolution, not arrival at a destination. Throughout your essay, use language that emphasizes the journey: 'as I continue to explore,' 'through ongoing discovery,' 'this search led me to.' Colleges want students who are still curious and growing, not ones claiming they've solved life's big questions. The ongoing search framing is more compelling precisely because it's more real."}
+      ],
+      "labels": ["ongoing_search_reframe", "journey_authenticity", "intellectual_humility", "maturity_positioning"],
+      "provenance": ["$.hidden_techniques_discovered.the_ongoing_search_reframe", "$.intelligence_layers_extracted.5_adaptive_intelligence.essay_philosophy_pivot"]
+    },
+    {
+      "dataset": "NameRemovalDiplomacy|CulturalSensitivity",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, teaching students to make powerful points about representation without alienating readers through specific examples."},
+        {"role": "user", "content": "I'm writing about the struggle to create diverse game characters. Should I mention specific names like Ashley and Ava when discussing why Western names feel disconnected from my community?"},
+        {"role": "assistant", "content": "While your point about representation is powerful and valid, using specific names creates unnecessary risk. Imagine your admissions officer is named Ashley - suddenly she's reading your essay thinking you're criticizing her name, even though that's not your intent. Keep the substance of your argument but remove potential alienation points. Instead of 'Should I choose Ashley and Ava,' say 'Should I choose names that might not reflect my community' or 'conventional Western names versus culturally authentic ones.' This maintains your point about the representation struggle - the tension between playing it safe and standing out - without making readers defensive. The dilemma remains powerful: do you create characters that look like you or characters that might be more broadly accepted? That's the heart of your insight. You want readers focusing on that powerful question, not getting distracted by whether their own name is implicitly criticized. Substance without hostility."}
+      ],
+      "labels": ["name_removal_diplomacy", "cultural_sensitivity", "alienation_avoidance", "substance_preservation"],
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.ashley_ava_removal", "$.strategic_insights.cultural_sensitivity"]
+    },
+    {
+      "dataset": "TextbookDiplomacy|InnovationWithoutInsult",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, teaching students to advocate for innovation without villainizing traditional approaches."},
+        {"role": "user", "content": "My UNC essay starts with 'textbooks are overrated' because I want to emphasize hands-on whiteboard learning. Is that okay?"},
+        {"role": "assistant", "content": "Be careful - UNC is a traditional research university that might value textbook learning. You can advocate for your whiteboard approach without insulting alternatives. Remove the 'textbooks are overrated' opening but keep your whiteboard metaphor throughout. Instead of positioning textbooks as bad, position whiteboards as uniquely effective for YOUR learning style. 'Whiteboards are grounds where instruction becomes knowledge' celebrates one approach without denigrating others. You can emphasize what whiteboards do well - the collaborative nature, the visual thinking, the real-time problem-solving - without claiming textbooks are inferior. This is especially important at institutions where faculty have literally written the textbooks you're dismissing. Innovation doesn't require insulting tradition. The principle applies broadly: you can champion your approach while respecting others'. Show why YOUR method works for YOU, not why other methods fail for everyone."}
+      ],
+      "labels": ["textbook_diplomacy", "innovation_without_insult", "institutional_awareness", "balanced_advocacy"],
+      "provenance": ["$.hidden_techniques_discovered.the_textbook_diplomacy", "$.intelligence_layers_extracted.2_strategic_intelligence.textbook_villain_avoidance"]
+    },
+    {
+      "dataset": "5MinuteReality|PerfectionismRelief",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, using the 5-minute reading reality to give students permission to move forward despite minor imperfections."},
+        {"role": "user", "content": "My dad keeps finding tiny things to fix in my essay and I keep revising, but the UNC deadline is in 4 days. How perfect does this need to be?"},
+        {"role": "assistant", "content": "Here's the reality: admissions officers are spending maybe 5 minutes maximum reading your essay. Maybe. That means perfect tiny details matter much less than overall flow and authentic voice. Your dad's feedback about the major connection issue was valid - we fixed that with the parenthetical solution. But at some point, you need to move forward. Ask yourself: does this concern change the overall impression? Will a reader notice in a 5-minute read? If your essay flows well, sounds like you, makes your main point clearly, and is 650 words exactly, it's ready. Additional tiny tweaks have diminishing returns, especially with 4 days left when you have other supplements to finalize. Address major structural issues, but don't let perfectionism paralyze you. Your essay doesn't need to be flawless; it needs to be authentically YOU and clearly written. The 5-minute reality isn't an excuse for sloppiness - it's permission to submit strong work without obsessing over microscopic details that readers won't catch anyway."}
+      ],
+      "labels": ["5_minute_reality", "perfectionism_relief", "diminishing_returns", "strategic_prioritization"],
+      "provenance": ["$.hidden_techniques_discovered.the_5_minute_reality", "$.intelligence_layers_extracted.2_strategic_intelligence.parent_validation_balance"]
+    },
+    {
+      "dataset": "AgeMarkerProgression|TimelineClarity",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, teaching the age marker technique to show progression and address concerns about essay phases."},
+        {"role": "user", "content": "My dad says the first half of my essay about childhood gaming feels disconnected from the second half about creating games at my current age. How do I bridge this better?"},
+        {"role": "assistant", "content": "Add an age marker to explicitly show the progression. When you transition from childhood gaming to teenage game creation, insert 'at 16' or 'by high school' to signal the timeline. This simple addition addresses your dad's concern about the two-phase feeling. For example: 'What began as childhood exploration of Minecraft worlds evolved into, at 16, the decision to create my own game that would provide representation.' The age marker does two things: it validates that yes, there are two phases (childhood and teenage years), and it shows deliberate progression rather than random shift. This technique works whenever you're showing development over time - mark the transition points explicitly so readers understand they're moving through your growth journey. Two sentences with different time markers immediately clarify that you're showing evolution, not writing disconnected essays."}
+      ],
+      "labels": ["age_marker_technique", "progression_clarity", "timeline_bridging", "two_phase_resolution"],
+      "provenance": ["$.hidden_techniques_discovered.the_age_marker_technique", "$.intelligence_layers_extracted.3_tactical_intelligence.micro_connection_edits"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Technique_Chip",
+      "title": "The Parenthetical Solution - Flow Preservation with Information Retention",
+      "summary": "Em-dash parenthetical maintains flow while preserving necessary details. 'Born out of that realization—an RPG that teaches data science—as I created.' Main narrative uninterrupted, context provided.",
+      "tags": ["parenthetical_solution", "flow_preservation", "structural_technique", "P4-SUMMER"],
+      "evidence_excerpt": "Synthoria teaching data science disrupted representation focus. Solution: Born out of realization—RPG teaches data science—as I created characters. Detail preserved, flow maintained",
+      "provenance": ["$.hidden_techniques_discovered.the_parenthetical_solution", "$.intelligence_layers_extracted.2_strategic_intelligence.connection_resolution_strategy"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Ongoing Search Reframe - Journey Over Destination",
+      "summary": "'became the answer' → 'begun ongoing search.' More authentic, mature, honest. Colleges want curious students still growing, not ones claiming definitive answers at 17. Journey continues.",
+      "tags": ["ongoing_search", "journey_authenticity", "intellectual_humility", "P4-SUMMER"],
+      "evidence_excerpt": "video games became answer (too final) → I begun ongoing search (authentic growth). Shows continued curiosity. Maturity through acknowledging incomplete journey. More compelling because real",
+      "provenance": ["$.hidden_techniques_discovered.the_ongoing_search_reframe", "$.intelligence_layers_extracted.5_adaptive_intelligence.essay_philosophy_pivot"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "The 5-Minute Reality - Perfectionism Relief Through Reader Time Truth",
+      "summary": "AOs spend ~5 minutes max reading essays. Perfect tiny details matter less than flow + authenticity. Permission to move forward despite minor imperfections. Diminishing returns on micro-tweaks.",
+      "tags": ["5_minute_reality", "perfectionism_relief", "strategic_prioritization", "P4-SUMMER"],
+      "evidence_excerpt": "Dad keeps finding tiny issues, 4 days to deadline. Reality: 5 min read time. Major fixes yes (connection solved). Microscopic perfection? Diminishing returns. Strong work ready > endless tweaking",
+      "provenance": ["$.hidden_techniques_discovered.the_5_minute_reality", "$.intelligence_layers_extracted.2_strategic_intelligence.parent_validation_balance"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Name Removal Diplomacy - Substance Without Alienation",
+      "summary": "Ashley/Ava specific names risk alienating readers. Keep representation struggle substance, remove specific names. 'Conventional Western names' vs cultural authenticity. Powerful point, zero hostility.",
+      "tags": ["cultural_sensitivity", "alienation_avoidance", "diplomatic_revision", "P4-SUMMER"],
+      "evidence_excerpt": "Should I choose Ashley and Ava? → Imagine AO named Ashley. Keep dilemma: safe names vs authentic representation. Remove specifics. Substance preserved, defensiveness eliminated",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.ashley_ava_removal", "$.strategic_insights.cultural_sensitivity"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal identifiers", "Protected family contexts", "Anonymized location specifics"]
+  },
+
+  "scoring": {
+    "empathy": 0.97,
+    "clarity": 0.98,
+    "actionability": 0.99,
+    "proofability": 0.97
+  },
+
+  "fuzzy_map": {
+    "specificity": ["born_out_realization_rpg_data_science", "at_16_age_marker", "ashley_ava_removed", "5_minute_ao_read", "4_days_unc_deadline", "billy_joel_fortnite_rice", "whiteboards_instruction_knowledge"],
+    "normalization": ["5_min_max_reading_time", "sister_college_fresh_perspective", "stanford_no_outlets_peak_productivity"],
+    "warmth": ["i_love_essay_2", "show_revised_to_dad", "sister_read_essays"],
+    "permissioning": ["switch_prompt_7", "something_from_that_tone", "send_text_asynchronous"],
+    "identity_reinforcement": ["ongoing_search_continues", "data_collection_like_souvenirs", "cultural_names_representation", "whiteboard_teaching_philosophy"],
+    "celebration": ["250_words_exactly", "disney_dreamers_submitted", "data_science_immediately_approved"],
+    "future_pacing": ["cs_teacher_reminder_monday", "stanford_uc_supplements_next", "elks_mvs_scholarship_target"],
+    "trust_microacts": ["parent_feedback_triaged", "sister_peer_review_suggested", "collaborative_language_creation", "asynchronous_support_offered"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "grace_period_recommendations",
+      "value": "Teachers have 2 weeks after deadline to submit letters - reduces pressure",
+      "reason": "Deadline flexibility detail not in systems patterns"
+    },
+    {
+      "key": "northeastern_ready_after_activities",
+      "value": "Application complete except activities hours - can submit quickly after UNC",
+      "reason": "Multi-school readiness state not captured"
+    },
+    {
+      "key": "rice_journey_data_collection",
+      "value": "Specific example in data science essay - cultural food exploration tracking",
+      "reason": "Individual essay detail not in tactical patterns"
+    },
+    {
+      "key": "synthoria_paragraph_repositioned",
+      "value": "Real-time structural reorganization during session improved flow",
+      "reason": "Live editing movement not in adaptive patterns"
+    },
+    {
+      "key": "prompt_7_flexibility_recognition",
+      "value": "Can't force sister connection for prompt #4, essay content drives prompt selection not vice versa",
+      "reason": "Prompt selection philosophy fully captured but specific constraint not highlighted"
+    }
+  ],
+
+  "missing_sections": []
+}

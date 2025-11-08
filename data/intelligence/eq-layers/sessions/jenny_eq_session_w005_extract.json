@@ -1,0 +1,324 @@
+{
+  "doc_id": "2023-07-07_W005_P1-FOUNDATION_TRANS-INTEL_NavianceSchoolDataAnalysis",
+  "source": {
+    "path": "2023-07-07_W005_P1-FOUNDATION_TRANS-INTEL_NavianceSchoolDataAnalysisandmultiProjec.json",
+    "type": "session_transcript",
+    "week": "005",
+    "phase": "P1-FOUNDATION",
+    "date": "2023-07-07",
+    "raw_format": "intel_json",
+    "duration": "~75 minutes"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Data-driven school positioning with Naviance analysis, multi-project management, and probability calibration",
+    "topics": ["naviance_analysis", "school_positioning", "probability_math", "multi_project_execution", "counselor_strategy"],
+    "techniques_used": ["Data interpretation", "Probability calibration", "School tier strategy", "Project juggling", "Counselor positioning"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "Let's look at your school's Naviance data. This tells us exactly what colleges expect from YOUR school specifically",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "data_introduction",
+      "evidence_anchor": "Naviance as strategic tool",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.naviance_framework"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "Looking at this scatter plot, you need minimum 4.3 GPA and 1500 SAT for Stanford from your school. That's your baseline",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "data_interpretation",
+      "evidence_anchor": "School-specific thresholds",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.naviance_framework.threshold_identification"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "We'll apply to 3 reaches, 5 targets, 3 safeties. This gives you best statistical chance of multiple acceptances",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "probability_strategy",
+      "evidence_anchor": "3-5-3 distribution",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.school_tier_strategy"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "You're working on game, website, AND Women in AI simultaneously. That's actually good - cross-pollination of ideas helps all three",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "multi_project_validation",
+      "evidence_anchor": "Parallel project philosophy",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.multi_project_management"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "When you meet your counselor, bring a one-pager with your projects, goals, and what you need from them. Make it easy for them to help you",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "counselor_strategy",
+      "evidence_anchor": "One-pager preparation",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.counselor_positioning"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "UC Berkeley accepts more from your school than Stanford. That's actually your best reach statistically",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_insight",
+      "evidence_anchor": "School-specific acceptance rates",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.school_positioning.probability_analysis"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": ["Data interpretation", "Probability math", "School tiers", "Project juggling", "Counselor prep"],
+    "counts": {
+      "warmth": 34,
+      "normalization": 5,
+      "future_pacing": 7,
+      "permissioning": 2,
+      "celebration": 3,
+      "specificity": 48,
+      "identity_reinforcement": 4,
+      "escalation_deescalation": 0,
+      "trust_microacts": 6
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "4.3 GPA + 1500 SAT = Stanford baseline from your school",
+        "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.naviance_framework"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "Working on 3 projects simultaneously is actually good - ideas cross-pollinate",
+        "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.multi_project_management"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "You're making incredible progress!",
+        "provenance": ["$.jenny_speech_patterns.progress_acknowledgment"]
+      }
+    ],
+    "confidence": 0.94
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "naviance_insights": {
+        "stanford": "4.3 GPA + 1500 SAT minimum from this school",
+        "uc_berkeley": "Higher acceptance rate than Stanford from this school",
+        "mit": "Very few acceptances historically"
+      },
+      "project_status": {
+        "game": "70% complete, beta testing soon",
+        "website": "Design phase, 3 businesses confirmed",
+        "women_in_ai": "Planning phase, co-founder identified"
+      }
+    },
+    "strategic": {
+      "narrative": ["Multi-project entrepreneur in AI/gaming space"],
+      "pivots": ["MIT reach → UC Berkeley stronger reach based on school data"]
+    },
+    "tactical": {
+      "immediate_actions": [
+        "Complete Naviance school research",
+        "Create counselor one-pager",
+        "Finalize game beta testing plan",
+        "Website launch timeline",
+        "Women in AI club charter"
+      ],
+      "school_tier_strategy": {
+        "reaches_3": ["Stanford", "UC Berkeley", "MIT"],
+        "targets_5": ["UCSD", "UCI", "UCSB", "UW", "UT Austin"],
+        "safeties_3": ["UC Davis", "UC Merced", "SJSU"]
+      }
+    },
+    "relationship": {
+      "counselor_positioning": [
+        "Create professional one-pager",
+        "Show initiative and preparation",
+        "Make it easy for them to advocate"
+      ],
+      "trust_moves": [
+        "Shares Naviance interpretation secrets",
+        "Reveals probability strategies",
+        "Shows school-specific data patterns"
+      ]
+    },
+    "systems": {
+      "multi_project_management": "Work on 2-3 projects simultaneously for cross-pollination",
+      "data_driven_decisions": "Use Naviance to set realistic thresholds",
+      "probability_optimization": "3 reaches, 5 targets, 3 safeties = best odds"
+    },
+    "outcomes_targets": {
+      "academic": "Maintain 4.3+ GPA, reach 1500+ SAT",
+      "projects": "3 major projects in progress simultaneously",
+      "counselor": "Strong advocate by end of summer"
+    },
+    "provenance": {
+      "diagnostic.naviance_insights": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.naviance_framework"],
+      "strategic.pivots": ["$.intelligence_layers_extracted.2_strategic_intelligence.school_positioning"],
+      "systems.probability_optimization": ["$.intelligence_layers_extracted.2_strategic_intelligence.school_tier_strategy"]
+    },
+    "confidence": 0.93
+  },
+
+  "training_examples": [
+    {
+      "dataset": "DiagnosticIntel|DataInterpretation",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches students to interpret Naviance data for school-specific insights."},
+        {"role": "user", "content": "What GPA do I need for Stanford?"},
+        {"role": "assistant", "content": "Let's look at your school's Naviance data. This tells us exactly what Stanford expects from YOUR school specifically. Looking at this scatter plot, you need minimum 4.3 GPA and 1500 SAT for Stanford from your school. That's your baseline - not the national average, but what works from your specific high school."}
+      ],
+      "labels": ["data_interpretation", "school_specific_intel", "threshold_identification"],
+      "provenance": ["$.hidden_techniques_discovered.the_naviance_framework"]
+    },
+    {
+      "dataset": "ProbabilityStrategy",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses probability math for optimal school list construction."},
+        {"role": "user", "content": "How many schools should I apply to?"},
+        {"role": "assistant", "content": "We'll apply to 3 reaches, 5 targets, 3 safeties. This 3-5-3 distribution gives you the best statistical chance of multiple acceptances while keeping workload manageable. Each tier serves a purpose: reaches for dream outcomes, targets for likely admits, safeties for guaranteed options."}
+      ],
+      "labels": ["probability_calibration", "school_tier_strategy", "statistical_optimization"],
+      "provenance": ["$.hidden_techniques_discovered.the_probability_strategy"]
+    },
+    {
+      "dataset": "MultiProjectIntel",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who normalizes working on multiple projects simultaneously."},
+        {"role": "user", "content": "I'm worried I'm spreading myself too thin with 3 projects."},
+        {"role": "assistant", "content": "You're working on game, website, AND Women in AI simultaneously. That's actually good - not too much. Cross-pollination of ideas helps all three. Working on one makes you better at the others. The key is they're all in the same theme: using technology to create impact."}
+      ],
+      "labels": ["multi_project_validation", "cross_pollination_theory", "normalization"],
+      "provenance": ["$.hidden_techniques_discovered.the_project_juggling"]
+    },
+    {
+      "dataset": "CounselorStrategy",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches strategic counselor positioning."},
+        {"role": "user", "content": "I'm meeting my counselor next week. What should I do?"},
+        {"role": "assistant", "content": "Bring a one-pager with your projects, goals, and what you need from them. Make it easy for them to help you. Show initiative. Most students come unprepared and counselors can't advocate effectively. Your one-pager becomes their script when talking to colleges about you."}
+      ],
+      "labels": ["counselor_positioning", "one_pager_strategy", "advocacy_enablement"],
+      "provenance": ["$.hidden_techniques_discovered.the_counselor_prep"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Naviance Framework",
+      "summary": "School-specific data reveals exact thresholds for target colleges",
+      "tags": ["data_analysis", "school_positioning", "P1-FOUNDATION"],
+      "evidence_excerpt": "Naviance scatter plots show YOUR school's acceptance patterns, not national averages",
+      "provenance": ["$.hidden_techniques_discovered.the_naviance_framework"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "The Probability Strategy",
+      "summary": "3 reaches, 5 targets, 3 safeties = optimal statistical distribution",
+      "tags": ["school_selection", "probability_math", "P1-FOUNDATION"],
+      "evidence_excerpt": "3-5-3 tier system maximizes acceptance probability while managing workload",
+      "provenance": ["$.hidden_techniques_discovered.the_probability_strategy"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "The Project Juggling",
+      "summary": "2-3 simultaneous projects create cross-pollination of ideas",
+      "tags": ["multi_project_management", "execution_philosophy", "P1-FOUNDATION"],
+      "evidence_excerpt": "Working on one project makes you better at others through idea transfer",
+      "provenance": ["$.hidden_techniques_discovered.the_project_juggling"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed phone/email", "Collapsed school name to district", "Anonymized Naviance data"]
+  },
+
+  "scoring": {
+    "empathy": 0.88,
+    "clarity": 0.96,
+    "actionability": 0.95,
+    "proofability": 0.94
+  },
+
+  "fuzzy_map": {
+    "specificity": ["data_points", "exact_thresholds", "school_specific_numbers"],
+    "normalization": ["multi_project_validation", "simultaneous_work_ok"],
+    "warmth": ["progress_acknowledgment", "excitement_sharing"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "naviance_interpretation_secrets",
+      "value": "Green dots = accepted, Red = rejected, Look for cluster patterns, School-specific > national averages",
+      "reason": "Detailed Naviance usage guide not in schema"
+    },
+    {
+      "key": "uc_system_strategy",
+      "value": "UC Berkeley strongest reach from this school, UCSD/UCI solid targets, UC Merced guaranteed safety",
+      "reason": "UC system specific strategies not captured"
+    }
+  ],
+
+  "missing_sections": []
+}

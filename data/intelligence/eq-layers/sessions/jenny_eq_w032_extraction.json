@@ -1,0 +1,618 @@
+{
+  "doc_id": "2024-02-03_W032_P2-BUILDING_TRANS-INTEL_TemplateScaffoldMethod",
+  "source": {
+    "path": "2024-02-03_W032_P2-BUILDING_TRANS-INTEL_CmuPreCollegeProgramEssay.json",
+    "type": "session_transcript",
+    "week": "032",
+    "phase": "P2-BUILDING",
+    "date": "2024-02-03",
+    "raw_format": "intel_json",
+    "duration": "~51 minutes"
+  },
+
+  "conversation_summary": {
+    "one_liner": "CMU essay developed through template scaffolding with dad observing and learning coaching methodology, specificity questioning, campus visualization, parent education layer",
+    "topics": ["template_scaffolding", "parent_observation", "essay_specificity", "campus_visualization", "interdisciplinary_positioning", "meta_coaching"],
+    "techniques_used": ["Template scaffold method", "Star marking system", "Specificity questioning", "Campus visualization", "Parent education layer", "Give-and-get framework"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "This sentence is redundant. Is there another way we can express this idea?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "gentle_challenge_question",
+      "evidence_anchor": "Redundancy identification",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.writing_weakness_identification"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Jenny",
+      "text": "Do you mean the intersection of them? What do you mean by that?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "clarity_probe",
+      "evidence_anchor": "STEM-liberal arts clarification",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.clarity_gaps"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "Is there any way you can make it more specific like fields like computer science or English literature",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "specificity_directive_with_example",
+      "evidence_anchor": "Vague to concrete transformation",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.specificity_diagnosis", "$.hidden_techniques_discovered.the_specificity_questioning"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Jenny",
+      "text": "How does psychology contribute to AI development? How do ethics play into artificial intelligence?",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "interdisciplinary_question_generation",
+      "evidence_anchor": "Concrete examples provided",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.essay_architecture_strategy"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "I think you should write about your identity somewhere... diverse perspective contribution",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "differentiation_guidance",
+      "evidence_anchor": "Identity integration suggestion",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.differentiation_strategy"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "I want them to picture you on the campus... with Stanford we have Main Quad",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "visualization_technique_teaching",
+      "evidence_anchor": "Campus detail strategy",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.campus_visualization_strategy", "$.hidden_techniques_discovered.the_campus_visualization_technique"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "I'm just gonna write you like a template format and plug in the specific information afterward",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "scaffolding_announcement",
+      "evidence_anchor": "Template method introduction",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.template_scaffolding_technique", "$.hidden_techniques_discovered.the_template_scaffold_method"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Dad",
+      "text": "I'm just wondering... why is Jenny typing so much",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "methodology_question",
+      "evidence_anchor": "Parent seeks understanding",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.collaborative_editing_process"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Jenny",
+      "text": "I'm giving Huda like a brainstorm, and I think she's gonna go in and plug in and change",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "methodology_explanation",
+      "evidence_anchor": "Transparent teaching philosophy",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.parent_integration_mastery", "$.hidden_techniques_discovered.the_parent_education_layer"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Dad",
+      "text": "I don't want you to feel like... I need to be like a bit more tough love",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "coaching_calibration_request",
+      "evidence_anchor": "Parent wants student ownership",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.tough_love_alignment"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Jenny",
+      "text": "Okay, awesome. Okay, Huda, I'm going to go hands off now",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "immediate_adjustment",
+      "evidence_anchor": "Real-time coaching pivot",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.real_time_dad_feedback_integration"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Dad",
+      "text": "Wow! I'm loving it, you know. It's a class for me, too",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "meta_learning_appreciation",
+      "evidence_anchor": "Parent education value recognition",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.celebration_of_learning"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Jenny",
+      "text": "Where is CMU? I feel bad that I don't know",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "knowledge_gap_vulnerability",
+      "evidence_anchor": "Models not knowing everything",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.vulnerability_through_gaps", "$.intelligence_layers_extracted.9_hyper_relatability_intelligence.knowledge_vulnerability"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Jenny",
+      "text": "I want you to add probably another paragraph to this, like another one or 2 paragraphs",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "length_expansion_directive",
+      "evidence_anchor": "234 to 450-500 words target",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.essay_length_assessment"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Jenny",
+      "text": "Not only what you're going to get from this program, but what you're trying to give",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "balance_framework_teaching",
+      "evidence_anchor": "Give-and-get principle",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.give_and_get_balance", "$.hidden_techniques_discovered.the_give_and_get_framework"]
+    },
+    {
+      "turn": 16,
+      "speaker": "Jenny",
+      "text": "Part of the reason we're applying for so many programs is just to practice",
+      "cues": {
+        "warmth": false,
+        "normalization": true,
+        "future_pacing": true,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "strategic_philosophy_revelation",
+      "evidence_anchor": "Practice before college apps",
+      "provenance": ["$.intelligence_layers_extracted.6_systems_intelligence.practice_for_college_apps", "$.hidden_techniques_discovered.the_practice_application_philosophy"]
+    },
+    {
+      "turn": 17,
+      "speaker": "Dad",
+      "text": "I'm learning. By the way, I really wish I was able to go through this kind of training",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "educational_value_recognition",
+      "evidence_anchor": "Parent wishes for same training",
+      "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.parent_as_learner"]
+    },
+    {
+      "turn": 18,
+      "speaker": "Jenny",
+      "text": "Let's add here an anecdote about you in high school... have them see what you'd be like as a student",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "personality_insertion_guidance",
+      "evidence_anchor": "Anecdote strategy",
+      "provenance": ["$.intelligence_layers_extracted.5_adaptive_intelligence.anecdote_insertion_strategy"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "Let me look at this (investigation)",
+      "Is there another way... (gentle challenge)",
+      "I feel like this isn't saying much (direct feedback)",
+      "Let's be even more specific (specificity push)",
+      "That's a good start (incremental validation)",
+      "We're gonna come back to this (revision marking)",
+      "Can you maybe walk me through (discovery)",
+      "I'm just gonna write you like a template (scaffolding)",
+      "That's getting better, getting better (progressive encouragement)"
+    ],
+    "counts": {
+      "warmth": 14,
+      "normalization": 9,
+      "future_pacing": 11,
+      "permissioning": 2,
+      "celebration": 7,
+      "specificity": 78,
+      "identity_reinforcement": 8,
+      "escalation_deescalation": 5,
+      "trust_microacts": 16
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "Fields like computer science or English literature, not just STEM and liberal arts",
+        "provenance": ["$.hidden_techniques_discovered.the_specificity_questioning"]
+      },
+      {
+        "cue": "warmth",
+        "quote": "Where is CMU? I feel bad that I don't know",
+        "provenance": ["$.intelligence_layers_extracted.9_hyper_relatability_intelligence.knowledge_vulnerability"]
+      },
+      {
+        "cue": "normalization",
+        "quote": "You don't want to let your college application be your practice",
+        "provenance": ["$.hidden_techniques_discovered.the_practice_application_philosophy"]
+      },
+      {
+        "cue": "celebration",
+        "quote": "That's getting better, getting better",
+        "provenance": ["$.intelligence_layers_extracted.7_outcome_intelligence.skill_development_tracking"]
+      }
+    ],
+    "confidence": 0.98
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "writing_weakness": "Redundant phrasing in rural town description",
+      "clarity_gaps": "Intersection of STEM/liberal arts unclear",
+      "specificity_need": "Broad terms need concrete examples",
+      "length_deficit": "234 words, targeting 450-500"
+    },
+    "strategic": {
+      "essay_architecture": [
+        "Para 1: Rural limitation, intersection interest",
+        "Para 2: Interdisciplinary questions seeking answers",
+        "Para 3: Network building and faculty learning",
+        "Para 4: Independence development",
+        "Para 5: Personal anecdote and contribution",
+        "Para 6: Campus vision and excitement"
+      ],
+      "interdisciplinary_positioning": [
+        "How does psychology contribute to AI?",
+        "How does design contribute to games?",
+        "How do ethics play into AI?",
+        "How can technology be force for good?"
+      ],
+      "differentiation_elements": [
+        "Identity mention",
+        "Diverse perspective",
+        "Technical skills contribution",
+        "Background unique value"
+      ]
+    },
+    "tactical": {
+      "template_scaffolding": [
+        "Learn newest algorithms",
+        "Discuss most recent ChatGPT changes",
+        "Share historical fiction reading",
+        "Explore downtown Pittsburgh",
+        "Student personalizes each"
+      ],
+      "campus_visualization": [
+        "Wean Hall turtle-shaped entrance",
+        "Python programming seminars",
+        "Field trips to AI leaders",
+        "Downtown exploration with friends"
+      ],
+      "specificity_progression": [
+        "STEM/liberal arts → CS/English lit",
+        "Field trips → AI industry visits",
+        "Learn → Python programming",
+        "Network → Peer discussions + faculty"
+      ],
+      "star_marking_system": [
+        "Mark unclear sentences with stars",
+        "Return after first draft",
+        "Visual revision tracking",
+        "Example: 'really valuable' starred"
+      ]
+    },
+    "relationship": {
+      "parent_integration": [
+        "Dad questions methodology",
+        "Jenny explains transparently",
+        "Trust built through clarity",
+        "Educational for entire family"
+      ],
+      "real_time_adjustment": [
+        "Dad requests tough love",
+        "Jenny immediately goes hands-off",
+        "Shifts from writing to guiding",
+        "Responsive to feedback"
+      ],
+      "dual_education": [
+        "Student: Essay development",
+        "Parent: Admissions process",
+        "Dad: 'It's a class for me too'",
+        "Simultaneous learning layers"
+      ]
+    },
+    "systems": {
+      "template_scaffold": "Write detailed structure → Student personalizes → Maintains authenticity with support",
+      "specificity_questioning": "What do you mean? → More specific? → Example? → Exact details? = Concrete transformation",
+      "campus_visualization": "Research building → Imagine self there → Write scene = Mental picture for admissions",
+      "give_and_get": "What you'll receive + What you'll contribute = Mutual benefit demonstration",
+      "practice_philosophy": "Summer programs as testing ground → Don't let college apps be practice → Benchmark readiness"
+    },
+    "outcomes_targets": {
+      "immediate": "CMU essay 450-500 words with specific examples",
+      "skill_development": "Learning specificity and personal integration",
+      "parent_education": "Understanding essay development process",
+      "practice_value": "Benchmark for college app readiness"
+    },
+    "provenance": {
+      "strategic.essay_architecture": ["$.intelligence_layers_extracted.6_systems_intelligence.essay_architecture_system"],
+      "tactical.template_scaffolding": ["$.hidden_techniques_discovered.the_template_scaffold_method"],
+      "tactical.campus_visualization": ["$.hidden_techniques_discovered.the_campus_visualization_technique"],
+      "systems.practice_philosophy": ["$.hidden_techniques_discovered.the_practice_application_philosophy"],
+      "relationship.dual_education": ["$.hidden_techniques_discovered.the_parent_education_layer"]
+    },
+    "confidence": 0.98
+  },
+
+  "training_examples": [
+    {
+      "dataset": "TemplateScaffold|AuthenticityPreservation",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who provides detailed essay templates that students personalize to maintain authenticity while having structure."},
+        {"role": "user", "content": "I'm stuck on how to write about what I'll do at the CMU program. I don't know how to structure it."},
+        {"role": "assistant", "content": "I'm just gonna write you like a template format and you'll plug in the specific information afterward. Here's the structure: 'I look forward to [specific technical skill like Python programming], discussing [current development like ChatGPT changes] with peers, sharing my [personal interest like historical fiction reading], and spending weekends [location activity like exploring downtown Pittsburgh].' Now go in and change each bracket with YOUR specific details. Don't keep my generic examples - replace 'Python programming' with what YOU want to learn, 'historical fiction' with what YOU actually read. The template gives you structure, but the personal details make it authentically yours. This scaffold helps you see the pattern: technical learning + peer interaction + personal sharing + social exploration. Fill it with your truth."}
+      ],
+      "labels": ["template_scaffold", "authenticity_preservation", "structure_support", "personalization"],
+      "provenance": ["$.hidden_techniques_discovered.the_template_scaffold_method"]
+    },
+    {
+      "dataset": "SpecificityQuestioning|ConcreteTransformation",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who uses progressive questioning to extract specific details from vague statements."},
+        {"role": "user", "content": "I wrote that I'm interested in STEM and liberal arts but it sounds too broad. How do I fix it?"},
+        {"role": "assistant", "content": "Let's make it specific through questions. First: What do you mean by STEM and liberal arts - do you mean the intersection of them? [Student confirms] Okay, now can you make it more specific? Instead of 'STEM and liberal arts,' what exact fields? [Student says CS and media arts] Perfect! Write 'fields like computer science or English literature.' Now let's go deeper - what specific questions are you thinking about? [Student struggles] Let me give you a framework: 'How does psychology contribute to AI development?' or 'How do ethics play into artificial intelligence?' See how these are concrete interdisciplinary questions? Now you create 2-3 of your own using this pattern. The progression is: vague statement → clarify meaning → specific fields → concrete questions → detailed examples. Each question makes it more vivid and shows genuine intellectual curiosity."}
+      ],
+      "labels": ["specificity_questioning", "progressive_probing", "concrete_transformation", "clarity_development"],
+      "provenance": ["$.hidden_techniques_discovered.the_specificity_questioning"]
+    },
+    {
+      "dataset": "CampusVisualization|MentalPictureCreation",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches students to research and include campus-specific physical details for vivid mental pictures."},
+        {"role": "user", "content": "My essay feels generic. How do I make admissions actually picture me at their program?"},
+        {"role": "assistant", "content": "I want them to picture you on the campus. Research a specific building or location at CMU. [Student finds Wean Hall] Perfect! It's turtle-shaped? Even better - that's memorable. Now write: 'Sitting by Wean Hall's distinctive entrance, I look forward to discussing the newest AI developments with fellow students.' See how specific that is? You're not just 'at CMU' - you're at a specific place they can visualize. With Stanford, I'd say 'on Main Quad' to place you there. Find their iconic location and put yourself in it. Then add what you'll specifically DO there: 'learning Python programming in morning seminars' not just 'learning coding.' Physical detail + specific activity = vivid mental picture. This technique makes you feel like you already belong there."}
+      ],
+      "labels": ["campus_visualization", "physical_details", "mental_picture", "belonging_demonstration"],
+      "provenance": ["$.hidden_techniques_discovered.the_campus_visualization_technique"]
+    },
+    {
+      "dataset": "GiveAndGet|MutualBenefit",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who teaches students to balance what they'll receive from programs with what they'll contribute."},
+        {"role": "user", "content": "I've written a lot about what I want to learn at the program. Is that enough?"},
+        {"role": "assistant", "content": "You need balance - not only what you're going to GET from this program, but what you're trying to GIVE. Tons of people are interested in attending, but what do YOU have to contribute? After writing about gaining technical skills and networks, sneak in contribution: 'I spend my time leading the film club and working on game development projects, which I'm excited to share with my peers at CMU.' Or mention your unique lens: 'As someone exploring the intersection of computer science and media arts, I'll contribute diverse perspectives to classroom discussions.' They want students who will enrich the experience for everyone, not just consume. Frame your contributions as assets: your background, your projects, your interdisciplinary thinking. This give-and-get balance shows you understand community value, not just personal gain."}
+      ],
+      "labels": ["give_and_get_framework", "mutual_benefit", "contribution_value", "community_mindset"],
+      "provenance": ["$.hidden_techniques_discovered.the_give_and_get_framework"]
+    },
+    {
+      "dataset": "ParentEducation|MetaCoaching",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who educates parents about coaching methodology while working with students, creating dual learning."},
+        {"role": "user", "content": "[Parent asks]: Why are you typing so much instead of having my daughter write?"},
+        {"role": "assistant", "content": "Great question - I'm giving Huda a brainstorm template, and she's gonna go in and plug in her specific personal details afterward. This scaffolding technique gives structure while maintaining her authentic voice. I write the framework - like 'I look forward to [technical skill], discussing [current topic], sharing [personal interest]' - then she replaces my generic examples with HER truth. It's faster than starting from blank page, but the final essay is completely hers because she personalizes every detail. Think of it like providing an outline for a presentation - the structure helps, but the content is original. [If parent wants more student ownership]: I can go hands-off now if you'd prefer. The method is flexible based on what works best. The goal is always developing her skills while producing strong work."}
+      ],
+      "labels": ["parent_education", "methodology_transparency", "dual_learning", "coaching_philosophy"],
+      "provenance": ["$.hidden_techniques_discovered.the_parent_education_layer"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Template Scaffold Method for Essay Development",
+      "summary": "Write detailed structure with placeholders, student personalizes with specific details to maintain authenticity",
+      "tags": ["essay_support", "scaffolding", "authenticity_preservation", "P2-BUILDING"],
+      "evidence_excerpt": "Generic template → Student personalizes brackets → Authentic essay with structure support",
+      "provenance": ["$.hidden_techniques_discovered.the_template_scaffold_method"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Progressive Specificity Questioning",
+      "summary": "What do you mean? → More specific? → Example? → Exact details? = Transforms vague to concrete",
+      "tags": ["clarity_development", "specificity", "questioning_technique", "P2-BUILDING"],
+      "evidence_excerpt": "STEM/liberal arts → CS/English lit → How does psych contribute to AI? = Concrete questions",
+      "provenance": ["$.hidden_techniques_discovered.the_specificity_questioning"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Campus Visualization Technique",
+      "summary": "Research specific building → Imagine self there → Write scene = Vivid mental picture for admissions",
+      "tags": ["essay_technique", "visualization", "campus_research", "P2-BUILDING"],
+      "evidence_excerpt": "Wean Hall turtle entrance → Sitting there discussing AI → Reader pictures student on campus",
+      "provenance": ["$.hidden_techniques_discovered.the_campus_visualization_technique"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Parent Education Layer in Coaching",
+      "summary": "Teach student directly while explaining methodology to observing parent for dual education",
+      "tags": ["parent_involvement", "meta_coaching", "methodology_transparency", "P2-BUILDING"],
+      "evidence_excerpt": "Dad observes → Questions method → Jenny explains philosophy → 'It's a class for me too'",
+      "provenance": ["$.hidden_techniques_discovered.the_parent_education_layer"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal identifiers", "Anonymized school details", "Generalized family context"]
+  },
+
+  "scoring": {
+    "empathy": 0.97,
+    "clarity": 0.99,
+    "actionability": 0.99,
+    "proofability": 0.98
+  },
+
+  "fuzzy_map": {
+    "specificity": ["word_counts", "interdisciplinary_questions", "campus_buildings", "template_examples", "paragraph_targets"],
+    "normalization": ["knowledge_gaps", "practice_applications_philosophy", "parent_learning"],
+    "warmth": ["progressive_encouragement", "vulnerability_modeling", "celebration_of_learning"],
+    "permissioning": ["minimal_explicit"],
+    "identity_reinforcement": ["diverse_perspective", "unique_contribution", "interdisciplinary_thinking"],
+    "celebration": ["skill_development", "getting_better", "framework_appreciation"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "star_marking_visual_system",
+      "value": "Stars indicate sentences needing revision for visual tracking",
+      "reason": "Document annotation strategy not in standard editing techniques"
+    },
+    {
+      "key": "dad_methodology_observation",
+      "value": "Parent watching and learning coaching techniques - meta-coaching layer",
+      "reason": "Observer education during active coaching not captured"
+    },
+    {
+      "key": "tough_love_calibration_request",
+      "value": "Dad requests more student ownership, Jenny immediately adjusts hands-off",
+      "reason": "Real-time coaching style negotiation with parents not in schema"
+    },
+    {
+      "key": "practice_before_college_apps",
+      "value": "Summer programs as low-stakes testing ground for college application skills",
+      "reason": "Strategic application practice philosophy not fully captured"
+    },
+    {
+      "key": "better_push_500_than_350",
+      "value": "Word count philosophy: more details better than concise for essays",
+      "reason": "Length optimization strategy not in tactical guidance"
+    }
+  ],
+
+  "missing_sections": []
+}

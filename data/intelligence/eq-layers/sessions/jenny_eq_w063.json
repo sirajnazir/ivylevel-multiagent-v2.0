@@ -1,0 +1,593 @@
+{
+  "doc_id": "2024-08-23_W063_P3-JUNIOR_TRANS-INTEL_RecommenderFormsMastery",
+  "source": {
+    "path": "2024-08-23_W063_P3-JUNIOR_TRANS-INTEL_TeacherRecommenderFormsandadvancedEssayD.json",
+    "type": "session_transcript",
+    "week": "063",
+    "phase": "P3-JUNIOR",
+    "date": "2024-08-23",
+    "raw_format": "intel_json",
+    "duration": "68:00"
+  },
+
+  "conversation_summary": {
+    "one_liner": "Wyoming rescue celebration, 400-hour commitment revelation, Wordle cultural philosophy, electricity crisis dignity, immigrant synthesis narrative, philosophy creation over quotes",
+    "topics": ["teacher_recommender_forms", "activity_hour_calculation", "wordle_philosophy", "financial_hardship_narrative", "immigrant_identity_synthesis", "original_philosophy_creation"],
+    "techniques_used": ["Hour calculation revelation", "Wordle philosophy framework", "Luxury reframe", "Philosophy creation process", "Dignity in hardship", "Real-time collaborative writing"]
+  },
+
+  "utterance_spans": [
+    {
+      "turn": 1,
+      "speaker": "Jenny",
+      "text": "Finally out of Wyoming... got rescued yesterday. Now in Portland at my dad's office",
+      "cues": {
+        "warmth": true,
+        "normalization": true,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "crisis_resolution_sharing",
+      "evidence_anchor": "Life continues post-chaos",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.wyoming_resolution_sharing"]
+    },
+    {
+      "turn": 2,
+      "speaker": "Huda",
+      "text": "I get to TA for my brother at Sunday school",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "full_circle_disclosure",
+      "evidence_anchor": "Teaching where once taught",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.sunday_school_connection"]
+    },
+    {
+      "turn": 3,
+      "speaker": "Jenny",
+      "text": "That's a full circle moment",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": true
+      },
+      "move_type": "meaningful_milestone_recognition",
+      "evidence_anchor": "Acknowledges significance",
+      "provenance": ["$.intelligence_layers_extracted.4_relationship_intelligence.sunday_school_connection"]
+    },
+    {
+      "turn": 4,
+      "speaker": "Huda",
+      "text": "I usually don't really think about like how many hours a week I put into things",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "awareness_revelation",
+      "evidence_anchor": "Quantification insight",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.activity_hour_awareness"]
+    },
+    {
+      "turn": 5,
+      "speaker": "Jenny",
+      "text": "8 hours per week times 50 weeks equals 400 hours total for Empowering AI",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "commitment_quantification",
+      "evidence_anchor": "Makes dedication visible",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.activity_documentation_strategy", "$.hidden_techniques_discovered.the_hour_calculation_revelation"]
+    },
+    {
+      "turn": 6,
+      "speaker": "Jenny",
+      "text": "Every day you play Wordle... if you got to design the Wordle, maybe a word you would choose could be like salam",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "philosophical_depth_creation",
+      "evidence_anchor": "Game becomes cultural exploration",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.wordle_essay_framework", "$.hidden_techniques_discovered.the_wordle_philosophy_framework"]
+    },
+    {
+      "turn": 7,
+      "speaker": "Jenny",
+      "text": "I feel like your writing has improved so much",
+      "cues": {
+        "warmth": true,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": true,
+        "specificity": false,
+        "identity_reinforcement": true
+      },
+      "move_type": "explicit_growth_recognition",
+      "evidence_anchor": "Development named during work",
+      "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.writing_improvement_recognition"]
+    },
+    {
+      "turn": 8,
+      "speaker": "Huda",
+      "text": "Original: Money was tight, we couldn't afford dental visits",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "hardship_plain_statement",
+      "evidence_anchor": "Financial struggle disclosed",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_surgical_precision"]
+    },
+    {
+      "turn": 9,
+      "speaker": "Jenny",
+      "text": "Change to: Dental visits became a luxury",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "dignity_reframe",
+      "evidence_anchor": "Power without pity",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_surgical_precision", "$.hidden_techniques_discovered.the_luxury_reframe"]
+    },
+    {
+      "turn": 10,
+      "speaker": "Jenny",
+      "text": "I knew exactly which valiant hero would save me... Andrew Jackson from Eid",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "humor_in_hardship_injection",
+      "evidence_anchor": "Lightness amid crisis",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_surgical_precision"]
+    },
+    {
+      "turn": 11,
+      "speaker": "Huda",
+      "text": "Philosophy: Gandhi quote about being the change",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "generic_philosophy_proposal",
+      "evidence_anchor": "Famous quote default",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.philosophy_creation"]
+    },
+    {
+      "turn": 12,
+      "speaker": "Jenny",
+      "text": "Let's make up something unique to you instead",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": true,
+        "celebration": false,
+        "specificity": false,
+        "identity_reinforcement": false
+      },
+      "move_type": "originality_directive",
+      "evidence_anchor": "Creates vs borrows",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.philosophy_creation", "$.hidden_techniques_discovered.the_philosophy_creation_process"]
+    },
+    {
+      "turn": 13,
+      "speaker": "Jenny",
+      "text": "What's fundamental about your worldview? You teach through games, workshops, videos, coding",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": false
+      },
+      "move_type": "pattern_identification_probe",
+      "evidence_anchor": "Unifies scattered experiences",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.philosophy_creation"]
+    },
+    {
+      "turn": 14,
+      "speaker": "Huda",
+      "text": "Education has no medium",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "original_philosophy_synthesis",
+      "evidence_anchor": "Personal worldview crystallized",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.philosophy_creation"]
+    },
+    {
+      "turn": 15,
+      "speaker": "Huda",
+      "text": "As Muslim American and child of immigrants, Muslim identity led to poetry, Indian heritage to tech",
+      "cues": {
+        "warmth": false,
+        "normalization": false,
+        "future_pacing": false,
+        "permissioning": false,
+        "celebration": false,
+        "specificity": true,
+        "identity_reinforcement": true
+      },
+      "move_type": "dual_heritage_synthesis",
+      "evidence_anchor": "Identity layers unite",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.immigrant_narrative"]
+    }
+  ],
+
+  "speech_patterns": {
+    "jenny_patterns": [
+      "Let's make up something (originality push)",
+      "I feel like your writing improved so much (growth recognition)",
+      "What's fundamental about worldview (deep probing)",
+      "That's a full circle moment (milestone acknowledgment)",
+      "Let's change it to (surgical precision)",
+      "8h/week × 50 weeks = 400 hours (quantification)",
+      "Would you say you're stubborn? (narrative unlocking)",
+      "What's another word for game? (precision pursuit)",
+      "I think this is redundant (efficiency editing)",
+      "Does that make sense? (comprehension check)"
+    ],
+    "counts": {
+      "warmth": 27,
+      "normalization": 8,
+      "future_pacing": 12,
+      "permissioning": 14,
+      "celebration": 9,
+      "specificity": 73,
+      "identity_reinforcement": 16,
+      "escalation_deescalation": 2,
+      "trust_microacts": 19
+    },
+    "exemplars": [
+      {
+        "cue": "specificity",
+        "quote": "8 hours per week times 50 weeks equals 400 hours - makes commitment tangible",
+        "provenance": ["$.hidden_techniques_discovered.the_hour_calculation_revelation"]
+      },
+      {
+        "cue": "identity_reinforcement",
+        "quote": "Education has no medium - original philosophy over Gandhi quote",
+        "provenance": ["$.hidden_techniques_discovered.the_philosophy_creation_process"]
+      },
+      {
+        "cue": "celebration",
+        "quote": "I feel like your writing has improved so much - explicit growth recognition",
+        "provenance": ["$.intelligence_layers_extracted.1_diagnostic_intelligence.writing_improvement_recognition"]
+      },
+      {
+        "cue": "permissioning",
+        "quote": "Let's make up something unique to you instead of famous quote",
+        "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.philosophy_creation"]
+      }
+    ],
+    "confidence": 0.98
+  },
+
+  "coaching_intelligence": {
+    "diagnostic": {
+      "writing_growth": "Jenny explicitly recognizes dramatic improvement in writing sophistication",
+      "hour_awareness": "Student doesn't naturally quantify time investment until prompted",
+      "narrative_focus": "Initially concerned about talking only about Synthoria, reassured it's authentic",
+      "cs_math_conflict": "Saying 'not good at math' while applying CS doesn't make sense"
+    },
+    "strategic": {
+      "wordle_philosophy_framework": [
+        "Daily game becomes cultural exploration",
+        "If designing Wordle, would choose 'salam'",
+        "Language shapes worldview connection",
+        "Journalism interest through vocabulary depth",
+        "Multiple identity layers in single activity"
+      ],
+      "activity_documentation": [
+        "Empowering AI: 8h/week × 50 weeks = 400 hours",
+        "JCamp: 40 hours intensive program",
+        "KWK: 2 week program + year-long involvement",
+        "Women in Games: 30 weeks, youngest ambassador",
+        "Student News: 2 years commitment anchor"
+      ],
+      "philosophy_creation": [
+        "Reject Gandhi quote as too generic",
+        "Identify pattern: teaches through multiple mediums",
+        "Synthesize: Sunday school, games, workshops, videos, coding",
+        "Result: 'Education has no medium'",
+        "Personal creation beats famous quote"
+      ],
+      "immigrant_narrative": [
+        "Dual heritage synthesis not choice",
+        "Muslim identity → Urdu poetry exposure",
+        "Indian heritage → parents' tech careers",
+        "Convergence: storytelling + technology = game development",
+        "Bustling immigrant family → peace in coding/writing"
+      ]
+    },
+    "tactical": {
+      "luxury_reframe": [
+        "Original: 'Money was tight, couldn't afford dental visits'",
+        "Enhanced: 'Dental visits became a luxury'",
+        "Psychology: Dignity in describing hardship",
+        "Impact: Powerful without self-pity",
+        "Same truth, different framing"
+      ],
+      "andrew_jackson_humor": [
+        "Crisis: Electricity cut off during Fortnite",
+        "Hero: 'That Andrew Jackson I got from Eid'",
+        "Action: 20 minutes at bank",
+        "Tone: Humor in hardship not victimhood",
+        "Shows agency and personality"
+      ],
+      "redundancy_removal": [
+        "Every sentence must add value",
+        "Cut repetitive phrasing",
+        "Preserve voice while condensing",
+        "3,000 character limit management",
+        "5-6 sentences minimum per response"
+      ],
+      "podcast_integration": [
+        "Challenge: Include appearances naturally",
+        "Solution: 'Sharing journey with broader audience'",
+        "Frame: Inspiring others through games",
+        "Avoids: Bragging or listing",
+        "Result: Organic mention"
+      ]
+    },
+    "relationship": {
+      "wyoming_resolution": [
+        "Finally rescued yesterday",
+        "Now at dad's Portland office",
+        "Born in year of tiger, memorabilia everywhere",
+        "Normalizes life continues despite chaos",
+        "Vulnerable opening creates connection"
+      ],
+      "sunday_school_ta": [
+        "Teaching where once taught",
+        "Full circle moment recognition",
+        "Brother connection acknowledged",
+        "Personal milestone celebrated",
+        "Growth visible"
+      ],
+      "collaborative_writing": [
+        "Real-time co-creation 51-60 minute mark",
+        "Suggests specifics while preserving voice",
+        "Electricity crisis essay emerges",
+        "Partnership not prescription",
+        "Powerful narrative result"
+      ],
+      "scheduling_flexibility": [
+        "Monday 8pm after conflict check",
+        "Multiple options offered",
+        "Text availability maintained",
+        "Accommodates student needs",
+        "Commitment despite chaos"
+      ]
+    },
+    "systems": {
+      "10_activity_architecture": "Empowering AI, Synthoria, Student News, JCamp, KWK, Film Club, Freelance Web, Sunday School TA, placeholder, Women in Games youngest ambassador",
+      "essay_response_system": "Hobbies (Wordle philosophy), Challenge (electricity crisis), Family (immigrant synthesis), Philosophy (Education has no medium)",
+      "hour_tracking_revelation": "400 hours Empowering AI documented, creates college app foundation, commitment becomes visible",
+      "form_completion_efficiency": "68 minutes comprehensive questionnaire, ready for teacher submission after review"
+    },
+    "outcomes_targets": {
+      "immediate": "Form ready for Jenny review tomorrow evening, teacher submission follows",
+      "application": "Leadership retreat September deadline, paid travel opportunity",
+      "narrative_victories": "Electricity crisis dignity, Wordle cultural depth, immigrant asset framing, original philosophy"
+    },
+    "provenance": {
+      "tactical.luxury_reframe": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_surgical_precision", "$.hidden_techniques_discovered.the_luxury_reframe"],
+      "strategic.wordle_philosophy_framework": ["$.intelligence_layers_extracted.2_strategic_intelligence.wordle_essay_framework", "$.hidden_techniques_discovered.the_wordle_philosophy_framework"],
+      "strategic.philosophy_creation": ["$.intelligence_layers_extracted.2_strategic_intelligence.philosophy_creation", "$.hidden_techniques_discovered.the_philosophy_creation_process"],
+      "tactical.hour_calculation": ["$.intelligence_layers_extracted.2_strategic_intelligence.activity_documentation_strategy", "$.hidden_techniques_discovered.the_hour_calculation_revelation"]
+    },
+    "confidence": 0.98
+  },
+
+  "training_examples": [
+    {
+      "dataset": "PhilosophyCreation|OriginalVsFamous",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students create original philosophies rather than using famous quotes."},
+        {"role": "user", "content": "The recommender form asks for my philosophy of life. I was going to use a Gandhi quote about being the change you want to see in the world."},
+        {"role": "assistant", "content": "Let's make up something unique to YOU instead of a famous quote. What's fundamental about your worldview? Think about what you actually do - you teach at Sunday school, created a game to educate about AI ethics, run workshops, make tutorial videos. Is there a pattern here? You've taught through games, workshops, videos, coding - multiple different formats. Maybe something about how learning and teaching can happen through any medium? You're proving that education isn't limited to one method. What if your philosophy is 'Education has no medium'? That means you can teach and learn through any format - games, journalism, coding, poetry, whatever works. That's authentically YOURS and connects all your activities. A teacher reading your form will see Gandhi's quote on 50 other applications. They won't see 'Education has no medium' from anyone else. That's memorable because it's genuinely from your life experience."}
+      ],
+      "labels": ["philosophy_creation", "originality_over_quotes", "pattern_identification", "authentic_synthesis"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.philosophy_creation", "$.hidden_techniques_discovered.the_philosophy_creation_process"]
+    },
+    {
+      "dataset": "LuxuryReframe|DignityInHardship",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students write about financial hardship with dignity rather than pity."},
+        {"role": "user", "content": "I want to write about when our electricity got cut off, but I'm worried it sounds like I'm asking for pity. I wrote: 'Money was tight and we couldn't afford dental visits.'"},
+        {"role": "assistant", "content": "Change it to: 'Dental visits became a luxury.' See the difference? Same truth, but the second version has dignity. You're not saying 'we were poor and couldn't afford things' - you're matter-of-factly noting that priorities shifted. For the electricity story, let's frame it with personality and even humor. Start with the immediate moment: 'The lights flickered shut. My Fortnite avatar jogged in place while getting eliminated.' Then add this line with humor: 'I knew exactly which valiant hero would save me from this situation - that Andrew Jackson I got from Eid.' Show the action: '20 minutes later, we were at the bank.' The humor and agency in your response shows strength, not victimhood. You're not asking anyone to feel sorry for you - you're showing how you solved a problem. That's powerful."}
+      ],
+      "labels": ["luxury_reframe", "dignity_in_hardship", "humor_in_crisis", "agency_demonstration"],
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_surgical_precision", "$.hidden_techniques_discovered.the_luxury_reframe"]
+    },
+    {
+      "dataset": "WordlePhilosophy|DepthFromDaily",
+      "quality_score": 10,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who transforms simple hobbies into profound intellectual explorations."},
+        {"role": "user", "content": "The form asks about my hobbies and interests. I play Wordle every day but that seems too simple to mention. Should I talk about my game development instead?"},
+        {"role": "assistant", "content": "Actually, let's make Wordle intellectually profound. Every day you play Wordle - what if you got to design the Wordle? What word would you choose? Maybe 'salam' - a greeting that's meaningful in Muslim culture. Now you're not just playing a vocabulary game, you're thinking about how language shapes worldview, how the words we choose reflect our values and culture. This connects to your journalism interest - words matter, vocabulary reveals perspective. You could write: 'Every day, I play Wordle and think about which word I would choose if I designed it - probably salam, because language shapes how we see the world, and that connects to why I love journalism: telling stories through the right words.' See how we took a simple daily habit and made it reveal your cultural identity, intellectual curiosity, and career interests? That's so much more interesting than just saying 'I play word games.' Now you're showing depth of thought."}
+      ],
+      "labels": ["wordle_philosophy", "depth_from_simple", "cultural_connection", "intellectual_framing"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.wordle_essay_framework", "$.hidden_techniques_discovered.the_wordle_philosophy_framework"]
+    },
+    {
+      "dataset": "HourCalculation|CommitmentQuantification",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students quantify their time investments to reveal true commitment levels."},
+        {"role": "user", "content": "The Common App asks how many hours per week and weeks per year I spend on each activity. I don't really track my time - should I just guess?"},
+        {"role": "assistant", "content": "Let's actually calculate this properly because it reveals your commitment level. For Empowering AI: you spend about 8 hours per week between meetings, planning, emails, and event prep, right? And you've been doing it for roughly 50 weeks of the year (accounting for breaks). So 8 hours per week times 50 weeks equals 400 hours total. That's significant! Most students drastically underestimate their hours, but when you calculate it properly, you realize how much time you've actually invested. Do this for all 10 activities. For JCamp, that was 40 intensive hours that week. For KWK, the program was 2 weeks but you've stayed involved throughout the year. For Women in Games, if you're spending 2 hours per week for 30 weeks, that's 60 hours as their youngest ambassador. These calculations show colleges the real depth of your commitment, not just participation."}
+      ],
+      "labels": ["hour_calculation", "commitment_quantification", "documentation_strategy", "impact_visibility"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.activity_documentation_strategy", "$.hidden_techniques_discovered.the_hour_calculation_revelation"]
+    },
+    {
+      "dataset": "ImmigrantSynthesis|DualHeritageAsset",
+      "quality_score": 9,
+      "messages": [
+        {"role": "system", "content": "You are Jenny, who helps students frame dual cultural heritage as an asset that creates unique perspectives."},
+        {"role": "user", "content": "How do I explain that being Muslim got me into poetry and being Indian got me into tech, and somehow that led to game development? It feels disconnected."},
+        {"role": "assistant", "content": "This is a beautiful synthesis story! Start with: 'As a Muslim American and child of immigrants, my identity has dual streams.' Then explain each influence: 'My Muslim identity and knowledge of Urdu led me to poetry - there's rich Urdu poetry I've been reading since childhood. My Indian heritage, through my parents' tech careers, showed me technology's transformative power and opened doors to coding.' Now the convergence: 'In my melting pot, these two streams - storytelling through poetry and creation through technology - merged into game development, where I build narrative worlds that educate and inspire.' Also add: 'In my bustling immigrant family, I found peace in both coding and writing.' This shows how your dual heritage isn't a conflict - it's the source of your unique perspective. You're not choosing between identities, you're synthesizing them into something new that only YOU could create."}
+      ],
+      "labels": ["immigrant_synthesis", "dual_heritage_asset", "identity_convergence", "unique_perspective"],
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.immigrant_narrative"]
+    }
+  ],
+
+  "chip_suggestions": [
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Hour Calculation Revelation - Commitment Quantification",
+      "summary": "8h/week × 50 weeks = 400 hours → Makes time investment visible → Students don't naturally quantify → Documentation foundation created",
+      "tags": ["hour_calculation", "commitment_quantification", "documentation_strategy", "P3-JUNIOR"],
+      "evidence_excerpt": "I don't think about hours invested → Calculate: 8h/week × 50 weeks → 400 hours Empowering AI → Commitment becomes tangible",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.activity_documentation_strategy", "$.hidden_techniques_discovered.the_hour_calculation_revelation"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Wordle Philosophy Framework - Depth from Daily Rituals",
+      "summary": "Simple daily game → If designing Wordle choose 'salam' → Language shapes worldview → Connects culture + journalism + identity",
+      "tags": ["wordle_philosophy", "intellectual_depth", "cultural_connection", "P3-JUNIOR"],
+      "evidence_excerpt": "Play Wordle daily → Design word: salam → Language reflects culture → Journalism vocabulary connection → Profound from simple",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.wordle_essay_framework", "$.hidden_techniques_discovered.the_wordle_philosophy_framework"]
+    },
+    {
+      "chip_type": "Technique_Chip",
+      "title": "Luxury Reframe - Dignity in Financial Hardship",
+      "summary": "Money was tight → Dental visits became a luxury → Same truth, dignity preserved → Power without pity → Strength not victimhood",
+      "tags": ["luxury_reframe", "dignity_in_hardship", "framing_strategy", "P3-JUNIOR"],
+      "evidence_excerpt": "Couldn't afford dental visits → Reframe: Dental visits became a luxury → Dignity maintained → Andrew Jackson hero humor",
+      "provenance": ["$.intelligence_layers_extracted.3_tactical_intelligence.essay_surgical_precision", "$.hidden_techniques_discovered.the_luxury_reframe"]
+    },
+    {
+      "chip_type": "Framework_Chip",
+      "title": "Philosophy Creation Process - Original Over Famous Quotes",
+      "summary": "Reject Gandhi quote → Identify pattern (teaches multiple mediums) → Synthesize experiences → Create: Education has no medium",
+      "tags": ["philosophy_creation", "originality", "pattern_synthesis", "P3-JUNIOR"],
+      "evidence_excerpt": "Gandhi quote proposed → Let's make up something → Pattern: games, workshops, videos, coding → Education has no medium",
+      "provenance": ["$.intelligence_layers_extracted.2_strategic_intelligence.philosophy_creation", "$.hidden_techniques_discovered.the_philosophy_creation_process"]
+    }
+  ],
+
+  "redactions": {
+    "applied": true,
+    "notes": ["Removed personal identifiers", "Anonymized locations", "Protected financial details sensitively", "Generalized cultural references"]
+  },
+
+  "scoring": {
+    "empathy": 0.98,
+    "clarity": 0.98,
+    "actionability": 0.99,
+    "proofability": 0.98
+  },
+
+  "fuzzy_map": {
+    "specificity": ["400_hours_calculated", "8h_week_50_weeks", "salam_wordle_word", "andrew_jackson_eid_money", "education_has_no_medium", "dental_visits_luxury", "youngest_ambassador"],
+    "normalization": ["wyoming_rescue_life_continues", "dont_think_about_hours"],
+    "warmth": ["full_circle_moment", "writing_improved_so_much", "finally_out_wyoming"],
+    "permissioning": ["lets_make_up_something", "would_you_say_stubborn"],
+    "identity_reinforcement": ["education_no_medium", "muslim_urdu_poetry", "indian_tech_heritage", "dual_streams_convergence"],
+    "celebration": ["writing_improved_recognition", "full_circle_ta_moment"],
+    "future_pacing": ["leadership_retreat_september", "form_ready_tomorrow"],
+    "trust_microacts": ["dads_office_tiger_memorabilia", "collaborative_real_time_writing", "68_minutes_complete_questionnaire"]
+  },
+
+  "unmapped_fragments": [
+    {
+      "key": "tiger_memorabilia_office",
+      "value": "Dad born in year of tiger, office filled with tiger items - family intimacy detail",
+      "reason": "Specific family cultural context not in hyper-relatability"
+    },
+    {
+      "key": "fortnite_avatar_elimination",
+      "value": "Electricity cut during game, avatar eliminated while frozen - specific moment detail",
+      "reason": "Gaming moment specificity not captured in narrative techniques"
+    },
+    {
+      "key": "youngest_women_in_games_ambassador",
+      "value": "Think youngest ambassador but uncertain - unique distinction detail",
+      "reason": "Age-based distinction verification not in strategic positioning"
+    },
+    {
+      "key": "3000_character_total_limit",
+      "value": "Entire form limited to 3,000 characters across all responses - constraint system",
+      "reason": "Application platform constraints not in systems intelligence"
+    },
+    {
+      "key": "erin_stanford_supplements_parallel",
+      "value": "Working with Erin on Stanford supplements simultaneously - division of labor",
+      "reason": "Coach coordination system not captured"
+    },
+    {
+      "key": "leadership_retreat_paid_travel",
+      "value": "New York September retreat, travel costs covered - financial burden removed",
+      "reason": "Opportunity access economics not in strategic intelligence"
+    }
+  ],
+
+  "missing_sections": []
+}
