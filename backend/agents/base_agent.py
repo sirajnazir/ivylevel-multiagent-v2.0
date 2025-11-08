@@ -9,6 +9,10 @@ from backend.memory.memory_system import MemorySystem
 from backend.intelligence.registry import intelligence_registry
 from anthropic import Anthropic
 import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 class BaseAgent(ABC):
     """Base class for all agents
