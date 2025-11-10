@@ -1,0 +1,7 @@
+v1.0.0-alpha.1
+Built: 2025-11-09T03:53:30Z
+Commit: 75d856a
+Frontend: Next.js 14.x
+Backend: FastAPI 0.109.x
+Node: v22.16.0
+Python: 3.13.5

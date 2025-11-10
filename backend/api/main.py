@@ -1,7 +1,9 @@
 """FastAPI application"""
 
-from fastapi import FastAPI
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+import json
+from datetime import datetime
 
 app = FastAPI(title="IvyLevel v1.0", version="1.0.0")
 
@@ -22,6 +24,102 @@ async def root():
 async def health():
     return {"status": "healthy", "version": "1.0.0"}
 
-from backend.api.routers import assessment
+from api.routers import (
+    assessment,
+    students,
+    gameplan,
+    execution,
+    awards,
+    extracurriculars,
+    programs,
+    scholarships,
+    orchestration,
+    auth
+)
 
 app.include_router(assessment.router)
+app.include_router(students.router)
+app.include_router(gameplan.router)
+app.include_router(execution.router)
+app.include_router(awards.router)
+app.include_router(extracurriculars.router)
+app.include_router(programs.router)
+app.include_router(scholarships.router)
+app.include_router(orchestration.router)
+app.include_router(auth.router)
+
+
+# WebSocket endpoint for real-time updates
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    """Basic WebSocket endpoint for real-time communication."""
+    await websocket.accept()
+
+    try:
+        # Send connection confirmation
+        await websocket.send_json({
+            "type": "connection",
+            "payload": {
+                "status": "connected",
+                "timestamp": datetime.utcnow().isoformat()
+            }
+        })
+
+        # Keep connection alive and handle messages
+        while True:
+            data = await websocket.receive_text()
+            message = json.loads(data)
+
+            # Echo back for now (would handle different message types in production)
+            await websocket.send_json({
+                "type": "echo",
+                "payload": message,
+                "timestamp": datetime.utcnow().isoformat()
+            })
+
+    except WebSocketDisconnect:
+        print("WebSocket client disconnected")
+    except Exception as e:
+        print(f"WebSocket error: {e}")
+
+
+@app.websocket("/ws/{student_id}")
+async def websocket_student_endpoint(websocket: WebSocket, student_id: str):
+    """WebSocket endpoint for student-specific real-time updates."""
+    await websocket.accept()
+
+    try:
+        # Send connection confirmation with student context
+        await websocket.send_json({
+            "type": "connection",
+            "payload": {
+                "status": "connected",
+                "studentId": student_id,
+                "timestamp": datetime.utcnow().isoformat()
+            }
+        })
+
+        # Keep connection alive
+        while True:
+            data = await websocket.receive_text()
+            message = json.loads(data)
+
+            # Handle different message types
+            if message.get("type") == "ping":
+                await websocket.send_json({
+                    "type": "pong",
+                    "timestamp": datetime.utcnow().isoformat()
+                })
+            else:
+                # Echo back for now
+                await websocket.send_json({
+                    "type": "echo",
+                    "payload": message,
+                    "studentId": student_id,
+                    "timestamp": datetime.utcnow().isoformat()
+                })
+
+    except WebSocketDisconnect:
+        print(f"WebSocket client disconnected: {student_id}")
+    except Exception as e:
+        print(f"WebSocket error for {student_id}: {e}")

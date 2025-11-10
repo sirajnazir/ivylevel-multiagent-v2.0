@@ -2,26 +2,259 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================
+   IvyLevel Design System v1.0
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ========== Color Palette ========== */
+
+  /* Primary - IvyLevel Brand */
+  --color-ivy-green: #2D5F3F;
+  --color-ivy-green-light: #4A8B5E;
+  --color-ivy-green-dark: #1A3E28;
+  --color-ivy-green-50: #F0F7F3;
+  --color-ivy-green-100: #D4E8DC;
+  --color-ivy-green-900: #0F1E15;
+
+  /* Secondary - Academic Gold */
+  --color-academic-gold: #C9A961;
+  --color-academic-gold-light: #E0C98A;
+  --color-academic-gold-dark: #A88B4A;
+  --color-academic-gold-50: #FAF7F0;
+  --color-academic-gold-100: #F0E8D4;
+
+  /* Agent Colors */
+  --color-agent-assessment: #4F46E5; /* Indigo */
+  --color-agent-gameplan: #059669; /* Emerald */
+  --color-agent-execution: #DC2626; /* Red */
+  --color-agent-awards: #F59E0B; /* Amber */
+  --color-agent-ecs: #8B5CF6; /* Violet */
+  --color-agent-programs: #06B6D4; /* Cyan */
+  --color-agent-scholarships: #10B981; /* Green */
+  --color-agent-essays: #EC4899; /* Pink */
+
+  /* Semantic Colors */
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+
+  /* Neutral Grays */
+  --color-gray-50: #F9FAFB;
+  --color-gray-100: #F3F4F6;
+  --color-gray-200: #E5E7EB;
+  --color-gray-300: #D1D5DB;
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1F2937;
+  --color-gray-900: #111827;
+
+  /* Background & Surface */
+  --color-background: #FFFFFF;
+  --color-surface: #F9FAFB;
+  --color-surface-elevated: #FFFFFF;
+
+  /* Text */
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-text-tertiary: #9CA3AF;
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --color-border-light: #E5E7EB;
+  --color-border-medium: #D1D5DB;
+  --color-border-dark: #9CA3AF;
+
+  /* ========== Typography ========== */
+  --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+  /* Font Sizes */
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.25rem;     /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: 1.875rem;   /* 30px */
+  --font-size-4xl: 2.25rem;    /* 36px */
+  --font-size-5xl: 3rem;       /* 48px */
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Line Heights */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ========== Spacing ========== */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* ========== Border Radius ========== */
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-xl: 1rem;      /* 16px */
+  --radius-2xl: 1.5rem;   /* 24px */
+  --radius-full: 9999px;
+
+  /* ========== Shadows ========== */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* ========== Z-Index Layers ========== */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+
+  /* ========== Transitions ========== */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+  --transition-slower: 500ms ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========== Base Styles ========== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
 }
+
+/* ========== Utility Classes ========== */
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Agent Color Utilities */
+  .text-agent-assessment { color: var(--color-agent-assessment); }
+  .text-agent-gameplan { color: var(--color-agent-gameplan); }
+  .text-agent-execution { color: var(--color-agent-execution); }
+  .text-agent-awards { color: var(--color-agent-awards); }
+  .text-agent-ecs { color: var(--color-agent-ecs); }
+  .text-agent-programs { color: var(--color-agent-programs); }
+  .text-agent-scholarships { color: var(--color-agent-scholarships); }
+  .text-agent-essays { color: var(--color-agent-essays); }
+
+  .bg-agent-assessment { background-color: var(--color-agent-assessment); }
+  .bg-agent-gameplan { background-color: var(--color-agent-gameplan); }
+  .bg-agent-execution { background-color: var(--color-agent-execution); }
+  .bg-agent-awards { background-color: var(--color-agent-awards); }
+  .bg-agent-ecs { background-color: var(--color-agent-ecs); }
+  .bg-agent-programs { background-color: var(--color-agent-programs); }
+  .bg-agent-scholarships { background-color: var(--color-agent-scholarships); }
+  .bg-agent-essays { background-color: var(--color-agent-essays); }
+
+  /* IvyLevel Brand Colors */
+  .text-ivy { color: var(--color-ivy-green); }
+  .bg-ivy { background-color: var(--color-ivy-green); }
+  .border-ivy { border-color: var(--color-ivy-green); }
+
+  /* Smooth Scrolling */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  /* Focus Visible for Accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-ivy-green focus:ring-offset-2;
+  }
+}
+
+/* ========== Component Base Styles ========== */
+
+@layer components {
+  /* Card Component Base */
+  .card {
+    background-color: var(--color-surface-elevated);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-light);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Button Component Base */
+  .btn {
+    font-family: var(--font-family-primary);
+    font-weight: var(--font-weight-medium);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Input Component Base */
+  .input {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-base);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border-medium);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--color-ivy-green);
+    box-shadow: 0 0 0 3px var(--color-ivy-green-50);
+  }
+
+  .input:disabled {
+    background-color: var(--color-gray-100);
+    cursor: not-allowed;
   }
 }

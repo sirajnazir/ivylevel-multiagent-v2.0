@@ -14,7 +14,7 @@ class MemorySystem:
 
         # Initialize tiers
         self.hot = HotMemory(student_id)
-        self.warm = WarmMemory(student_id, db_session) if db_session else None
+        self.warm = WarmMemory(student_id)  # WarmMemory now manages its own connection
         self.cold = ColdMemory(student_id)
 
     async def add_interaction(self, user_msg: str, agent_msg: str, metadata: Dict = None):
@@ -55,3 +55,5 @@ class MemorySystem:
     async def cleanup(self):
         """Close all connections"""
         await self.hot.disconnect()
+        if self.warm:
+            await self.warm.disconnect()

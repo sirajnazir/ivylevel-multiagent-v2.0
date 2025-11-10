@@ -1,112 +1,150 @@
-"""Warm Memory - PostgreSQL (Facts and Goals)"""
+"""Warm Memory - PostgreSQL fact storage using vital_facts table"""
 
 from typing import List, Dict, Any
-from sqlalchemy import select, and_
-from sqlalchemy.ext.asyncio import AsyncSession
+import asyncpg
+import os
+
+try:
+    from backend.utils.logger import intelligence_logger
+except ImportError:
+    from utils.logger import intelligence_logger
+
+try:
+    from backend.memory.warm_memory_vital_facts_adapter import WarmMemoryVitalFactsAdapter
+except ImportError:
+    from memory.warm_memory_vital_facts_adapter import WarmMemoryVitalFactsAdapter
 
 class WarmMemory:
-    """PostgreSQL-based fact and goal storage"""
+    """PostgreSQL-based fact storage using vital_facts table via adapter"""
 
-    def __init__(self, student_id: str, db_session: AsyncSession):
+    def __init__(self, student_id: str):
         self.student_id = student_id
-        self.db = db_session
+        self.pool = None
+        self.adapter = WarmMemoryVitalFactsAdapter()
 
-    async def add_fact(
+    async def connect(self):
+        """Connect to PostgreSQL"""
+        if not self.pool:
+            self.pool = await asyncpg.create_pool(
+                os.getenv("DATABASE_URL"),
+                min_size=1,
+                max_size=10
+            )
+            # Share pool with adapter
+            self.adapter.pool = self.pool
+
+    async def disconnect(self):
+        """Close connection"""
+        if self.pool:
+            await self.pool.close()
+
+    async def store_fact(
         self,
         tier: int,
         category: str,
+        fact_type: str,
         value: str,
         confidence: float,
-        subcategory: str = None,
-        source_type: str = None
-    ):
-        """Add fact to warm memory"""
-        query = """
-        INSERT INTO facts (student_id, tier, category, subcategory, value, confidence, source_type)
-        VALUES ($1, $2, $3, $4, $5, $6, $7)
-        RETURNING id
+        evidence: str = None,
+        source_message: str = None
+    ) -> str:
+        """Store fact in vital_facts table via adapter
+
+        Returns: fact_id (UUID)
         """
-        result = await self.db.execute(
-            query,
-            self.student_id,
-            tier,
-            category,
-            subcategory,
-            value,
-            confidence,
-            source_type
-        )
-        return result.fetchone()[0]
+        await self.connect()
 
-    async def get_facts(
-        self,
-        tier: int = None,
-        category: str = None,
-        min_confidence: float = 0.0
-    ) -> List[Dict[str, Any]]:
-        """Get facts from warm memory"""
-        conditions = ["student_id = $1", "confidence >= $2"]
-        params = [self.student_id, min_confidence]
-        param_count = 2
+        try:
+            fact_id = await self.adapter.store_fact(
+                student_id=self.student_id,
+                tier=tier,
+                category=category,
+                subcategory=fact_type,
+                value=value,
+                confidence=confidence,
+                source_type="conversation",
+                extracted_from=source_message
+            )
 
-        if tier is not None:
-            param_count += 1
-            conditions.append(f"tier = ${param_count}")
-            params.append(tier)
+            # Log successful write
+            intelligence_logger.log_database_write(
+                table="vital_facts",
+                operation="INSERT",
+                data={
+                    "id": str(fact_id),
+                    "tier": tier,
+                    "category": category,
+                    "subcategory": fact_type,
+                    "value": value
+                },
+                success=True
+            )
 
-        if category:
-            param_count += 1
-            conditions.append(f"category = ${param_count}")
-            params.append(category)
+            return str(fact_id)
 
-        query = f"""
-        SELECT id, tier, category, subcategory, value, confidence, created_at
-        FROM facts
-        WHERE {' AND '.join(conditions)}
-        ORDER BY tier ASC, created_at DESC
+        except Exception as e:
+            intelligence_logger.log_database_write(
+                table="vital_facts",
+                operation="INSERT",
+                data={"error": str(e)},
+                success=False
+            )
+            raise
+
+    async def get_facts(self, tier: int = None, category: str = None) -> List[Dict[str, Any]]:
         """
+        Get facts with optional filtering from vital_facts table via adapter.
 
-        results = await self.db.fetch(query, *params)
-        return [dict(row) for row in results]
+        Args:
+            tier: Optional tier filter (1, 2, or 3)
+            category: Optional category filter
 
-    async def add_goal(
-        self,
-        goal_type: str,
-        description: str,
-        target_date: str = None
-    ):
-        """Add goal to warm memory"""
-        query = """
-        INSERT INTO goals (student_id, type, description, target_date)
-        VALUES ($1, $2, $3, $4)
-        RETURNING id
+        Returns:
+            List of facts matching the filters
         """
-        result = await self.db.execute(
-            query,
-            self.student_id,
-            goal_type,
-            description,
-            target_date
-        )
-        return result.fetchone()[0]
+        await self.connect()
 
-    async def get_goals(self, status: str = None) -> List[Dict[str, Any]]:
-        """Get goals from warm memory"""
-        if status:
-            query = """
-            SELECT id, type, description, status, progress, target_date, created_at
-            FROM goals
-            WHERE student_id = $1 AND status = $2
-            ORDER BY created_at DESC
-            """
-            results = await self.db.fetch(query, self.student_id, status)
-        else:
-            query = """
-            SELECT id, type, description, status, progress, target_date, created_at
-            FROM goals
-            WHERE student_id = $1
-            ORDER BY created_at DESC
-            """
-            results = await self.db.fetch(query, self.student_id)
+        try:
+            facts = await self.adapter.get_facts(
+                student_id=self.student_id,
+                tier=tier,
+                category=category
+            )
 
-        return [dict(row) for row in results]
+            # Convert to format expected by callers
+            return [
+                {
+                    "id": f["id"],
+                    "tier": f["tier"],
+                    "category": f["category"],
+                    "fact_type": f.get("subcategory"),
+                    "value": f["value"],
+                    "confidence": f["confidence"]
+                }
+                for f in facts
+            ]
+        except Exception as e:
+            intelligence_logger.log_database_write(
+                table="vital_facts",
+                operation="SELECT",
+                data={"error": str(e)},
+                success=False
+            )
+            return []
+
+    async def get_all_facts(self) -> List[Dict[str, Any]]:
+        """Get all facts via adapter"""
+        return await self.get_facts()
+
+    async def get_fact_count(self) -> int:
+        """Get total fact count via adapter"""
+        await self.connect()
+        return await self.adapter.count_facts(self.student_id)
+
+    async def get_facts_by_tier(self, tier: int) -> List[Dict[str, Any]]:
+        """Get facts by tier via adapter"""
+        return await self.get_facts(tier=tier)
+
+    async def get_facts_by_category(self, category: str) -> List[Dict[str, Any]]:
+        """Get facts by category via adapter"""
+        return await self.get_facts(category=category)

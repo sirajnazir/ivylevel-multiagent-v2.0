@@ -1,6 +1,27 @@
 # IvyLevel v1.0 - Development Rules for Claude Code
 **MANDATORY RULES - NO EXCEPTIONS**
 
+## Rule 0: Bug Reports ONLY - No Auto-Fixing
+**CRITICAL:** When bugs or issues are discovered:
+❌ NEVER apply fixes automatically
+❌ NEVER implement solutions without approval
+✅ ALWAYS create detailed bug report first
+✅ ALWAYS wait for team review and approval
+
+**Bug Report Process:**
+1. Create `BUG_REPORT_XXX_<issue_name>.md` in project root
+2. Include detailed analysis with:
+   - What user expected vs. what they got
+   - Root cause analysis
+   - Code snippets showing the problem
+   - Impact assessment
+   - Proposed fix (high-level only, DO NOT IMPLEMENT)
+   - Testing recommendations
+3. Present report to user
+4. Wait for explicit approval before implementing ANY fix
+
+**Exception:** Only syntax errors, typos, and build failures can be fixed immediately.
+
 ## Rule 1: No Duplicate Files
 ❌ NEVER create: base_agent_v2.py, base_agent_new.py, assessment_old.py
 ✅ ALWAYS edit existing files in place
@@ -85,3 +106,656 @@ Types: feat, fix, test, refactor, docs
 1. Read IMPLEMENTATION.md
 2. Ask user for clarification
 3. Never guess
+
+---
+
+# FRONTEND-SPECIFIC RULES (v1.0 Multi-Agent Platform)
+
+## ABSOLUTE RULES - NEVER VIOLATE
+
+### Frontend Rule 1: Port Configuration - NEVER CHANGE
+```
+Frontend:  http://localhost:3000  # FIXED - ALWAYS
+Backend:   http://localhost:8000  # FIXED - ALWAYS
+```
+
+**Why these ports?**
+- Frontend 3000: Standard Next.js development port
+- Backend 8000: Standard FastAPI port
+- Changing these breaks environment configuration, WebSocket connections, and API integration
+
+**⚠️ CRITICAL**: If you see ANY code attempting to use different ports, STOP and fix immediately.
+
+### Frontend Rule 2: Real Frontend Testing - NO EXCEPTIONS
+
+✅ **ALWAYS** test using the actual Next.js frontend at `http://localhost:3000`
+❌ **NEVER** create bespoke test UIs, standalone HTML files, or alternative interfaces
+
+**Why?**
+- We need to test the REAL user experience
+- Edge cases only appear in production-like environments
+- Design system, styling, and interactions must be validated in context
+
+**If backend testing is needed**: Use pytest, curl, or Postman - NOT custom UIs.
+
+### Frontend Rule 3: Version Display - MANDATORY ON EVERY PAGE
+
+Every page MUST display the current version number in the footer:
+
+```typescript
+// components/footer/VersionDisplay.tsx
+<div className="text-xs text-gray-400">
+  IvyLevel v{process.env.NEXT_PUBLIC_VERSION}
+</div>
+```
+
+### Frontend Rule 4: Zero Hardcoding Principle - DYNAMIC DATA ONLY
+
+❌ **NEVER HARDCODE**:
+- Student names, profiles, or data
+- Agent responses or messages
+- IvyScores or metrics
+- Recommendations or advice
+- Timelines or schedules
+
+✅ **ALWAYS FETCH** from backend APIs using intelligence types
+
+**Exception**: Static UI text, labels, and error messages are acceptable.
+
+### Frontend Rule 5: Intelligence-Driven Architecture
+
+**Every feature must map to intelligence types (TYPE-001 through TYPE-045)**
+
+Example:
+```typescript
+// ❌ BAD: Hardcoded logic
+const getRecommendation = (gpa: number) => {
+  if (gpa > 3.8) return "Apply to Ivy League";
+  return "Apply to state schools";
+};
+
+// ✅ GOOD: Intelligence-driven
+const getRecommendation = async (studentId: string) => {
+  const response = await intelligenceAPI.execute({
+    intelligenceType: 'TYPE-012', // College List Builder
+    studentId,
+    context: {}
+  });
+  return response.recommendation;
+};
+```
+
+## FRONTEND DEVELOPMENT WORKFLOW
+
+### Starting Frontend Development Session
+
+**Every time you start coding frontend:**
+
+1. Check current version: `cat VERSION`
+2. Start backend: `cd backend && uvicorn app.main:app --reload --port 8000`
+3. Start frontend: `cd frontend && npm run dev` (automatically uses port 3000)
+4. Open browser: `http://localhost:3000`
+5. Check student context: Verify "new-huda" loads correctly
+
+### Frontend Trace/Logging Requirements
+
+**ALL frontend operations must be traced:**
+
+```typescript
+import { trace } from '@/lib/trace';
+
+const fetchStudentProfile = async (studentId: string) => {
+  const traceId = trace.start('fetch_student_profile', { studentId });
+
+  try {
+    const response = await api.get(`/students/${studentId}`);
+    trace.success(traceId, 'fetch_student_profile', {
+      profileId: response.data.id
+    });
+    return response.data;
+  } catch (error) {
+    trace.error(traceId, 'fetch_student_profile', error);
+    throw error;
+  }
+};
+```
+
+**Trace all**:
+- API requests
+- Agent interactions
+- Intelligence executions
+- User actions (clicks, form submissions)
+- Navigation events
+- WebSocket messages
+
+## FRONTEND ENVIRONMENT VARIABLES
+
+### Required Frontend Variables (.env.local)
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_WS_URL=ws://localhost:8000
+NEXT_PUBLIC_VERSION=1.0.0-alpha.1
+NEXT_PUBLIC_ENABLE_TRACES=true
+NEXT_PUBLIC_DEFAULT_STUDENT=new-huda
+NEXT_PUBLIC_APP_NAME=IvyLevel
+```
+
+## FRONTEND EMERGENCY PROCEDURES
+
+### Frontend Won't Start
+
+1. Check port 3000: `lsof -ti:3000 | xargs kill -9`
+2. Clear Next.js cache: `rm -rf frontend/.next`
+3. Reinstall dependencies: `cd frontend && rm -rf node_modules && npm install`
+4. Check Node version: `node --version` (should be 18+)
+
+### API Connection Failures
+
+1. Verify backend is running: `curl http://localhost:8000/health`
+2. Check CORS configuration in `backend/app/main.py`
+3. Verify `.env.local` has correct API_URL
+4. Check browser console for CORS errors
+5. Restart both frontend and backend
+
+### Student Data Not Loading
+
+1. Verify student exists: `curl http://localhost:8000/api/students/new-huda`
+2. Check StudentContext initialization in `frontend/src/app/layout.tsx`
+3. Verify environment variable: `echo $NEXT_PUBLIC_DEFAULT_STUDENT`
+4. Check browser Application tab → Local Storage
+5. Clear browser cache and reload
+
+## FRONTEND PRE-COMMIT CHECKLIST
+
+Before committing ANY frontend code:
+
+- [ ] All API calls use correct ports (3000, 8000)
+- [ ] No hardcoded student data
+- [ ] Trace points added for new operations
+- [ ] Version number displays in footer
+- [ ] Tested in real frontend (not bespoke UI)
+- [ ] TypeScript compiles with no errors: `npm run type-check`
+- [ ] Linter passes: `npm run lint`
+- [ ] All intelligence types documented in commit message
+- [ ] Responsive design tested (mobile, tablet, desktop)
+- [ ] Loading and error states implemented
+- [ ] Environment variables used (not hardcoded values)
+
+## FRONTEND ARCHITECTURE QUICK REFERENCE
+
+### Component Architecture (4 Layers)
+
+1. **Primitives**: Button, Input, Card, Badge, Avatar
+2. **Agents**: AgentAvatar, AgentMessage, AgentThinking
+3. **Orchestration**: MultiAgentChat, AgentHandoff, ConversationFlow
+4. **Intelligence**: IntelligenceExecutor, TraceViewer, LLMDebugger
+
+### API Client Structure
+
+```typescript
+// frontend/src/lib/api/client.ts
+export const api = {
+  students: {
+    get: (id: string) => fetch(`${API_URL}/students/${id}`),
+    update: (id: string, data: any) => fetch(`${API_URL}/students/${id}`, { method: 'PATCH', body: data })
+  },
+  intelligence: {
+    execute: (type: string, context: any) => fetch(`${API_URL}/intelligence/execute`, { method: 'POST', body: { type, context } })
+  },
+  agents: {
+    chat: (agentType: string, message: string) => fetch(`${API_URL}/agents/${agentType}/chat`, { method: 'POST', body: { message } })
+  }
+};
+```
+
+---
+
+## Environment Variables - REQUIRED SETUP
+
+### Frontend Environment Variables
+
+**File: `/frontend/.env.local`**
+
+```bash
+# API Endpoints
+NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_WS_URL=ws://localhost:8000
+
+# Version Display
+NEXT_PUBLIC_VERSION=1.0.0-alpha.1
+NEXT_PUBLIC_BUILD_DATE=2025-01-15T10:30:00Z
+
+# Feature Flags
+NEXT_PUBLIC_ENABLE_TRACES=true
+NEXT_PUBLIC_ENABLE_SOUNDS=false
+
+# Student Account (for testing)
+NEXT_PUBLIC_DEFAULT_STUDENT=new-huda
+```
+
+### Backend Environment Variables
+
+**File: `/backend/.env`**
+
+```bash
+# Database
+DATABASE_URL=postgresql://postgres:password@localhost:5432/ivylevel
+
+# Anthropic API
+ANTHROPIC_API_KEY=your_key_here
+
+# Environment
+ENVIRONMENT=development
+DEBUG=true
+LOG_LEVEL=INFO
+```
+
+**CRITICAL RULES:**
+
+1. ❌ **NEVER commit `.env` or `.env.local` files to git**
+2. ✅ **ALWAYS use `.env.example` as template**
+3. ✅ **ALWAYS restart servers after changing environment variables**
+4. ✅ **ALWAYS verify environment variables loaded correctly on startup**
+
+### Verification
+
+```bash
+# Frontend - Check environment variables loaded
+curl http://localhost:3000/api/config
+
+# Backend - Check environment variables
+cd backend && source venv/bin/activate && python -c "import os; print(os.getenv('DATABASE_URL'))"
+```
+
+---
+
+## Error Handling Patterns - MANDATORY
+
+### Frontend Error Handling
+
+**Pattern 1: API Call Error Handling**
+
+```typescript
+// ✅ CORRECT - Comprehensive error handling
+const loadStudentProfile = async (studentId: string) => {
+  const traceId = trace.start('loadStudentProfile', { studentId });
+  
+  try {
+    const response = await api.student.getProfile(studentId);
+    
+    trace.success(traceId, 'loadStudentProfile', {
+      profile: response.data
+    });
+    
+    return response.data;
+    
+  } catch (error: any) {
+    // Log error to trace system
+    trace.error(traceId, 'loadStudentProfile', error);
+    
+    // Handle specific error types
+    if (error.response?.status === 404) {
+      throw new AppError(
+        'Student not found',
+        'STUDENT_NOT_FOUND',
+        404
+      );
+    }
+    
+    if (error.response?.status === 401) {
+      throw new AppError(
+        'Session expired. Please log in again.',
+        'UNAUTHORIZED',
+        401
+      );
+    }
+    
+    if (!error.response) {
+      throw new AppError(
+        'Network error. Please check your connection.',
+        'NETWORK_ERROR',
+        0
+      );
+    }
+    
+    // Generic error
+    throw new AppError(
+      error.response?.data?.message || 'Failed to load student profile',
+      'API_ERROR',
+      error.response?.status || 500
+    );
+  }
+};
+
+// ❌ WRONG - No error handling
+const loadStudentProfile = async (studentId: string) => {
+  const response = await api.student.getProfile(studentId);
+  return response.data; // What if this fails?
+};
+```
+
+**Pattern 2: Component Error Boundaries**
+
+```typescript
+// ✅ CORRECT - Wrap components in error boundaries
+<ErrorBoundary>
+  <StudentProfile />
+</ErrorBoundary>
+
+// ❌ WRONG - No error boundary
+<StudentProfile />
+```
+
+### Backend Error Handling
+
+**Pattern 1: API Endpoint Error Handling**
+
+```python
+# ✅ CORRECT - Structured error handling
+@router.get("/students/{student_id}")
+async def get_student(
+    student_id: str,
+    db: Session = Depends(get_db)
+):
+    try:
+        student = await db.query(Student).filter_by(id=student_id).first()
+        
+        if not student:
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "error": {
+                        "code": "STUDENT_NOT_FOUND",
+                        "message": f"Student {student_id} not found"
+                    }
+                }
+            )
+        
+        return {
+            "success": True,
+            "data": student.to_dict()
+        }
+        
+    except HTTPException:
+        raise  # Re-raise HTTP exceptions
+        
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "An unexpected error occurred"
+                }
+            }
+        )
+
+# ❌ WRONG - No error handling
+@router.get("/students/{student_id}")
+async def get_student(student_id: str, db: Session = Depends(get_db)):
+    student = await db.query(Student).filter_by(id=student_id).first()
+    return student  # What if student is None? What if DB fails?
+```
+
+---
+
+## Common Pitfalls & Solutions
+
+### Pitfall 1: "I can't connect to backend"
+
+**Symptoms:**
+- Frontend shows network errors
+- API calls fail with timeout
+- `ERR_CONNECTION_REFUSED` in browser console
+
+**Solution:**
+
+```bash
+# Step 1: Check if backend is running
+lsof -i :8000
+# Should show uvicorn process
+
+# Step 2: If not running, start backend
+cd backend
+source venv/bin/activate
+uvicorn main:app --reload --port 8000
+
+# Step 3: Check backend logs
+tail -f logs/*.log
+# Look for "Application startup complete"
+
+# Step 4: Test backend directly
+curl http://localhost:8000/health
+# Should return: {"status":"healthy"}
+
+# Step 5: Check NEXT_PUBLIC_API_URL in frontend/.env.local
+cat frontend/.env.local | grep API_URL
+# Should be: NEXT_PUBLIC_API_URL=http://localhost:8000
+
+# Step 6: Restart frontend after env change
+cd frontend
+npm run dev
+```
+
+---
+
+### Pitfall 2: "Database connection refused"
+
+**Symptoms:**
+- Backend crashes on startup
+- Error: `connection refused` or `could not connect to server`
+
+**Solution:**
+
+```bash
+# Step 1: Check if PostgreSQL is running
+pg_isready
+# Should return: accepting connections
+
+# Step 2: If not running, start PostgreSQL
+# On macOS:
+brew services start postgresql@15
+
+# On Linux:
+sudo systemctl start postgresql
+
+# Step 3: Verify database exists
+psql -l | grep ivylevel
+# Should show: ivylevel database
+
+# Step 4: If database missing, create it
+createdb ivylevel
+
+# Step 5: Check DATABASE_URL in backend/.env
+cat backend/.env | grep DATABASE_URL
+# Should match your PostgreSQL credentials
+
+# Step 6: Test connection
+cd backend && source venv/bin/activate
+python -c "import asyncpg; import asyncio; asyncio.run(asyncpg.connect('postgresql://postgres:postgres@localhost:5432/ivylevel'))"
+```
+
+---
+
+### Pitfall 3: "Student data shows as undefined"
+
+**Symptoms:**
+- UI shows "undefined" for student name
+- Profile data missing
+- Console shows: `Cannot read property 'firstName' of undefined`
+
+**Solution:**
+
+```bash
+# Step 1: Verify student exists in database
+psql ivylevel -c "SELECT * FROM students WHERE email='new-huda@test.ivylevel.com'"
+# Should show student record
+
+# Step 2: If student missing, create it
+cd backend
+python scripts/create_test_student.py
+
+# Step 3: Check API response in browser
+# Open DevTools → Network → Find /api/students/new-huda
+# Should return: {"success": true, "data": {...}}
+
+# Step 4: Verify environment variable
+echo $NEXT_PUBLIC_DEFAULT_STUDENT
+# Should be: new-huda
+
+# Step 5: Check browser console for errors
+# F12 → Console → Look for red errors
+```
+
+---
+
+### Pitfall 4: "Port already in use"
+
+**Symptoms:**
+- Error: `EADDRINUSE: address already in use :::3000`
+- Server won't start
+- Port conflict
+
+**Solution:**
+
+```bash
+# Step 1: Find process using port
+lsof -i :3000  # For frontend
+lsof -i :8000  # For backend
+
+# Step 2: Kill the process
+kill -9 <PID>  # Use PID from lsof output
+
+# Step 3: Or kill all node/python processes (nuclear option)
+pkill -f "next-server"
+pkill -f "uvicorn"
+
+# Step 4: Use the stop script
+./scripts/stop-dev.sh
+
+# Step 5: Verify ports are free
+lsof -i :3000  # Should return nothing
+lsof -i :8000  # Should return nothing
+
+# Step 6: Start fresh
+./scripts/start-dev.sh
+```
+
+---
+
+## First-Time Setup Instructions
+
+### Prerequisites
+
+1. **Node.js 18+**: Download from https://nodejs.org/
+2. **Python 3.11+**: Download from https://python.org/
+3. **PostgreSQL 15+**: Download from https://postgresql.org/
+4. **Git**: Download from https://git-scm.com/
+
+### Setup Steps
+
+```bash
+# 1. Clone repository
+git clone <repository-url>
+cd new-ivylevel-multiagent-platform-v1.0
+
+# 2. Run first-time setup script
+chmod +x scripts/first-time-setup.sh
+./scripts/first-time-setup.sh
+
+# 3. Update backend/.env with your Anthropic API key
+nano backend/.env
+# Change: ANTHROPIC_API_KEY=your_actual_api_key
+
+# 4. Start development servers
+./scripts/start-dev.sh
+
+# 5. Open browser
+# Frontend: http://localhost:3000
+# Backend:  http://localhost:8000/docs
+
+# 6. Verify test student exists
+curl http://localhost:8000/api/students/new-huda@test.ivylevel.com
+```
+
+### Daily Development Workflow
+
+```bash
+# Starting work
+./scripts/start-dev.sh
+
+# View logs
+tail -f logs/backend/uvicorn.log
+tail -f logs/frontend/nextjs.log
+
+# Stopping work
+./scripts/stop-dev.sh
+```
+
+---
+
+## Testing & Validation
+
+### Run All Tests
+
+```bash
+# Backend tests
+cd backend
+source venv/bin/activate
+pytest tests/ -v
+
+# Frontend type checking
+cd frontend
+npm run type-check
+
+# Frontend linting
+npm run lint
+```
+
+### Validate Setup
+
+```bash
+# Validate backend is working
+cd backend
+python scripts/validate_backend.py
+
+# Test integration
+./scripts/test-integration.sh
+```
+
+---
+
+## Quick Reference
+
+### Important Ports
+- **Frontend**: http://localhost:3000 (NEVER CHANGE)
+- **Backend**: http://localhost:8000 (NEVER CHANGE)
+
+### Important Files
+- `backend/.env` - Backend environment variables
+- `frontend/.env.local` - Frontend environment variables
+- `.env.example` - Template for environment variables
+- `scripts/first-time-setup.sh` - One-time setup script
+- `scripts/start-dev.sh` - Start development servers
+- `scripts/stop-dev.sh` - Stop development servers
+
+### Important Commands
+```bash
+# Setup
+./scripts/first-time-setup.sh
+
+# Start/Stop
+./scripts/start-dev.sh
+./scripts/stop-dev.sh
+
+# Create test student
+cd backend && python scripts/create_test_student.py
+
+# Check database
+psql ivylevel -c "SELECT * FROM students"
+
+# View logs
+tail -f logs/backend/uvicorn.log
+tail -f logs/frontend/nextjs.log
+```

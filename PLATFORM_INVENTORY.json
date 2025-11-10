@@ -1,0 +1,3212 @@
+{
+  "backend": {
+    "name": "Backend",
+    "total_files": 152,
+    "total_lines": 44165,
+    "total_code_lines": 35975,
+    "files_by_type": {
+      ".py": [
+        {
+          "path": "test_registry.py",
+          "size_kb": 0.49,
+          "total_lines": 14,
+          "code_lines": 9,
+          "extension": ".py"
+        },
+        {
+          "path": "test_database_write.py",
+          "size_kb": 7.28,
+          "total_lines": 224,
+          "code_lines": 175,
+          "extension": ".py"
+        },
+        {
+          "path": "test_complete_flow.py",
+          "size_kb": 6.12,
+          "total_lines": 186,
+          "code_lines": 135,
+          "extension": ".py"
+        },
+        {
+          "path": "__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "test_fact_extractor.py",
+          "size_kb": 0.98,
+          "total_lines": 33,
+          "code_lines": 24,
+          "extension": ".py"
+        },
+        {
+          "path": "validate_type_081.py",
+          "size_kb": 3.49,
+          "total_lines": 95,
+          "code_lines": 79,
+          "extension": ".py"
+        },
+        {
+          "path": "main.py",
+          "size_kb": 0.34,
+          "total_lines": 16,
+          "code_lines": 12,
+          "extension": ".py"
+        },
+        {
+          "path": "memory/warm_memory.py",
+          "size_kb": 6.99,
+          "total_lines": 226,
+          "code_lines": 190,
+          "extension": ".py"
+        },
+        {
+          "path": "memory/cold_memory.py",
+          "size_kb": 3.36,
+          "total_lines": 112,
+          "code_lines": 70,
+          "extension": ".py"
+        },
+        {
+          "path": "memory/memory_system.py",
+          "size_kb": 2.23,
+          "total_lines": 59,
+          "code_lines": 46,
+          "extension": ".py"
+        },
+        {
+          "path": "memory/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "memory/hot_memory.py",
+          "size_kb": 1.96,
+          "total_lines": 61,
+          "code_lines": 43,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/registry.py",
+          "size_kb": 9.33,
+          "total_lines": 161,
+          "code_lines": 132,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_039.py",
+          "size_kb": 10.43,
+          "total_lines": 309,
+          "code_lines": 243,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_029.py",
+          "size_kb": 16.95,
+          "total_lines": 497,
+          "code_lines": 458,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_019.py",
+          "size_kb": 8.69,
+          "total_lines": 279,
+          "code_lines": 232,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_018.py",
+          "size_kb": 7.42,
+          "total_lines": 261,
+          "code_lines": 217,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_038.py",
+          "size_kb": 10.46,
+          "total_lines": 286,
+          "code_lines": 207,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_028.py",
+          "size_kb": 12.09,
+          "total_lines": 375,
+          "code_lines": 349,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_033.py",
+          "size_kb": 14.37,
+          "total_lines": 423,
+          "code_lines": 340,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_007.py",
+          "size_kb": 5.86,
+          "total_lines": 191,
+          "code_lines": 166,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_017.py",
+          "size_kb": 5.79,
+          "total_lines": 202,
+          "code_lines": 159,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_081.py",
+          "size_kb": 10.28,
+          "total_lines": 374,
+          "code_lines": 267,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_023.py",
+          "size_kb": 11.84,
+          "total_lines": 360,
+          "code_lines": 286,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_003.py",
+          "size_kb": 9.25,
+          "total_lines": 244,
+          "code_lines": 183,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_037.py",
+          "size_kb": 11.19,
+          "total_lines": 345,
+          "code_lines": 281,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_027.py",
+          "size_kb": 8.55,
+          "total_lines": 244,
+          "code_lines": 207,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_042.py",
+          "size_kb": 2.63,
+          "total_lines": 81,
+          "code_lines": 71,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_013.py",
+          "size_kb": 5.09,
+          "total_lines": 186,
+          "code_lines": 147,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_002.py",
+          "size_kb": 6.69,
+          "total_lines": 206,
+          "code_lines": 183,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_036.py",
+          "size_kb": 10.88,
+          "total_lines": 277,
+          "code_lines": 205,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_084.py",
+          "size_kb": 5.74,
+          "total_lines": 192,
+          "code_lines": 158,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_026.py",
+          "size_kb": 9.79,
+          "total_lines": 284,
+          "code_lines": 247,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_043.py",
+          "size_kb": 2.44,
+          "total_lines": 82,
+          "code_lines": 72,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_032.py",
+          "size_kb": 23.84,
+          "total_lines": 684,
+          "code_lines": 632,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_006.py",
+          "size_kb": 6.29,
+          "total_lines": 212,
+          "code_lines": 181,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_016.py",
+          "size_kb": 8.42,
+          "total_lines": 284,
+          "code_lines": 248,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_080.py",
+          "size_kb": 2.89,
+          "total_lines": 102,
+          "code_lines": 79,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_022.py",
+          "size_kb": 7.56,
+          "total_lines": 251,
+          "code_lines": 223,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_001.py",
+          "size_kb": 9.54,
+          "total_lines": 333,
+          "code_lines": 263,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_035.py",
+          "size_kb": 9.11,
+          "total_lines": 291,
+          "code_lines": 230,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_025.py",
+          "size_kb": 7.7,
+          "total_lines": 262,
+          "code_lines": 228,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_087.py",
+          "size_kb": 4.87,
+          "total_lines": 150,
+          "code_lines": 112,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_040.py",
+          "size_kb": 2.36,
+          "total_lines": 73,
+          "code_lines": 61,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_031.py",
+          "size_kb": 10.15,
+          "total_lines": 320,
+          "code_lines": 295,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_044.py",
+          "size_kb": 3.3,
+          "total_lines": 98,
+          "code_lines": 82,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_015.py",
+          "size_kb": 6.55,
+          "total_lines": 227,
+          "code_lines": 185,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_083.py",
+          "size_kb": 7.25,
+          "total_lines": 234,
+          "code_lines": 175,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_030.py",
+          "size_kb": 17.61,
+          "total_lines": 471,
+          "code_lines": 421,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_004.py",
+          "size_kb": 7.83,
+          "total_lines": 264,
+          "code_lines": 230,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_045.py",
+          "size_kb": 3.06,
+          "total_lines": 90,
+          "code_lines": 79,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_014.py",
+          "size_kb": 4.91,
+          "total_lines": 173,
+          "code_lines": 139,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_034.py",
+          "size_kb": 9.54,
+          "total_lines": 293,
+          "code_lines": 244,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_024.py",
+          "size_kb": 9.97,
+          "total_lines": 311,
+          "code_lines": 254,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_086.py",
+          "size_kb": 8.28,
+          "total_lines": 273,
+          "code_lines": 224,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_041.py",
+          "size_kb": 2.35,
+          "total_lines": 75,
+          "code_lines": 63,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_088.py",
+          "size_kb": 7.09,
+          "total_lines": 216,
+          "code_lines": 182,
+          "extension": ".py"
+        },
+        {
+          "path": "agents/base_agent.py",
+          "size_kb": 3.02,
+          "total_lines": 98,
+          "code_lines": 70,
+          "extension": ".py"
+        },
+        {
+          "path": "agents/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "agents/assessment_agent.py",
+          "size_kb": 11.53,
+          "total_lines": 310,
+          "code_lines": 227,
+          "extension": ".py"
+        },
+        {
+          "path": "utils/__init__.py",
+          "size_kb": 0.02,
+          "total_lines": 1,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "utils/logger.py",
+          "size_kb": 5.0,
+          "total_lines": 160,
+          "code_lines": 131,
+          "extension": ".py"
+        },
+        {
+          "path": "models/database.py",
+          "size_kb": 1.17,
+          "total_lines": 48,
+          "code_lines": 36,
+          "extension": ".py"
+        },
+        {
+          "path": "models/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "scripts/create_test_student.py",
+          "size_kb": 8.65,
+          "total_lines": 274,
+          "code_lines": 228,
+          "extension": ".py"
+        },
+        {
+          "path": "api/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "api/main.py",
+          "size_kb": 3.12,
+          "total_lines": 106,
+          "code_lines": 78,
+          "extension": ".py"
+        },
+        {
+          "path": "services/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "api/routers/assessment.py",
+          "size_kb": 1.14,
+          "total_lines": 44,
+          "code_lines": 31,
+          "extension": ".py"
+        },
+        {
+          "path": "api/routers/students.py",
+          "size_kb": 6.39,
+          "total_lines": 209,
+          "code_lines": 179,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/plan_adjustment_engine.py",
+          "size_kb": 25.17,
+          "total_lines": 757,
+          "code_lines": 576,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_revision_guidance.py",
+          "size_kb": 20.81,
+          "total_lines": 466,
+          "code_lines": 368,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/gameplan_synthesis.py",
+          "size_kb": 25.25,
+          "total_lines": 703,
+          "code_lines": 571,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/response_analyzer.py",
+          "size_kb": 14.65,
+          "total_lines": 444,
+          "code_lines": 307,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/decision_intelligence.py",
+          "size_kb": 27.85,
+          "total_lines": 810,
+          "code_lines": 628,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_timeline_management.py",
+          "size_kb": 21.08,
+          "total_lines": 597,
+          "code_lines": 464,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_recommendation_engine.py",
+          "size_kb": 19.46,
+          "total_lines": 502,
+          "code_lines": 356,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_discovery.py",
+          "size_kb": 15.95,
+          "total_lines": 433,
+          "code_lines": 348,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/scholarship_impact_assessment.py",
+          "size_kb": 21.88,
+          "total_lines": 629,
+          "code_lines": 458,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/supplemental_essay_matching.py",
+          "size_kb": 13.8,
+          "total_lines": 367,
+          "code_lines": 286,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_draft_review.py",
+          "size_kb": 22.62,
+          "total_lines": 630,
+          "code_lines": 457,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_topic_selection.py",
+          "size_kb": 21.12,
+          "total_lines": 522,
+          "code_lines": 397,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_portfolio_builder.py",
+          "size_kb": 16.16,
+          "total_lines": 450,
+          "code_lines": 348,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/state_change_detector.py",
+          "size_kb": 31.93,
+          "total_lines": 864,
+          "code_lines": 694,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_impact_assessment.py",
+          "size_kb": 26.18,
+          "total_lines": 755,
+          "code_lines": 616,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/gap_priority_analyzer.py",
+          "size_kb": 15.76,
+          "total_lines": 429,
+          "code_lines": 316,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/fact_extractor.py",
+          "size_kb": 4.89,
+          "total_lines": 166,
+          "code_lines": 122,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/gap_closing_orchestrator.py",
+          "size_kb": 26.59,
+          "total_lines": 730,
+          "code_lines": 556,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_opportunity_detection.py",
+          "size_kb": 22.4,
+          "total_lines": 631,
+          "code_lines": 506,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/student_state_evaluation.py",
+          "size_kb": 29.08,
+          "total_lines": 826,
+          "code_lines": 670,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/scholarship_application_strategy.py",
+          "size_kb": 18.96,
+          "total_lines": 529,
+          "code_lines": 419,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_checklist_generation.py",
+          "size_kb": 18.62,
+          "total_lines": 476,
+          "code_lines": 388,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_timeline_management.py",
+          "size_kb": 10.95,
+          "total_lines": 311,
+          "code_lines": 244,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_essay_guidance.py",
+          "size_kb": 53.92,
+          "total_lines": 1325,
+          "code_lines": 1097,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_submission_verification.py",
+          "size_kb": 18.21,
+          "total_lines": 457,
+          "code_lines": 359,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_narrative_development.py",
+          "size_kb": 15.51,
+          "total_lines": 432,
+          "code_lines": 297,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/program_discovery.py",
+          "size_kb": 27.47,
+          "total_lines": 782,
+          "code_lines": 618,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_portfolio_management.py",
+          "size_kb": 19.99,
+          "total_lines": 494,
+          "code_lines": 369,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_application_strategy.py",
+          "size_kb": 30.93,
+          "total_lines": 888,
+          "code_lines": 710,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/assessment_quality_gate.py",
+          "size_kb": 18.8,
+          "total_lines": 559,
+          "code_lines": 445,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ivy_score_calculation.py",
+          "size_kb": 11.81,
+          "total_lines": 336,
+          "code_lines": 246,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_timeline_management.py",
+          "size_kb": 14.59,
+          "total_lines": 416,
+          "code_lines": 329,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/program_impact_assessment.py",
+          "size_kb": 35.38,
+          "total_lines": 989,
+          "code_lines": 752,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_strategic_guidance.py",
+          "size_kb": 17.09,
+          "total_lines": 492,
+          "code_lines": 395,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_portfolio_builder.py",
+          "size_kb": 26.3,
+          "total_lines": 780,
+          "code_lines": 636,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/four_phase_flow.py",
+          "size_kb": 8.66,
+          "total_lines": 228,
+          "code_lines": 187,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_portfolio_overview.py",
+          "size_kb": 19.22,
+          "total_lines": 517,
+          "code_lines": 396,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/question_flow_controller.py",
+          "size_kb": 15.39,
+          "total_lines": 439,
+          "code_lines": 344,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/scholarship_discovery.py",
+          "size_kb": 20.6,
+          "total_lines": 563,
+          "code_lines": 434,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_impact_assessment.py",
+          "size_kb": 12.46,
+          "total_lines": 378,
+          "code_lines": 282,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_status_tracking.py",
+          "size_kb": 15.2,
+          "total_lines": 388,
+          "code_lines": 313,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/potential_indicator_extraction.py",
+          "size_kb": 18.83,
+          "total_lines": 520,
+          "code_lines": 384,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_polish_finalize.py",
+          "size_kb": 21.11,
+          "total_lines": 569,
+          "code_lines": 455,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/base.py",
+          "size_kb": 1.11,
+          "total_lines": 39,
+          "code_lines": 30,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/program_application_strategy.py",
+          "size_kb": 22.2,
+          "total_lines": 642,
+          "code_lines": 511,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_outline_development.py",
+          "size_kb": 22.8,
+          "total_lines": 563,
+          "code_lines": 477,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/gap_analysis.py",
+          "size_kb": 11.84,
+          "total_lines": 300,
+          "code_lines": 250,
+          "extension": ".py"
+        }
+      ],
+      ".txt": [
+        {
+          "path": "requirements.txt",
+          "size_kb": 0.54,
+          "total_lines": 37,
+          "code_lines": 24,
+          "extension": ".txt"
+        }
+      ],
+      "": [
+        {
+          "path": ".env",
+          "size_kb": 1.86,
+          "total_lines": 57,
+          "code_lines": 30,
+          "extension": ""
+        },
+        {
+          "path": ".pytest_cache/v/cache/nodeids",
+          "size_kb": 17.64,
+          "total_lines": 330,
+          "code_lines": 330,
+          "extension": ""
+        },
+        {
+          "path": ".pytest_cache/v/cache/lastfailed",
+          "size_kb": 0.0,
+          "total_lines": 1,
+          "code_lines": 1,
+          "extension": ""
+        },
+        {
+          "path": ".pytest_cache/v/cache/stepwise",
+          "size_kb": 0.0,
+          "total_lines": 1,
+          "code_lines": 1,
+          "extension": ""
+        }
+      ],
+      ".TAG": [
+        {
+          "path": ".pytest_cache/CACHEDIR.TAG",
+          "size_kb": 0.19,
+          "total_lines": 4,
+          "code_lines": 1,
+          "extension": ".TAG"
+        }
+      ],
+      ".md": [
+        {
+          "path": ".pytest_cache/README.md",
+          "size_kb": 0.29,
+          "total_lines": 8,
+          "code_lines": 4,
+          "extension": ".md"
+        }
+      ],
+      ".log": [
+        {
+          "path": "logs/system.log",
+          "size_kb": 142.24,
+          "total_lines": 945,
+          "code_lines": 933,
+          "extension": ".log"
+        }
+      ],
+      ".jsonl": [
+        {
+          "path": "logs/memory/database_2025-11-07.jsonl",
+          "size_kb": 1.87,
+          "total_lines": 8,
+          "code_lines": 8,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/memory/database_2025-11-08.jsonl",
+          "size_kb": 0.42,
+          "total_lines": 2,
+          "code_lines": 2,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-017_2025-11-08.jsonl",
+          "size_kb": 646.24,
+          "total_lines": 180,
+          "code_lines": 180,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-029_2025-11-08.jsonl",
+          "size_kb": 375.88,
+          "total_lines": 91,
+          "code_lines": 91,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-086_2025-11-07.jsonl",
+          "size_kb": 60.62,
+          "total_lines": 22,
+          "code_lines": 22,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-022_2025-11-08.jsonl",
+          "size_kb": 606.19,
+          "total_lines": 152,
+          "code_lines": 152,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-080_2025-11-08.jsonl",
+          "size_kb": 111.06,
+          "total_lines": 146,
+          "code_lines": 146,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-003_2025-11-08.jsonl",
+          "size_kb": 1254.84,
+          "total_lines": 200,
+          "code_lines": 200,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-007_2025-11-08.jsonl",
+          "size_kb": 273.71,
+          "total_lines": 147,
+          "code_lines": 147,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-032_2025-11-08.jsonl",
+          "size_kb": 384.12,
+          "total_lines": 77,
+          "code_lines": 77,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-001_2025-11-07.jsonl",
+          "size_kb": 166.79,
+          "total_lines": 13,
+          "code_lines": 13,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-028_2025-11-08.jsonl",
+          "size_kb": 267.71,
+          "total_lines": 83,
+          "code_lines": 83,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-002_2025-11-08.jsonl",
+          "size_kb": 534.29,
+          "total_lines": 162,
+          "code_lines": 162,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-081_2025-11-08.jsonl",
+          "size_kb": 219.02,
+          "total_lines": 242,
+          "code_lines": 242,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/fact_extraction_2025-11-08.jsonl",
+          "size_kb": 0.79,
+          "total_lines": 2,
+          "code_lines": 2,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-006_2025-11-08.jsonl",
+          "size_kb": 342.79,
+          "total_lines": 176,
+          "code_lines": 176,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-083_2025-11-07.jsonl",
+          "size_kb": 74.56,
+          "total_lines": 66,
+          "code_lines": 66,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-001_2025-11-08.jsonl",
+          "size_kb": 4337.02,
+          "total_lines": 338,
+          "code_lines": 338,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-080_2025-11-07.jsonl",
+          "size_kb": 31.01,
+          "total_lines": 41,
+          "code_lines": 41,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-086_2025-11-08.jsonl",
+          "size_kb": 458.29,
+          "total_lines": 170,
+          "code_lines": 170,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-083_2025-11-08.jsonl",
+          "size_kb": 300.36,
+          "total_lines": 266,
+          "code_lines": 266,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/fact_extraction_2025-11-07.jsonl",
+          "size_kb": 0.75,
+          "total_lines": 1,
+          "code_lines": 1,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-081_2025-11-07.jsonl",
+          "size_kb": 82.22,
+          "total_lines": 91,
+          "code_lines": 91,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-004_2025-11-08.jsonl",
+          "size_kb": 430.65,
+          "total_lines": 161,
+          "code_lines": 161,
+          "extension": ".jsonl"
+        }
+      ]
+    },
+    "directories": {
+      ".": [
+        {
+          "path": "test_registry.py",
+          "size_kb": 0.49,
+          "total_lines": 14,
+          "code_lines": 9,
+          "extension": ".py"
+        },
+        {
+          "path": "test_database_write.py",
+          "size_kb": 7.28,
+          "total_lines": 224,
+          "code_lines": 175,
+          "extension": ".py"
+        },
+        {
+          "path": "test_complete_flow.py",
+          "size_kb": 6.12,
+          "total_lines": 186,
+          "code_lines": 135,
+          "extension": ".py"
+        },
+        {
+          "path": "requirements.txt",
+          "size_kb": 0.54,
+          "total_lines": 37,
+          "code_lines": 24,
+          "extension": ".txt"
+        },
+        {
+          "path": "__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "test_fact_extractor.py",
+          "size_kb": 0.98,
+          "total_lines": 33,
+          "code_lines": 24,
+          "extension": ".py"
+        },
+        {
+          "path": ".env",
+          "size_kb": 1.86,
+          "total_lines": 57,
+          "code_lines": 30,
+          "extension": ""
+        },
+        {
+          "path": "validate_type_081.py",
+          "size_kb": 3.49,
+          "total_lines": 95,
+          "code_lines": 79,
+          "extension": ".py"
+        },
+        {
+          "path": "main.py",
+          "size_kb": 0.34,
+          "total_lines": 16,
+          "code_lines": 12,
+          "extension": ".py"
+        }
+      ],
+      "memory": [
+        {
+          "path": "memory/warm_memory.py",
+          "size_kb": 6.99,
+          "total_lines": 226,
+          "code_lines": 190,
+          "extension": ".py"
+        },
+        {
+          "path": "memory/cold_memory.py",
+          "size_kb": 3.36,
+          "total_lines": 112,
+          "code_lines": 70,
+          "extension": ".py"
+        },
+        {
+          "path": "memory/memory_system.py",
+          "size_kb": 2.23,
+          "total_lines": 59,
+          "code_lines": 46,
+          "extension": ".py"
+        },
+        {
+          "path": "memory/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "memory/hot_memory.py",
+          "size_kb": 1.96,
+          "total_lines": 61,
+          "code_lines": 43,
+          "extension": ".py"
+        }
+      ],
+      ".pytest_cache": [
+        {
+          "path": ".pytest_cache/CACHEDIR.TAG",
+          "size_kb": 0.19,
+          "total_lines": 4,
+          "code_lines": 1,
+          "extension": ".TAG"
+        },
+        {
+          "path": ".pytest_cache/README.md",
+          "size_kb": 0.29,
+          "total_lines": 8,
+          "code_lines": 4,
+          "extension": ".md"
+        }
+      ],
+      "intelligence": [
+        {
+          "path": "intelligence/registry.py",
+          "size_kb": 9.33,
+          "total_lines": 161,
+          "code_lines": 132,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/test_type_039.py",
+          "size_kb": 10.43,
+          "total_lines": 309,
+          "code_lines": 243,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_029.py",
+          "size_kb": 16.95,
+          "total_lines": 497,
+          "code_lines": 458,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_019.py",
+          "size_kb": 8.69,
+          "total_lines": 279,
+          "code_lines": 232,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_018.py",
+          "size_kb": 7.42,
+          "total_lines": 261,
+          "code_lines": 217,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_038.py",
+          "size_kb": 10.46,
+          "total_lines": 286,
+          "code_lines": 207,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_028.py",
+          "size_kb": 12.09,
+          "total_lines": 375,
+          "code_lines": 349,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_033.py",
+          "size_kb": 14.37,
+          "total_lines": 423,
+          "code_lines": 340,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_007.py",
+          "size_kb": 5.86,
+          "total_lines": 191,
+          "code_lines": 166,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_017.py",
+          "size_kb": 5.79,
+          "total_lines": 202,
+          "code_lines": 159,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_081.py",
+          "size_kb": 10.28,
+          "total_lines": 374,
+          "code_lines": 267,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_023.py",
+          "size_kb": 11.84,
+          "total_lines": 360,
+          "code_lines": 286,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_003.py",
+          "size_kb": 9.25,
+          "total_lines": 244,
+          "code_lines": 183,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_037.py",
+          "size_kb": 11.19,
+          "total_lines": 345,
+          "code_lines": 281,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_027.py",
+          "size_kb": 8.55,
+          "total_lines": 244,
+          "code_lines": 207,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_042.py",
+          "size_kb": 2.63,
+          "total_lines": 81,
+          "code_lines": 71,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_013.py",
+          "size_kb": 5.09,
+          "total_lines": 186,
+          "code_lines": 147,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_002.py",
+          "size_kb": 6.69,
+          "total_lines": 206,
+          "code_lines": 183,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_036.py",
+          "size_kb": 10.88,
+          "total_lines": 277,
+          "code_lines": 205,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_084.py",
+          "size_kb": 5.74,
+          "total_lines": 192,
+          "code_lines": 158,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_026.py",
+          "size_kb": 9.79,
+          "total_lines": 284,
+          "code_lines": 247,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_043.py",
+          "size_kb": 2.44,
+          "total_lines": 82,
+          "code_lines": 72,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_032.py",
+          "size_kb": 23.84,
+          "total_lines": 684,
+          "code_lines": 632,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_006.py",
+          "size_kb": 6.29,
+          "total_lines": 212,
+          "code_lines": 181,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_016.py",
+          "size_kb": 8.42,
+          "total_lines": 284,
+          "code_lines": 248,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_080.py",
+          "size_kb": 2.89,
+          "total_lines": 102,
+          "code_lines": 79,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_022.py",
+          "size_kb": 7.56,
+          "total_lines": 251,
+          "code_lines": 223,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_001.py",
+          "size_kb": 9.54,
+          "total_lines": 333,
+          "code_lines": 263,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_035.py",
+          "size_kb": 9.11,
+          "total_lines": 291,
+          "code_lines": 230,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_025.py",
+          "size_kb": 7.7,
+          "total_lines": 262,
+          "code_lines": 228,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_087.py",
+          "size_kb": 4.87,
+          "total_lines": 150,
+          "code_lines": 112,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_040.py",
+          "size_kb": 2.36,
+          "total_lines": 73,
+          "code_lines": 61,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_031.py",
+          "size_kb": 10.15,
+          "total_lines": 320,
+          "code_lines": 295,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_044.py",
+          "size_kb": 3.3,
+          "total_lines": 98,
+          "code_lines": 82,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_015.py",
+          "size_kb": 6.55,
+          "total_lines": 227,
+          "code_lines": 185,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_083.py",
+          "size_kb": 7.25,
+          "total_lines": 234,
+          "code_lines": 175,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_030.py",
+          "size_kb": 17.61,
+          "total_lines": 471,
+          "code_lines": 421,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_004.py",
+          "size_kb": 7.83,
+          "total_lines": 264,
+          "code_lines": 230,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_045.py",
+          "size_kb": 3.06,
+          "total_lines": 90,
+          "code_lines": 79,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_014.py",
+          "size_kb": 4.91,
+          "total_lines": 173,
+          "code_lines": 139,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_034.py",
+          "size_kb": 9.54,
+          "total_lines": 293,
+          "code_lines": 244,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_024.py",
+          "size_kb": 9.97,
+          "total_lines": 311,
+          "code_lines": 254,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_086.py",
+          "size_kb": 8.28,
+          "total_lines": 273,
+          "code_lines": 224,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_041.py",
+          "size_kb": 2.35,
+          "total_lines": 75,
+          "code_lines": 63,
+          "extension": ".py"
+        },
+        {
+          "path": "tests/test_type_088.py",
+          "size_kb": 7.09,
+          "total_lines": 216,
+          "code_lines": 182,
+          "extension": ".py"
+        }
+      ],
+      "agents": [
+        {
+          "path": "agents/base_agent.py",
+          "size_kb": 3.02,
+          "total_lines": 98,
+          "code_lines": 70,
+          "extension": ".py"
+        },
+        {
+          "path": "agents/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "agents/assessment_agent.py",
+          "size_kb": 11.53,
+          "total_lines": 310,
+          "code_lines": 227,
+          "extension": ".py"
+        }
+      ],
+      "utils": [
+        {
+          "path": "utils/__init__.py",
+          "size_kb": 0.02,
+          "total_lines": 1,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "utils/logger.py",
+          "size_kb": 5.0,
+          "total_lines": 160,
+          "code_lines": 131,
+          "extension": ".py"
+        }
+      ],
+      "models": [
+        {
+          "path": "models/database.py",
+          "size_kb": 1.17,
+          "total_lines": 48,
+          "code_lines": 36,
+          "extension": ".py"
+        },
+        {
+          "path": "models/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        }
+      ],
+      "logs": [
+        {
+          "path": "logs/system.log",
+          "size_kb": 142.24,
+          "total_lines": 945,
+          "code_lines": 933,
+          "extension": ".log"
+        }
+      ],
+      "scripts": [
+        {
+          "path": "scripts/create_test_student.py",
+          "size_kb": 8.65,
+          "total_lines": 274,
+          "code_lines": 228,
+          "extension": ".py"
+        }
+      ],
+      "api": [
+        {
+          "path": "api/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "api/main.py",
+          "size_kb": 3.12,
+          "total_lines": 106,
+          "code_lines": 78,
+          "extension": ".py"
+        }
+      ],
+      "services": [
+        {
+          "path": "services/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        }
+      ],
+      "api/routers": [
+        {
+          "path": "api/routers/assessment.py",
+          "size_kb": 1.14,
+          "total_lines": 44,
+          "code_lines": 31,
+          "extension": ".py"
+        },
+        {
+          "path": "api/routers/students.py",
+          "size_kb": 6.39,
+          "total_lines": 209,
+          "code_lines": 179,
+          "extension": ".py"
+        }
+      ],
+      "logs/memory": [
+        {
+          "path": "logs/memory/database_2025-11-07.jsonl",
+          "size_kb": 1.87,
+          "total_lines": 8,
+          "code_lines": 8,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/memory/database_2025-11-08.jsonl",
+          "size_kb": 0.42,
+          "total_lines": 2,
+          "code_lines": 2,
+          "extension": ".jsonl"
+        }
+      ],
+      "logs/intelligence": [
+        {
+          "path": "logs/intelligence/TYPE-017_2025-11-08.jsonl",
+          "size_kb": 646.24,
+          "total_lines": 180,
+          "code_lines": 180,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-029_2025-11-08.jsonl",
+          "size_kb": 375.88,
+          "total_lines": 91,
+          "code_lines": 91,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-086_2025-11-07.jsonl",
+          "size_kb": 60.62,
+          "total_lines": 22,
+          "code_lines": 22,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-022_2025-11-08.jsonl",
+          "size_kb": 606.19,
+          "total_lines": 152,
+          "code_lines": 152,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-080_2025-11-08.jsonl",
+          "size_kb": 111.06,
+          "total_lines": 146,
+          "code_lines": 146,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-003_2025-11-08.jsonl",
+          "size_kb": 1254.84,
+          "total_lines": 200,
+          "code_lines": 200,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-007_2025-11-08.jsonl",
+          "size_kb": 273.71,
+          "total_lines": 147,
+          "code_lines": 147,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-032_2025-11-08.jsonl",
+          "size_kb": 384.12,
+          "total_lines": 77,
+          "code_lines": 77,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-001_2025-11-07.jsonl",
+          "size_kb": 166.79,
+          "total_lines": 13,
+          "code_lines": 13,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-028_2025-11-08.jsonl",
+          "size_kb": 267.71,
+          "total_lines": 83,
+          "code_lines": 83,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-002_2025-11-08.jsonl",
+          "size_kb": 534.29,
+          "total_lines": 162,
+          "code_lines": 162,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-081_2025-11-08.jsonl",
+          "size_kb": 219.02,
+          "total_lines": 242,
+          "code_lines": 242,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/fact_extraction_2025-11-08.jsonl",
+          "size_kb": 0.79,
+          "total_lines": 2,
+          "code_lines": 2,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-006_2025-11-08.jsonl",
+          "size_kb": 342.79,
+          "total_lines": 176,
+          "code_lines": 176,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-083_2025-11-07.jsonl",
+          "size_kb": 74.56,
+          "total_lines": 66,
+          "code_lines": 66,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-001_2025-11-08.jsonl",
+          "size_kb": 4337.02,
+          "total_lines": 338,
+          "code_lines": 338,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-080_2025-11-07.jsonl",
+          "size_kb": 31.01,
+          "total_lines": 41,
+          "code_lines": 41,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-086_2025-11-08.jsonl",
+          "size_kb": 458.29,
+          "total_lines": 170,
+          "code_lines": 170,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-083_2025-11-08.jsonl",
+          "size_kb": 300.36,
+          "total_lines": 266,
+          "code_lines": 266,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/fact_extraction_2025-11-07.jsonl",
+          "size_kb": 0.75,
+          "total_lines": 1,
+          "code_lines": 1,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-081_2025-11-07.jsonl",
+          "size_kb": 82.22,
+          "total_lines": 91,
+          "code_lines": 91,
+          "extension": ".jsonl"
+        },
+        {
+          "path": "logs/intelligence/TYPE-004_2025-11-08.jsonl",
+          "size_kb": 430.65,
+          "total_lines": 161,
+          "code_lines": 161,
+          "extension": ".jsonl"
+        }
+      ],
+      "intelligence/types": [
+        {
+          "path": "intelligence/types/plan_adjustment_engine.py",
+          "size_kb": 25.17,
+          "total_lines": 757,
+          "code_lines": 576,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_revision_guidance.py",
+          "size_kb": 20.81,
+          "total_lines": 466,
+          "code_lines": 368,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/gameplan_synthesis.py",
+          "size_kb": 25.25,
+          "total_lines": 703,
+          "code_lines": 571,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/response_analyzer.py",
+          "size_kb": 14.65,
+          "total_lines": 444,
+          "code_lines": 307,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/decision_intelligence.py",
+          "size_kb": 27.85,
+          "total_lines": 810,
+          "code_lines": 628,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_timeline_management.py",
+          "size_kb": 21.08,
+          "total_lines": 597,
+          "code_lines": 464,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_recommendation_engine.py",
+          "size_kb": 19.46,
+          "total_lines": 502,
+          "code_lines": 356,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_discovery.py",
+          "size_kb": 15.95,
+          "total_lines": 433,
+          "code_lines": 348,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/scholarship_impact_assessment.py",
+          "size_kb": 21.88,
+          "total_lines": 629,
+          "code_lines": 458,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/supplemental_essay_matching.py",
+          "size_kb": 13.8,
+          "total_lines": 367,
+          "code_lines": 286,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_draft_review.py",
+          "size_kb": 22.62,
+          "total_lines": 630,
+          "code_lines": 457,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_topic_selection.py",
+          "size_kb": 21.12,
+          "total_lines": 522,
+          "code_lines": 397,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_portfolio_builder.py",
+          "size_kb": 16.16,
+          "total_lines": 450,
+          "code_lines": 348,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/state_change_detector.py",
+          "size_kb": 31.93,
+          "total_lines": 864,
+          "code_lines": 694,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_impact_assessment.py",
+          "size_kb": 26.18,
+          "total_lines": 755,
+          "code_lines": 616,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/gap_priority_analyzer.py",
+          "size_kb": 15.76,
+          "total_lines": 429,
+          "code_lines": 316,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/fact_extractor.py",
+          "size_kb": 4.89,
+          "total_lines": 166,
+          "code_lines": 122,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/gap_closing_orchestrator.py",
+          "size_kb": 26.59,
+          "total_lines": 730,
+          "code_lines": 556,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_opportunity_detection.py",
+          "size_kb": 22.4,
+          "total_lines": 631,
+          "code_lines": 506,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/student_state_evaluation.py",
+          "size_kb": 29.08,
+          "total_lines": 826,
+          "code_lines": 670,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/__init__.py",
+          "size_kb": 0.0,
+          "total_lines": 0,
+          "code_lines": 0,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/scholarship_application_strategy.py",
+          "size_kb": 18.96,
+          "total_lines": 529,
+          "code_lines": 419,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_checklist_generation.py",
+          "size_kb": 18.62,
+          "total_lines": 476,
+          "code_lines": 388,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_timeline_management.py",
+          "size_kb": 10.95,
+          "total_lines": 311,
+          "code_lines": 244,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_essay_guidance.py",
+          "size_kb": 53.92,
+          "total_lines": 1325,
+          "code_lines": 1097,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_submission_verification.py",
+          "size_kb": 18.21,
+          "total_lines": 457,
+          "code_lines": 359,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_narrative_development.py",
+          "size_kb": 15.51,
+          "total_lines": 432,
+          "code_lines": 297,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/program_discovery.py",
+          "size_kb": 27.47,
+          "total_lines": 782,
+          "code_lines": 618,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_portfolio_management.py",
+          "size_kb": 19.99,
+          "total_lines": 494,
+          "code_lines": 369,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_application_strategy.py",
+          "size_kb": 30.93,
+          "total_lines": 888,
+          "code_lines": 710,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/assessment_quality_gate.py",
+          "size_kb": 18.8,
+          "total_lines": 559,
+          "code_lines": 445,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ivy_score_calculation.py",
+          "size_kb": 11.81,
+          "total_lines": 336,
+          "code_lines": 246,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_timeline_management.py",
+          "size_kb": 14.59,
+          "total_lines": 416,
+          "code_lines": 329,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/program_impact_assessment.py",
+          "size_kb": 35.38,
+          "total_lines": 989,
+          "code_lines": 752,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_strategic_guidance.py",
+          "size_kb": 17.09,
+          "total_lines": 492,
+          "code_lines": 395,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/award_portfolio_builder.py",
+          "size_kb": 26.3,
+          "total_lines": 780,
+          "code_lines": 636,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/four_phase_flow.py",
+          "size_kb": 8.66,
+          "total_lines": 228,
+          "code_lines": 187,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_portfolio_overview.py",
+          "size_kb": 19.22,
+          "total_lines": 517,
+          "code_lines": 396,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/question_flow_controller.py",
+          "size_kb": 15.39,
+          "total_lines": 439,
+          "code_lines": 344,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/scholarship_discovery.py",
+          "size_kb": 20.6,
+          "total_lines": 563,
+          "code_lines": 434,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/ec_impact_assessment.py",
+          "size_kb": 12.46,
+          "total_lines": 378,
+          "code_lines": 282,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/application_status_tracking.py",
+          "size_kb": 15.2,
+          "total_lines": 388,
+          "code_lines": 313,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/potential_indicator_extraction.py",
+          "size_kb": 18.83,
+          "total_lines": 520,
+          "code_lines": 384,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_polish_finalize.py",
+          "size_kb": 21.11,
+          "total_lines": 569,
+          "code_lines": 455,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/base.py",
+          "size_kb": 1.11,
+          "total_lines": 39,
+          "code_lines": 30,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/program_application_strategy.py",
+          "size_kb": 22.2,
+          "total_lines": 642,
+          "code_lines": 511,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/essay_outline_development.py",
+          "size_kb": 22.8,
+          "total_lines": 563,
+          "code_lines": 477,
+          "extension": ".py"
+        },
+        {
+          "path": "intelligence/types/gap_analysis.py",
+          "size_kb": 11.84,
+          "total_lines": 300,
+          "code_lines": 250,
+          "extension": ".py"
+        }
+      ],
+      ".pytest_cache/v/cache": [
+        {
+          "path": ".pytest_cache/v/cache/nodeids",
+          "size_kb": 17.64,
+          "total_lines": 330,
+          "code_lines": 330,
+          "extension": ""
+        },
+        {
+          "path": ".pytest_cache/v/cache/lastfailed",
+          "size_kb": 0.0,
+          "total_lines": 1,
+          "code_lines": 1,
+          "extension": ""
+        },
+        {
+          "path": ".pytest_cache/v/cache/stepwise",
+          "size_kb": 0.0,
+          "total_lines": 1,
+          "code_lines": 1,
+          "extension": ""
+        }
+      ]
+    }
+  },
+  "frontend": {
+    "name": "Frontend",
+    "total_files": 69,
+    "total_lines": 21880,
+    "total_code_lines": 19737,
+    "files_by_type": {
+      ".md": [
+        {
+          "path": "PHASE_4_COMPLETE.md",
+          "size_kb": 8.19,
+          "total_lines": 343,
+          "code_lines": 243,
+          "extension": ".md"
+        },
+        {
+          "path": "PROJECT_COMPLETE.md",
+          "size_kb": 13.89,
+          "total_lines": 551,
+          "code_lines": 378,
+          "extension": ".md"
+        },
+        {
+          "path": "FRONTEND_DOCUMENTATION.md",
+          "size_kb": 13.72,
+          "total_lines": 626,
+          "code_lines": 424,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_1_COMPLETE.md",
+          "size_kb": 7.38,
+          "total_lines": 316,
+          "code_lines": 224,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_1_PROGRESS.md",
+          "size_kb": 5.51,
+          "total_lines": 180,
+          "code_lines": 136,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_2_COMPLETE.md",
+          "size_kb": 6.56,
+          "total_lines": 295,
+          "code_lines": 199,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_7_COMPLETE.md",
+          "size_kb": 10.66,
+          "total_lines": 438,
+          "code_lines": 299,
+          "extension": ".md"
+        },
+        {
+          "path": "CLEANUP_REPORT.md",
+          "size_kb": 1.96,
+          "total_lines": 62,
+          "code_lines": 32,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_5_COMPLETE.md",
+          "size_kb": 8.79,
+          "total_lines": 358,
+          "code_lines": 257,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_6_COMPLETE.md",
+          "size_kb": 9.31,
+          "total_lines": 360,
+          "code_lines": 251,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_3_COMPLETE.md",
+          "size_kb": 6.51,
+          "total_lines": 274,
+          "code_lines": 181,
+          "extension": ".md"
+        }
+      ],
+      ".local": [
+        {
+          "path": ".env.local",
+          "size_kb": 0.54,
+          "total_lines": 22,
+          "code_lines": 10,
+          "extension": ".local"
+        }
+      ],
+      ".js": [
+        {
+          "path": "next.config.js",
+          "size_kb": 0.12,
+          "total_lines": 6,
+          "code_lines": 5,
+          "extension": ".js"
+        },
+        {
+          "path": "postcss.config.js",
+          "size_kb": 0.08,
+          "total_lines": 6,
+          "code_lines": 6,
+          "extension": ".js"
+        }
+      ],
+      ".ts": [
+        {
+          "path": "next-env.d.ts",
+          "size_kb": 0.21,
+          "total_lines": 5,
+          "code_lines": 4,
+          "extension": ".ts"
+        },
+        {
+          "path": "tailwind.config.ts",
+          "size_kb": 4.42,
+          "total_lines": 134,
+          "code_lines": 133,
+          "extension": ".ts"
+        },
+        {
+          "path": "lib/context/index.ts",
+          "size_kb": 0.33,
+          "total_lines": 9,
+          "code_lines": 7,
+          "extension": ".ts"
+        },
+        {
+          "path": "lib/trace/index.ts",
+          "size_kb": 6.12,
+          "total_lines": 268,
+          "code_lines": 230,
+          "extension": ".ts"
+        },
+        {
+          "path": "lib/api/endpoints.ts",
+          "size_kb": 5.55,
+          "total_lines": 245,
+          "code_lines": 216,
+          "extension": ".ts"
+        },
+        {
+          "path": "lib/api/client.ts",
+          "size_kb": 2.89,
+          "total_lines": 125,
+          "code_lines": 106,
+          "extension": ".ts"
+        },
+        {
+          "path": "lib/api/index.ts",
+          "size_kb": 0.26,
+          "total_lines": 10,
+          "code_lines": 9,
+          "extension": ".ts"
+        },
+        {
+          "path": "components/shared/index.ts",
+          "size_kb": 0.43,
+          "total_lines": 12,
+          "code_lines": 11,
+          "extension": ".ts"
+        },
+        {
+          "path": "components/primitives/index.ts",
+          "size_kb": 0.76,
+          "total_lines": 24,
+          "code_lines": 18,
+          "extension": ".ts"
+        },
+        {
+          "path": "components/agent-ui/index.ts",
+          "size_kb": 3.48,
+          "total_lines": 80,
+          "code_lines": 57,
+          "extension": ".ts"
+        }
+      ],
+      ".json": [
+        {
+          "path": "package-lock.json",
+          "size_kb": 228.52,
+          "total_lines": 6688,
+          "code_lines": 6688,
+          "extension": ".json"
+        },
+        {
+          "path": "package.json",
+          "size_kb": 0.58,
+          "total_lines": 28,
+          "code_lines": 28,
+          "extension": ".json"
+        },
+        {
+          "path": "tsconfig.json",
+          "size_kb": 0.58,
+          "total_lines": 27,
+          "code_lines": 27,
+          "extension": ".json"
+        }
+      ],
+      ".tsx": [
+        {
+          "path": "app/layout.tsx",
+          "size_kb": 0.88,
+          "total_lines": 32,
+          "code_lines": 30,
+          "extension": ".tsx"
+        },
+        {
+          "path": "app/page.tsx",
+          "size_kb": 14.36,
+          "total_lines": 400,
+          "code_lines": 379,
+          "extension": ".tsx"
+        },
+        {
+          "path": "lib/context/StudentContext.tsx",
+          "size_kb": 3.97,
+          "total_lines": 185,
+          "code_lines": 163,
+          "extension": ".tsx"
+        },
+        {
+          "path": "lib/context/WebSocketContext.tsx",
+          "size_kb": 9.02,
+          "total_lines": 302,
+          "code_lines": 261,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/shared/VersionDisplay.tsx",
+          "size_kb": 1.83,
+          "total_lines": 69,
+          "code_lines": 60,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/shared/Footer.tsx",
+          "size_kb": 1.19,
+          "total_lines": 42,
+          "code_lines": 35,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/shared/ErrorBoundary.tsx",
+          "size_kb": 3.13,
+          "total_lines": 112,
+          "code_lines": 97,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Card.tsx",
+          "size_kb": 2.76,
+          "total_lines": 129,
+          "code_lines": 114,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Avatar.tsx",
+          "size_kb": 3.87,
+          "total_lines": 174,
+          "code_lines": 154,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Badge.tsx",
+          "size_kb": 2.78,
+          "total_lines": 114,
+          "code_lines": 103,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Loading.tsx",
+          "size_kb": 4.42,
+          "total_lines": 196,
+          "code_lines": 178,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Button.tsx",
+          "size_kb": 3.12,
+          "total_lines": 112,
+          "code_lines": 101,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Input.tsx",
+          "size_kb": 2.71,
+          "total_lines": 120,
+          "code_lines": 104,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/CheckInForm.tsx",
+          "size_kb": 14.99,
+          "total_lines": 433,
+          "code_lines": 404,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/YearPlanCard.tsx",
+          "size_kb": 5.9,
+          "total_lines": 189,
+          "code_lines": 174,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/TimeBlocker.tsx",
+          "size_kb": 14.27,
+          "total_lines": 385,
+          "code_lines": 364,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/NotificationCenter.tsx",
+          "size_kb": 12.3,
+          "total_lines": 342,
+          "code_lines": 319,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/AutoScheduler.tsx",
+          "size_kb": 14.31,
+          "total_lines": 360,
+          "code_lines": 337,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/GapAnalysisCard.tsx",
+          "size_kb": 4.2,
+          "total_lines": 149,
+          "code_lines": 135,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/SpecialistPanel.tsx",
+          "size_kb": 11.82,
+          "total_lines": 311,
+          "code_lines": 291,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/ProgressTracker.tsx",
+          "size_kb": 10.95,
+          "total_lines": 305,
+          "code_lines": 284,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/ProgressBar.tsx",
+          "size_kb": 5.55,
+          "total_lines": 194,
+          "code_lines": 178,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/ResourceAllocationChart.tsx",
+          "size_kb": 6.54,
+          "total_lines": 200,
+          "code_lines": 181,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/ConversationFlow.tsx",
+          "size_kb": 10.65,
+          "total_lines": 281,
+          "code_lines": 259,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/Timeline.tsx",
+          "size_kb": 6.22,
+          "total_lines": 218,
+          "code_lines": 200,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/IvyScoreChart.tsx",
+          "size_kb": 6.77,
+          "total_lines": 206,
+          "code_lines": 193,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/SettingsPanel.tsx",
+          "size_kb": 17.85,
+          "total_lines": 430,
+          "code_lines": 405,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/AgentChat.tsx",
+          "size_kb": 5.96,
+          "total_lines": 230,
+          "code_lines": 209,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/AnalyticsDashboard.tsx",
+          "size_kb": 14.0,
+          "total_lines": 369,
+          "code_lines": 343,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/TaskBoard.tsx",
+          "size_kb": 11.65,
+          "total_lines": 325,
+          "code_lines": 294,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/MultiStepForm.tsx",
+          "size_kb": 5.82,
+          "total_lines": 233,
+          "code_lines": 213,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/MilestoneCard.tsx",
+          "size_kb": 6.17,
+          "total_lines": 217,
+          "code_lines": 199,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/AgentHandoff.tsx",
+          "size_kb": 13.62,
+          "total_lines": 364,
+          "code_lines": 337,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/MultiAgentChat.tsx",
+          "size_kb": 13.94,
+          "total_lines": 371,
+          "code_lines": 345,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/WeekScheduler.tsx",
+          "size_kb": 9.02,
+          "total_lines": 256,
+          "code_lines": 235,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/IntelligenceViewer.tsx",
+          "size_kb": 12.69,
+          "total_lines": 309,
+          "code_lines": 285,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/shared/__tests__/VersionDisplay.test.tsx",
+          "size_kb": 2.47,
+          "total_lines": 70,
+          "code_lines": 60,
+          "extension": ".tsx"
+        },
+        {
+          "path": "app/gameplan/page.tsx",
+          "size_kb": 12.83,
+          "total_lines": 371,
+          "code_lines": 351,
+          "extension": ".tsx"
+        },
+        {
+          "path": "app/assessment/page.tsx",
+          "size_kb": 8.44,
+          "total_lines": 273,
+          "code_lines": 248,
+          "extension": ".tsx"
+        },
+        {
+          "path": "app/execution/page.tsx",
+          "size_kb": 9.13,
+          "total_lines": 368,
+          "code_lines": 349,
+          "extension": ".tsx"
+        },
+        {
+          "path": "app/orchestration/page.tsx",
+          "size_kb": 12.1,
+          "total_lines": 382,
+          "code_lines": 365,
+          "extension": ".tsx"
+        }
+      ],
+      ".css": [
+        {
+          "path": "app/globals.css",
+          "size_kb": 7.6,
+          "total_lines": 260,
+          "code_lines": 222,
+          "extension": ".css"
+        }
+      ]
+    },
+    "directories": {
+      ".": [
+        {
+          "path": "PHASE_4_COMPLETE.md",
+          "size_kb": 8.19,
+          "total_lines": 343,
+          "code_lines": 243,
+          "extension": ".md"
+        },
+        {
+          "path": "PROJECT_COMPLETE.md",
+          "size_kb": 13.89,
+          "total_lines": 551,
+          "code_lines": 378,
+          "extension": ".md"
+        },
+        {
+          "path": "FRONTEND_DOCUMENTATION.md",
+          "size_kb": 13.72,
+          "total_lines": 626,
+          "code_lines": 424,
+          "extension": ".md"
+        },
+        {
+          "path": ".env.local",
+          "size_kb": 0.54,
+          "total_lines": 22,
+          "code_lines": 10,
+          "extension": ".local"
+        },
+        {
+          "path": "PHASE_1_COMPLETE.md",
+          "size_kb": 7.38,
+          "total_lines": 316,
+          "code_lines": 224,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_1_PROGRESS.md",
+          "size_kb": 5.51,
+          "total_lines": 180,
+          "code_lines": 136,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_2_COMPLETE.md",
+          "size_kb": 6.56,
+          "total_lines": 295,
+          "code_lines": 199,
+          "extension": ".md"
+        },
+        {
+          "path": "next.config.js",
+          "size_kb": 0.12,
+          "total_lines": 6,
+          "code_lines": 5,
+          "extension": ".js"
+        },
+        {
+          "path": "next-env.d.ts",
+          "size_kb": 0.21,
+          "total_lines": 5,
+          "code_lines": 4,
+          "extension": ".ts"
+        },
+        {
+          "path": "PHASE_7_COMPLETE.md",
+          "size_kb": 10.66,
+          "total_lines": 438,
+          "code_lines": 299,
+          "extension": ".md"
+        },
+        {
+          "path": "tailwind.config.ts",
+          "size_kb": 4.42,
+          "total_lines": 134,
+          "code_lines": 133,
+          "extension": ".ts"
+        },
+        {
+          "path": "package-lock.json",
+          "size_kb": 228.52,
+          "total_lines": 6688,
+          "code_lines": 6688,
+          "extension": ".json"
+        },
+        {
+          "path": "package.json",
+          "size_kb": 0.58,
+          "total_lines": 28,
+          "code_lines": 28,
+          "extension": ".json"
+        },
+        {
+          "path": "CLEANUP_REPORT.md",
+          "size_kb": 1.96,
+          "total_lines": 62,
+          "code_lines": 32,
+          "extension": ".md"
+        },
+        {
+          "path": "PHASE_5_COMPLETE.md",
+          "size_kb": 8.79,
+          "total_lines": 358,
+          "code_lines": 257,
+          "extension": ".md"
+        },
+        {
+          "path": "tsconfig.json",
+          "size_kb": 0.58,
+          "total_lines": 27,
+          "code_lines": 27,
+          "extension": ".json"
+        },
+        {
+          "path": "PHASE_6_COMPLETE.md",
+          "size_kb": 9.31,
+          "total_lines": 360,
+          "code_lines": 251,
+          "extension": ".md"
+        },
+        {
+          "path": "postcss.config.js",
+          "size_kb": 0.08,
+          "total_lines": 6,
+          "code_lines": 6,
+          "extension": ".js"
+        },
+        {
+          "path": "PHASE_3_COMPLETE.md",
+          "size_kb": 6.51,
+          "total_lines": 274,
+          "code_lines": 181,
+          "extension": ".md"
+        }
+      ],
+      "app": [
+        {
+          "path": "app/layout.tsx",
+          "size_kb": 0.88,
+          "total_lines": 32,
+          "code_lines": 30,
+          "extension": ".tsx"
+        },
+        {
+          "path": "app/page.tsx",
+          "size_kb": 14.36,
+          "total_lines": 400,
+          "code_lines": 379,
+          "extension": ".tsx"
+        },
+        {
+          "path": "app/globals.css",
+          "size_kb": 7.6,
+          "total_lines": 260,
+          "code_lines": 222,
+          "extension": ".css"
+        }
+      ],
+      "lib/context": [
+        {
+          "path": "lib/context/StudentContext.tsx",
+          "size_kb": 3.97,
+          "total_lines": 185,
+          "code_lines": 163,
+          "extension": ".tsx"
+        },
+        {
+          "path": "lib/context/WebSocketContext.tsx",
+          "size_kb": 9.02,
+          "total_lines": 302,
+          "code_lines": 261,
+          "extension": ".tsx"
+        },
+        {
+          "path": "lib/context/index.ts",
+          "size_kb": 0.33,
+          "total_lines": 9,
+          "code_lines": 7,
+          "extension": ".ts"
+        }
+      ],
+      "lib/trace": [
+        {
+          "path": "lib/trace/index.ts",
+          "size_kb": 6.12,
+          "total_lines": 268,
+          "code_lines": 230,
+          "extension": ".ts"
+        }
+      ],
+      "lib/api": [
+        {
+          "path": "lib/api/endpoints.ts",
+          "size_kb": 5.55,
+          "total_lines": 245,
+          "code_lines": 216,
+          "extension": ".ts"
+        },
+        {
+          "path": "lib/api/client.ts",
+          "size_kb": 2.89,
+          "total_lines": 125,
+          "code_lines": 106,
+          "extension": ".ts"
+        },
+        {
+          "path": "lib/api/index.ts",
+          "size_kb": 0.26,
+          "total_lines": 10,
+          "code_lines": 9,
+          "extension": ".ts"
+        }
+      ],
+      "components/shared": [
+        {
+          "path": "components/shared/VersionDisplay.tsx",
+          "size_kb": 1.83,
+          "total_lines": 69,
+          "code_lines": 60,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/shared/Footer.tsx",
+          "size_kb": 1.19,
+          "total_lines": 42,
+          "code_lines": 35,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/shared/index.ts",
+          "size_kb": 0.43,
+          "total_lines": 12,
+          "code_lines": 11,
+          "extension": ".ts"
+        },
+        {
+          "path": "components/shared/ErrorBoundary.tsx",
+          "size_kb": 3.13,
+          "total_lines": 112,
+          "code_lines": 97,
+          "extension": ".tsx"
+        }
+      ],
+      "components/primitives": [
+        {
+          "path": "components/primitives/Card.tsx",
+          "size_kb": 2.76,
+          "total_lines": 129,
+          "code_lines": 114,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Avatar.tsx",
+          "size_kb": 3.87,
+          "total_lines": 174,
+          "code_lines": 154,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Badge.tsx",
+          "size_kb": 2.78,
+          "total_lines": 114,
+          "code_lines": 103,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Loading.tsx",
+          "size_kb": 4.42,
+          "total_lines": 196,
+          "code_lines": 178,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/index.ts",
+          "size_kb": 0.76,
+          "total_lines": 24,
+          "code_lines": 18,
+          "extension": ".ts"
+        },
+        {
+          "path": "components/primitives/Button.tsx",
+          "size_kb": 3.12,
+          "total_lines": 112,
+          "code_lines": 101,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/primitives/Input.tsx",
+          "size_kb": 2.71,
+          "total_lines": 120,
+          "code_lines": 104,
+          "extension": ".tsx"
+        }
+      ],
+      "components/agent-ui": [
+        {
+          "path": "components/agent-ui/CheckInForm.tsx",
+          "size_kb": 14.99,
+          "total_lines": 433,
+          "code_lines": 404,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/YearPlanCard.tsx",
+          "size_kb": 5.9,
+          "total_lines": 189,
+          "code_lines": 174,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/TimeBlocker.tsx",
+          "size_kb": 14.27,
+          "total_lines": 385,
+          "code_lines": 364,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/NotificationCenter.tsx",
+          "size_kb": 12.3,
+          "total_lines": 342,
+          "code_lines": 319,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/AutoScheduler.tsx",
+          "size_kb": 14.31,
+          "total_lines": 360,
+          "code_lines": 337,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/GapAnalysisCard.tsx",
+          "size_kb": 4.2,
+          "total_lines": 149,
+          "code_lines": 135,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/SpecialistPanel.tsx",
+          "size_kb": 11.82,
+          "total_lines": 311,
+          "code_lines": 291,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/ProgressTracker.tsx",
+          "size_kb": 10.95,
+          "total_lines": 305,
+          "code_lines": 284,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/ProgressBar.tsx",
+          "size_kb": 5.55,
+          "total_lines": 194,
+          "code_lines": 178,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/ResourceAllocationChart.tsx",
+          "size_kb": 6.54,
+          "total_lines": 200,
+          "code_lines": 181,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/ConversationFlow.tsx",
+          "size_kb": 10.65,
+          "total_lines": 281,
+          "code_lines": 259,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/Timeline.tsx",
+          "size_kb": 6.22,
+          "total_lines": 218,
+          "code_lines": 200,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/IvyScoreChart.tsx",
+          "size_kb": 6.77,
+          "total_lines": 206,
+          "code_lines": 193,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/SettingsPanel.tsx",
+          "size_kb": 17.85,
+          "total_lines": 430,
+          "code_lines": 405,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/index.ts",
+          "size_kb": 3.48,
+          "total_lines": 80,
+          "code_lines": 57,
+          "extension": ".ts"
+        },
+        {
+          "path": "components/agent-ui/AgentChat.tsx",
+          "size_kb": 5.96,
+          "total_lines": 230,
+          "code_lines": 209,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/AnalyticsDashboard.tsx",
+          "size_kb": 14.0,
+          "total_lines": 369,
+          "code_lines": 343,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/TaskBoard.tsx",
+          "size_kb": 11.65,
+          "total_lines": 325,
+          "code_lines": 294,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/MultiStepForm.tsx",
+          "size_kb": 5.82,
+          "total_lines": 233,
+          "code_lines": 213,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/MilestoneCard.tsx",
+          "size_kb": 6.17,
+          "total_lines": 217,
+          "code_lines": 199,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/AgentHandoff.tsx",
+          "size_kb": 13.62,
+          "total_lines": 364,
+          "code_lines": 337,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/MultiAgentChat.tsx",
+          "size_kb": 13.94,
+          "total_lines": 371,
+          "code_lines": 345,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/WeekScheduler.tsx",
+          "size_kb": 9.02,
+          "total_lines": 256,
+          "code_lines": 235,
+          "extension": ".tsx"
+        },
+        {
+          "path": "components/agent-ui/IntelligenceViewer.tsx",
+          "size_kb": 12.69,
+          "total_lines": 309,
+          "code_lines": 285,
+          "extension": ".tsx"
+        }
+      ],
+      "components/shared/__tests__": [
+        {
+          "path": "components/shared/__tests__/VersionDisplay.test.tsx",
+          "size_kb": 2.47,
+          "total_lines": 70,
+          "code_lines": 60,
+          "extension": ".tsx"
+        }
+      ],
+      "app/gameplan": [
+        {
+          "path": "app/gameplan/page.tsx",
+          "size_kb": 12.83,
+          "total_lines": 371,
+          "code_lines": 351,
+          "extension": ".tsx"
+        }
+      ],
+      "app/assessment": [
+        {
+          "path": "app/assessment/page.tsx",
+          "size_kb": 8.44,
+          "total_lines": 273,
+          "code_lines": 248,
+          "extension": ".tsx"
+        }
+      ],
+      "app/execution": [
+        {
+          "path": "app/execution/page.tsx",
+          "size_kb": 9.13,
+          "total_lines": 368,
+          "code_lines": 349,
+          "extension": ".tsx"
+        }
+      ],
+      "app/orchestration": [
+        {
+          "path": "app/orchestration/page.tsx",
+          "size_kb": 12.1,
+          "total_lines": 382,
+          "code_lines": 365,
+          "extension": ".tsx"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "backend_files": 152,
+    "backend_lines": 35975,
+    "frontend_files": 69,
+    "frontend_lines": 19737,
+    "total_files": 221,
+    "total_lines": 55712
+  }
+}

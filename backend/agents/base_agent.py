@@ -25,7 +25,14 @@ class BaseAgent(ABC):
     """
 
     def __init__(self, student_id: str, agent_name: str, db_session=None):
-        self.student_id = student_id
+        # Validate student_id
+        if not student_id or not isinstance(student_id, str):
+            raise ValueError(f"Invalid student_id: {student_id}. Must be a non-empty string.")
+
+        if not student_id.strip():
+            raise ValueError("student_id cannot be empty or whitespace-only.")
+
+        self.student_id = student_id.strip()
         self.agent_name = agent_name
 
         # Initialize memory system
@@ -37,7 +44,7 @@ class BaseAgent(ABC):
         # Load intelligence types for this agent
         self.intelligence_types = intelligence_registry.get_by_agent(agent_name)
 
-        print(f"[{agent_name}] Initialized with {len(self.intelligence_types)} intelligence types")
+        print(f"[{agent_name}] Initialized with {len(self.intelligence_types)} intelligence types for student '{self.student_id}'")
 
     @abstractmethod
     async def run(self, user_message: str) -> Dict[str, Any]:

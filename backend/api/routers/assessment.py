@@ -3,7 +3,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Dict, Any
-from backend.agents.assessment_agent import AssessmentAgent
+from agents.assessment_agent import AssessmentAgent
 
 router = APIRouter(prefix="/api/assessment", tags=["assessment"])
 
