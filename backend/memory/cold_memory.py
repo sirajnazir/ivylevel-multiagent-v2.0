@@ -11,7 +11,7 @@ class ColdMemory:
     def __init__(self, student_id: str):
         self.student_id = student_id
 
-        # Initialize Pinecone
+        # Initialize Pinecone (v2.2.4 API)
         pinecone.init(
             api_key=os.getenv("PINECONE_API_KEY"),
             environment=os.getenv("PINECONE_ENVIRONMENT")
