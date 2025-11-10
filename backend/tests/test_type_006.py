@@ -1,7 +1,7 @@
 """Tests for TYPE-006 State Change Detector"""
 
 import pytest
-from backend.intelligence.types.state_change_detector import StateChangeDetector
+from intelligence.types.state_change_detector import StateChangeDetector
 
 @pytest.mark.asyncio
 async def test_gpa_improvement_detection():

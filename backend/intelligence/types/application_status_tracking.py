@@ -5,7 +5,7 @@ Tracks submission status and material receipt across schools.
 
 import logging
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 from datetime import datetime, timedelta
 
 intelligence_logger = logging.getLogger('intelligence')

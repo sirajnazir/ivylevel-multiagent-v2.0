@@ -1,7 +1,7 @@
 """Tests for TYPE-087 Response Analyzer"""
 
 import pytest
-from backend.intelligence.types.response_analyzer import ResponseAnalyzer
+from intelligence.types.response_analyzer import ResponseAnalyzer
 
 
 @pytest.mark.asyncio

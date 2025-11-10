@@ -8,8 +8,8 @@ Uses intelligence types TYPE-028-030 for:
 
 from typing import Dict, Any, List
 import time
-from backend.agents.base_agent import BaseAgent
-from backend.utils.logger import intelligence_logger
+from agents.base_agent import BaseAgent
+from utils.logger import intelligence_logger
 
 class ProgramsAgent(BaseAgent):
     """Programs Agent - Recommends summer programs and enrichment"""

@@ -4,7 +4,7 @@ Tests the quality scoring algorithm with different fact sets.
 """
 
 import pytest
-from backend.intelligence.types.ivy_score_calculation import IvyScoreCalculation
+from intelligence.types.ivy_score_calculation import IvyScoreCalculation
 
 
 @pytest.mark.asyncio

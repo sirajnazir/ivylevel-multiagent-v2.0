@@ -1,7 +1,7 @@
 """Tests for TYPE-003 Gap Closing Orchestrator"""
 
 import pytest
-from backend.intelligence.types.gap_closing_orchestrator import GapClosingOrchestrator
+from intelligence.types.gap_closing_orchestrator import GapClosingOrchestrator
 
 @pytest.mark.asyncio
 async def test_sequential_strategy():

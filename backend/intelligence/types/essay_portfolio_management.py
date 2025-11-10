@@ -5,7 +5,7 @@ Manages portfolio of essays across multiple applications with strategic optimiza
 
 import logging
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 intelligence_logger = logging.getLogger('intelligence')
 

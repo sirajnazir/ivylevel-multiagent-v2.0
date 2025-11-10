@@ -5,7 +5,7 @@ Matches existing essays to new prompts for reuse optimization.
 
 import logging
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 intelligence_logger = logging.getLogger('intelligence')
 

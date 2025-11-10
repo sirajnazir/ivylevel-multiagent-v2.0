@@ -4,9 +4,9 @@ Discovers summer programs, research opportunities, and academic enrichment.
 """
 
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 import time
-from backend.utils.logger import intelligence_logger
+from utils.logger import intelligence_logger
 
 
 class ProgramDiscovery(BaseIntelligenceType):

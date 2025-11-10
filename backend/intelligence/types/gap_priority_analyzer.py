@@ -11,9 +11,9 @@ Outputs a prioritized action plan with P0/P1/P2 classifications.
 """
 
 from typing import Dict, Any, List, Tuple
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 import time
-from backend.utils.logger import intelligence_logger
+from utils.logger import intelligence_logger
 from datetime import datetime, timedelta
 
 class GapPriorityAnalyzer(BaseIntelligenceType):

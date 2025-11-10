@@ -32,9 +32,9 @@ Adjustment Scope:
 """
 
 from typing import Dict, Any, List, Tuple
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 import time
-from backend.utils.logger import intelligence_logger
+from utils.logger import intelligence_logger
 from datetime import datetime, timedelta
 
 class PlanAdjustmentEngine(BaseIntelligenceType):

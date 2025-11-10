@@ -4,7 +4,7 @@ Validates assessment quality and readiness for handover.
 """
 
 from typing import Any, Dict, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 
 class AssessmentQualityGate(BaseIntelligenceType):

@@ -1,7 +1,7 @@
 """Tests for TYPE-028 Program Discovery"""
 
 import pytest
-from backend.intelligence.types.program_discovery import ProgramDiscovery
+from intelligence.types.program_discovery import ProgramDiscovery
 
 @pytest.mark.asyncio
 async def test_basic_program_discovery():

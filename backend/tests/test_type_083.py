@@ -1,7 +1,7 @@
 """Tests for TYPE-083 Potential Indicator Extraction"""
 
 import pytest
-from backend.intelligence.types.potential_indicator_extraction import PotentialIndicatorExtraction
+from intelligence.types.potential_indicator_extraction import PotentialIndicatorExtraction
 
 @pytest.mark.asyncio
 async def test_no_data():

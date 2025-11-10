@@ -1,7 +1,7 @@
 """Tests for TYPE-001 GamePlan Synthesis (Dynamic Timeline)"""
 
 import pytest
-from backend.intelligence.types.gameplan_synthesis import GamePlanSynthesis
+from intelligence.types.gameplan_synthesis import GamePlanSynthesis
 from datetime import datetime
 
 @pytest.mark.asyncio

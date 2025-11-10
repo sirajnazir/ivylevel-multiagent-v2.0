@@ -5,7 +5,7 @@ Translated from v36.2 TypeScript implementation.
 """
 
 from typing import Dict, List, Any
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 class GapAnalysisEngine(BaseIntelligenceType):
     """TYPE-082: Gap Analysis Engine"""
@@ -108,7 +108,7 @@ class GapAnalysisEngine(BaseIntelligenceType):
 
             # Use TYPE-086 to prioritize (if available)
             try:
-                from backend.intelligence.types.gap_priority_analyzer import GapPriorityAnalyzer
+                from intelligence.types.gap_priority_analyzer import GapPriorityAnalyzer
                 prioritizer = GapPriorityAnalyzer()
 
                 priority_result = await prioritizer.execute({

@@ -1,7 +1,7 @@
 """Tests for TYPE-036 Essay Draft Review"""
 
 import pytest
-from backend.intelligence.types.essay_draft_review import EssayDraftReview
+from intelligence.types.essay_draft_review import EssayDraftReview
 
 
 @pytest.mark.asyncio

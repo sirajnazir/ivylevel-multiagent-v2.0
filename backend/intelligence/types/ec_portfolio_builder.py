@@ -4,7 +4,7 @@ Builds and optimizes comprehensive EC portfolios.
 """
 
 from typing import Any, Dict, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 import logging
 
 intelligence_logger = logging.getLogger('intelligence')

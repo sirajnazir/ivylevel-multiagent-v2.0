@@ -15,8 +15,8 @@ try:
     from orchestration.orchestrator import AgentOrchestrator, AgentType
     from api.dependencies import get_db_session
 except ImportError:
-    from backend.orchestration.orchestrator import AgentOrchestrator, AgentType
-    from backend.api.dependencies import get_db_session
+    from orchestration.orchestrator import AgentOrchestrator, AgentType
+    from api.dependencies import get_db_session
 
 
 logger = logging.getLogger(__name__)

@@ -1,7 +1,7 @@
 """Tests for TYPE-031 Scholarship Discovery"""
 
 import pytest
-from backend.intelligence.types.scholarship_discovery import ScholarshipDiscovery
+from intelligence.types.scholarship_discovery import ScholarshipDiscovery
 
 @pytest.mark.asyncio
 async def test_basic_scholarship_discovery():

@@ -1,7 +1,7 @@
 """Tests for TYPE-004 Decision Intelligence"""
 
 import pytest
-from backend.intelligence.types.decision_intelligence import DecisionIntelligence
+from intelligence.types.decision_intelligence import DecisionIntelligence
 
 @pytest.mark.asyncio
 async def test_program_selection():

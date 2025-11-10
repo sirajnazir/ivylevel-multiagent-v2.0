@@ -8,7 +8,7 @@ network dimensions. Provides comprehensive analysis for student planning.
 
 from typing import Dict, Any, List
 import logging
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 intelligence_logger = logging.getLogger('intelligence')
 

@@ -4,7 +4,7 @@ Provides strategic guidance for EC development and optimization.
 """
 
 from typing import Any, Dict, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 import logging
 
 intelligence_logger = logging.getLogger('intelligence')

@@ -1,7 +1,7 @@
 """Tests for TYPE-016 EC Portfolio Builder"""
 
 import pytest
-from backend.intelligence.types.ec_portfolio_builder import ECPortfolioBuilder
+from intelligence.types.ec_portfolio_builder import ECPortfolioBuilder
 
 
 @pytest.mark.asyncio

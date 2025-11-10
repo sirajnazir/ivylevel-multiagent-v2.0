@@ -1,7 +1,7 @@
 """Tests for TYPE-033 Scholarship Impact Assessment"""
 
 import pytest
-from backend.intelligence.types.scholarship_impact_assessment import ScholarshipImpactAssessment
+from intelligence.types.scholarship_impact_assessment import ScholarshipImpactAssessment
 
 
 @pytest.mark.asyncio

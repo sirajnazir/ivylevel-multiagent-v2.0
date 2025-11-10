@@ -4,7 +4,7 @@ Builds optimized award portfolios for students.
 """
 
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 
 class AwardPortfolioBuilder(BaseIntelligenceType):

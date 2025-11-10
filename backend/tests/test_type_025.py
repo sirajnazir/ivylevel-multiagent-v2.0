@@ -1,7 +1,7 @@
 """Tests for TYPE-025 Award Impact Assessment"""
 
 import pytest
-from backend.intelligence.types.award_impact_assessment import AwardImpactAssessment
+from intelligence.types.award_impact_assessment import AwardImpactAssessment
 
 
 @pytest.mark.asyncio

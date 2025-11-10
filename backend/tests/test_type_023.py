@@ -1,7 +1,7 @@
 """Tests for TYPE-023 Award Essay Guidance"""
 
 import pytest
-from backend.intelligence.types.award_essay_guidance import AwardEssayGuidance
+from intelligence.types.award_essay_guidance import AwardEssayGuidance
 
 
 @pytest.mark.asyncio

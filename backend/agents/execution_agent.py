@@ -10,8 +10,8 @@ Uses intelligence types TYPE-049 through TYPE-063 for:
 from typing import Dict, Any, List, Optional
 import time
 from datetime import datetime, timedelta
-from backend.agents.base_agent import BaseAgent
-from backend.utils.logger import intelligence_logger
+from agents.base_agent import BaseAgent
+from utils.logger import intelligence_logger
 
 class ExecutionAgent(BaseAgent):
     """Execution Agent - Manages 168-hour weekly execution"""

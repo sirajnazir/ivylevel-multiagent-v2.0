@@ -1,7 +1,7 @@
 """Tests for TYPE-002 Student State Evaluation"""
 
 import pytest
-from backend.intelligence.types.student_state_evaluation import StudentStateEvaluation
+from intelligence.types.student_state_evaluation import StudentStateEvaluation
 
 @pytest.mark.asyncio
 async def test_excellent_state():

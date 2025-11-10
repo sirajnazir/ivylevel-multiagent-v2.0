@@ -1,7 +1,7 @@
 """Tests for TYPE-014 EC Impact Assessment"""
 
 import pytest
-from backend.intelligence.types.ec_impact_assessment import ECImpactAssessment
+from intelligence.types.ec_impact_assessment import ECImpactAssessment
 
 
 @pytest.mark.asyncio

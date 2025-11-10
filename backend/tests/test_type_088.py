@@ -1,7 +1,7 @@
 """Tests for TYPE-088 Assessment Quality Gate"""
 
 import pytest
-from backend.intelligence.types.assessment_quality_gate import AssessmentQualityGate
+from intelligence.types.assessment_quality_gate import AssessmentQualityGate
 
 
 @pytest.mark.asyncio

@@ -9,8 +9,8 @@ Uses intelligence types TYPE-017, TYPE-022-027 for:
 
 from typing import Dict, Any, List, Optional
 import time
-from backend.agents.base_agent import BaseAgent
-from backend.utils.logger import intelligence_logger
+from agents.base_agent import BaseAgent
+from utils.logger import intelligence_logger
 
 class AwardsAgent(BaseAgent):
     """Awards Agent - Finds competitions and awards for students"""

@@ -5,7 +5,7 @@ Reviews essay drafts and provides comprehensive feedback across multiple dimensi
 
 import logging
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 intelligence_logger = logging.getLogger('intelligence')
 

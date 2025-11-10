@@ -4,7 +4,7 @@ Analyzes student responses for quality, depth, and insights.
 """
 
 from typing import Any, Dict, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 
 class ResponseAnalyzer(BaseIntelligenceType):

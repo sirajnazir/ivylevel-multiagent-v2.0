@@ -4,7 +4,7 @@ Assesses the impact of awards on college admissions profiles.
 """
 
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 
 class AwardImpactAssessment(BaseIntelligenceType):

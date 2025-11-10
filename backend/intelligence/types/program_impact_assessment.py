@@ -8,7 +8,7 @@ comprehensive impact analysis for college applications.
 
 from typing import Dict, Any, List
 import logging
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 intelligence_logger = logging.getLogger('intelligence')
 

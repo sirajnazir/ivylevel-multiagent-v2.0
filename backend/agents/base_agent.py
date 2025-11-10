@@ -5,8 +5,8 @@ Python translation of BaseAgentWithIntelligence from v36.2 TypeScript.
 
 from abc import ABC, abstractmethod
 from typing import Dict, List, Any, Optional
-from backend.memory.memory_system import MemorySystem
-from backend.intelligence.registry import intelligence_registry
+from memory.memory_system import MemorySystem
+from intelligence.registry import intelligence_registry
 from anthropic import Anthropic
 import os
 from dotenv import load_dotenv

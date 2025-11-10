@@ -9,7 +9,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, EmailStr, Field
 from typing import Optional, Dict, Any
 from datetime import datetime, timedelta
-import jwt
+from jose import jwt
 import bcrypt
 import secrets
 import logging
@@ -20,10 +20,10 @@ try:
     from models.user import User
     from core.config import settings
 except ImportError:
-    from backend.api.dependencies import get_db_session
-    from backend.models.user import User
+    from api.dependencies import get_db_session
+    from models.user import User
     try:
-        from backend.core.config import settings
+        from core.config import settings
     except ImportError:
         # Fallback settings for development
         class Settings:

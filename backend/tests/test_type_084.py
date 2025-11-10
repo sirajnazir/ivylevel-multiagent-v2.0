@@ -1,7 +1,7 @@
 """Tests for TYPE-084 Question Flow Controller"""
 
 import pytest
-from backend.intelligence.types.question_flow_controller import QuestionFlowController
+from intelligence.types.question_flow_controller import QuestionFlowController
 
 
 @pytest.mark.asyncio

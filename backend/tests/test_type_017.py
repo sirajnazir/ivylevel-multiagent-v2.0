@@ -1,7 +1,7 @@
 """Tests for TYPE-017 Award Opportunity Detection"""
 
 import pytest
-from backend.intelligence.types.award_opportunity_detection import AwardOpportunityDetection
+from intelligence.types.award_opportunity_detection import AwardOpportunityDetection
 
 @pytest.mark.asyncio
 async def test_basic_opportunity_detection():

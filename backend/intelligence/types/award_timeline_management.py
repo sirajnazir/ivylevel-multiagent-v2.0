@@ -4,7 +4,7 @@ Manages award application deadlines, milestones, and progress tracking.
 """
 
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 from datetime import datetime, timedelta
 
 

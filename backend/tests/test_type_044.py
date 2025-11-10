@@ -2,7 +2,7 @@
 
 import pytest
 from datetime import datetime, timedelta
-from backend.intelligence.types.application_submission_verification import ApplicationSubmissionVerification
+from intelligence.types.application_submission_verification import ApplicationSubmissionVerification
 
 @pytest.mark.asyncio
 async def test_basic_verification():

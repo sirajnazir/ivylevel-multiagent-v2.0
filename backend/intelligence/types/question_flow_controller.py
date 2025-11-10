@@ -4,7 +4,7 @@ Controls the dynamic flow of assessment questions.
 """
 
 from typing import Any, Dict, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 
 class QuestionFlowController(BaseIntelligenceType):

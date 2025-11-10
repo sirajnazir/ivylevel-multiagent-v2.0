@@ -8,9 +8,9 @@ Orchestrates progression through 4 assessment phases:
 """
 
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 import time
-from backend.utils.logger import intelligence_logger
+from utils.logger import intelligence_logger
 
 class FourPhaseFlow(BaseIntelligenceType):
     """TYPE-080: Four-Phase Assessment Flow"""

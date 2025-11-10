@@ -1,7 +1,7 @@
 """Tests for TYPE-019 EC Narrative Development"""
 
 import pytest
-from backend.intelligence.types.ec_narrative_development import ECNarrativeDevelopment
+from intelligence.types.ec_narrative_development import ECNarrativeDevelopment
 
 
 @pytest.mark.asyncio

@@ -1,7 +1,7 @@
 """Tests for TYPE-022 Award Application Strategy"""
 
 import pytest
-from backend.intelligence.types.award_application_strategy import AwardApplicationStrategy
+from intelligence.types.award_application_strategy import AwardApplicationStrategy
 
 @pytest.mark.asyncio
 async def test_basic_strategy_generation():

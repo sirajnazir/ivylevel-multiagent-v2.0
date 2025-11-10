@@ -1,7 +1,7 @@
 """Tests for TYPE-026 Award Portfolio Builder"""
 
 import pytest
-from backend.intelligence.types.award_portfolio_builder import AwardPortfolioBuilder
+from intelligence.types.award_portfolio_builder import AwardPortfolioBuilder
 
 
 @pytest.mark.asyncio

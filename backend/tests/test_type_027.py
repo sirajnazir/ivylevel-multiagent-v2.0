@@ -1,7 +1,7 @@
 """Tests for TYPE-027 Award Recommendation Engine"""
 
 import pytest
-from backend.intelligence.types.award_recommendation_engine import AwardRecommendationEngine
+from intelligence.types.award_recommendation_engine import AwardRecommendationEngine
 
 
 @pytest.mark.asyncio

@@ -13,7 +13,7 @@ try:
     from database.session import SessionLocal
 except ImportError:
     try:
-        from backend.database.session import SessionLocal
+        from database.session import SessionLocal
     except ImportError:
         # Fallback: create a mock SessionLocal for development
         SessionLocal = None

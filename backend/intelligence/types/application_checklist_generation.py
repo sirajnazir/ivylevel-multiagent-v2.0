@@ -5,7 +5,7 @@ Generates comprehensive checklists for each application with all requirements.
 
 import logging
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 from datetime import datetime, timedelta
 
 intelligence_logger = logging.getLogger('intelligence')

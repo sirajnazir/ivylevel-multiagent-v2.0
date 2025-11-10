@@ -2,7 +2,7 @@
 
 import pytest
 from datetime import datetime, timedelta
-from backend.intelligence.types.application_portfolio_overview import ApplicationPortfolioOverview
+from intelligence.types.application_portfolio_overview import ApplicationPortfolioOverview
 
 @pytest.mark.asyncio
 async def test_basic_portfolio_overview():

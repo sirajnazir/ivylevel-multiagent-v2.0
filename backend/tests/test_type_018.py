@@ -1,7 +1,7 @@
 """Tests for TYPE-018 EC Strategic Guidance"""
 
 import pytest
-from backend.intelligence.types.ec_strategic_guidance import ECStrategicGuidance
+from intelligence.types.ec_strategic_guidance import ECStrategicGuidance
 
 
 @pytest.mark.asyncio

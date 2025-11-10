@@ -1,7 +1,7 @@
 """Tests for TYPE-043 Supplemental Essay Matching"""
 
 import pytest
-from backend.intelligence.types.supplemental_essay_matching import SupplementalEssayMatching
+from intelligence.types.supplemental_essay_matching import SupplementalEssayMatching
 
 @pytest.mark.asyncio
 async def test_basic_essay_matching():

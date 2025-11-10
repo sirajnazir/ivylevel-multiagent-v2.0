@@ -1,7 +1,7 @@
 """Tests for TYPE-038 Essay Polish & Finalize"""
 
 import pytest
-from backend.intelligence.types.essay_polish_finalize import EssayPolishFinalize
+from intelligence.types.essay_polish_finalize import EssayPolishFinalize
 
 
 @pytest.mark.asyncio

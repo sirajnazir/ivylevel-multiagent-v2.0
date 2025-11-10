@@ -1,7 +1,7 @@
 """Tests for TYPE-037 Essay Revision Guidance"""
 
 import pytest
-from backend.intelligence.types.essay_revision_guidance import EssayRevisionGuidance
+from intelligence.types.essay_revision_guidance import EssayRevisionGuidance
 
 
 @pytest.mark.asyncio

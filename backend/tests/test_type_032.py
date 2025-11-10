@@ -1,7 +1,7 @@
 """Tests for TYPE-032 Scholarship Application Strategy"""
 
 import pytest
-from backend.intelligence.types.scholarship_application_strategy import ScholarshipApplicationStrategy
+from intelligence.types.scholarship_application_strategy import ScholarshipApplicationStrategy
 
 
 @pytest.mark.asyncio

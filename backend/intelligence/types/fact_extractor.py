@@ -5,13 +5,13 @@ With this, it becomes an intelligent coach that builds a student profile.
 """
 
 from typing import Dict, List, Any
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 from anthropic import Anthropic
 import os
 import time
 import json
 from dotenv import load_dotenv
-from backend.utils.logger import intelligence_logger
+from utils.logger import intelligence_logger
 
 # Load environment variables
 load_dotenv()

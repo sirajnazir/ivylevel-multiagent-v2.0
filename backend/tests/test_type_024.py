@@ -2,7 +2,7 @@
 
 import pytest
 from datetime import datetime, timedelta
-from backend.intelligence.types.award_timeline_management import AwardTimelineManagement
+from intelligence.types.award_timeline_management import AwardTimelineManagement
 
 
 @pytest.mark.asyncio

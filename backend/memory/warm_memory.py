@@ -5,12 +5,12 @@ import asyncpg
 import os
 
 try:
-    from backend.utils.logger import intelligence_logger
+    from utils.logger import intelligence_logger
 except ImportError:
     from utils.logger import intelligence_logger
 
 try:
-    from backend.memory.warm_memory_vital_facts_adapter import WarmMemoryVitalFactsAdapter
+    from memory.warm_memory_vital_facts_adapter import WarmMemoryVitalFactsAdapter
 except ImportError:
     from memory.warm_memory_vital_facts_adapter import WarmMemoryVitalFactsAdapter
 

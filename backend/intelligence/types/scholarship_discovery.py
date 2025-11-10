@@ -5,7 +5,7 @@ Discovers scholarship opportunities matching student profiles.
 """
 
 from typing import Dict, Any, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 import logging
 
 intelligence_logger = logging.getLogger('intelligence')

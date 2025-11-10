@@ -1,9 +1,9 @@
 """Unified Memory System - 3-tier architecture"""
 
 from typing import List, Dict, Any
-from backend.memory.hot_memory import HotMemory
-from backend.memory.warm_memory import WarmMemory
-from backend.memory.cold_memory import ColdMemory
+from memory.hot_memory import HotMemory
+from memory.warm_memory import WarmMemory
+from memory.cold_memory import ColdMemory
 from sqlalchemy.ext.asyncio import AsyncSession
 
 class MemorySystem:

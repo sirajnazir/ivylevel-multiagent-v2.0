@@ -1,7 +1,7 @@
 """Tests for TYPE-013 EC Discovery"""
 
 import pytest
-from backend.intelligence.types.ec_discovery import ECDiscovery
+from intelligence.types.ec_discovery import ECDiscovery
 
 
 @pytest.mark.asyncio

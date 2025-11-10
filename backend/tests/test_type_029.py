@@ -1,7 +1,7 @@
 """Tests for TYPE-029 Program Application Strategy"""
 
 import pytest
-from backend.intelligence.types.program_application_strategy import ProgramApplicationStrategy
+from intelligence.types.program_application_strategy import ProgramApplicationStrategy
 
 
 @pytest.mark.asyncio

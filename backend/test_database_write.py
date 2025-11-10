@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from backend.memory.warm_memory import WarmMemory
+from memory.warm_memory import WarmMemory
 
 # Load environment variables
 load_dotenv()

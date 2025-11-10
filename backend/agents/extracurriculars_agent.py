@@ -9,8 +9,8 @@ Uses intelligence types TYPE-013-016, TYPE-018-019 for:
 
 from typing import Dict, Any, List
 import time
-from backend.agents.base_agent import BaseAgent
-from backend.utils.logger import intelligence_logger
+from agents.base_agent import BaseAgent
+from utils.logger import intelligence_logger
 
 class ExtracurricularsAgent(BaseAgent):
     """Extracurriculars Agent - Recommends and optimizes EC activities"""

@@ -1,7 +1,7 @@
 """Tests for TYPE-086 Gap Priority Analyzer"""
 
 import pytest
-from backend.intelligence.types.gap_priority_analyzer import GapPriorityAnalyzer
+from intelligence.types.gap_priority_analyzer import GapPriorityAnalyzer
 
 @pytest.mark.asyncio
 async def test_no_gaps():

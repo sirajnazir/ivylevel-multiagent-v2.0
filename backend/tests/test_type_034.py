@@ -1,7 +1,7 @@
 """Tests for TYPE-034 Essay Topic Selection"""
 
 import pytest
-from backend.intelligence.types.essay_topic_selection import EssayTopicSelection
+from intelligence.types.essay_topic_selection import EssayTopicSelection
 
 
 @pytest.mark.asyncio

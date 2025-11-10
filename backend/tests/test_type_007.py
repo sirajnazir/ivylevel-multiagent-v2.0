@@ -1,7 +1,7 @@
 """Tests for TYPE-007 Plan Adjustment Engine"""
 
 import pytest
-from backend.intelligence.types.plan_adjustment_engine import PlanAdjustmentEngine
+from intelligence.types.plan_adjustment_engine import PlanAdjustmentEngine
 
 @pytest.mark.asyncio
 async def test_minor_adjustment():

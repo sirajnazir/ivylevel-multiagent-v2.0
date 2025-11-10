@@ -11,7 +11,7 @@ Helps students write compelling, winning award essays by:
 """
 
 from typing import Dict, List, Any, Optional
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 
 class AwardEssayGuidance(BaseIntelligenceType):

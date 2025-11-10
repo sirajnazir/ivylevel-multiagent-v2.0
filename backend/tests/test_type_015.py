@@ -2,7 +2,7 @@
 
 import pytest
 from datetime import datetime, timedelta
-from backend.intelligence.types.ec_timeline_management import ECTimelineManagement
+from intelligence.types.ec_timeline_management import ECTimelineManagement
 
 
 @pytest.mark.asyncio

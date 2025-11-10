@@ -4,7 +4,7 @@ Manages EC activity timelines, milestones, and progression.
 """
 
 from typing import Any, Dict, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 import logging
 from datetime import datetime, timedelta
 

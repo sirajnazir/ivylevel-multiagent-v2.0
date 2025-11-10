@@ -15,7 +15,7 @@ try:
     from database.base import Base
 except ImportError:
     try:
-        from backend.database.base import Base
+        from database.base import Base
     except ImportError:
         # Fallback for development
         from sqlalchemy.ext.declarative import declarative_base

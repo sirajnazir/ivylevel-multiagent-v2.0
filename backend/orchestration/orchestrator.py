@@ -33,13 +33,13 @@ try:
     from agents.programs_agent import ProgramsAgent
     from agents.scholarships_agent import ScholarshipsAgent
 except ImportError:
-    from backend.agents.assessment_agent import AssessmentAgent
-    from backend.agents.gameplan_agent import GamePlanAgent
-    from backend.agents.execution_agent import ExecutionAgent
-    from backend.agents.awards_agent import AwardsAgent
-    from backend.agents.extracurriculars_agent import ExtracurricularsAgent
-    from backend.agents.programs_agent import ProgramsAgent
-    from backend.agents.scholarships_agent import ScholarshipsAgent
+    from agents.assessment_agent import AssessmentAgent
+    from agents.gameplan_agent import GamePlanAgent
+    from agents.execution_agent import ExecutionAgent
+    from agents.awards_agent import AwardsAgent
+    from agents.extracurriculars_agent import ExtracurricularsAgent
+    from agents.programs_agent import ProgramsAgent
+    from agents.scholarships_agent import ScholarshipsAgent
 
 # Orchestration imports
 try:
@@ -53,7 +53,7 @@ except ImportError:
 try:
     from memory.memory_system import MemorySystem
 except ImportError:
-    from backend.memory.memory_system import MemorySystem
+    from memory.memory_system import MemorySystem
 
 logger = logging.getLogger(__name__)
 

@@ -1,7 +1,7 @@
 """Tests for TYPE-035 Essay Outline Development"""
 
 import pytest
-from backend.intelligence.types.essay_outline_development import EssayOutlineDevelopment
+from intelligence.types.essay_outline_development import EssayOutlineDevelopment
 
 
 @pytest.mark.asyncio

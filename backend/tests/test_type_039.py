@@ -1,7 +1,7 @@
 """Tests for TYPE-039 Essay Portfolio Management"""
 
 import pytest
-from backend.intelligence.types.essay_portfolio_management import EssayPortfolioManagement
+from intelligence.types.essay_portfolio_management import EssayPortfolioManagement
 
 
 @pytest.mark.asyncio

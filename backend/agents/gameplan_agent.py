@@ -6,8 +6,8 @@ Creates dynamic timelines based on student's current grade (not hardcoded 93 wee
 
 from typing import Dict, Any, List
 import time
-from backend.agents.base_agent import BaseAgent
-from backend.utils.logger import intelligence_logger
+from agents.base_agent import BaseAgent
+from utils.logger import intelligence_logger
 
 class GamePlanAgent(BaseAgent):
     """GamePlan Agent - Creates strategic roadmaps for college prep"""

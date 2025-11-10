@@ -21,8 +21,8 @@ from dotenv import load_dotenv
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from backend.agents.assessment_agent import AssessmentAgent
-from backend.utils.logger import intelligence_logger
+from agents.assessment_agent import AssessmentAgent
+from utils.logger import intelligence_logger
 
 # Load environment variables
 load_dotenv()

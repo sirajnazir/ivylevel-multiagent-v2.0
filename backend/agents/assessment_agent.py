@@ -3,10 +3,10 @@
 Uses TYPE-080, TYPE-081, TYPE-082, TYPE-083, and TYPE-085 for intelligent assessment.
 """
 
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 import time
-from backend.agents.base_agent import BaseAgent
-from backend.utils.logger import intelligence_logger
+from agents.base_agent import BaseAgent
+from utils.logger import intelligence_logger
 
 class AssessmentAgent(BaseAgent):
     """Assessment Agent - Evaluates student profile"""

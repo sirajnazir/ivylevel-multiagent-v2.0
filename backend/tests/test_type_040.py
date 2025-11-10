@@ -2,7 +2,7 @@
 
 import pytest
 from datetime import datetime, timedelta
-from backend.intelligence.types.application_timeline_management import ApplicationTimelineManagement
+from intelligence.types.application_timeline_management import ApplicationTimelineManagement
 
 @pytest.mark.asyncio
 async def test_basic_timeline_management():

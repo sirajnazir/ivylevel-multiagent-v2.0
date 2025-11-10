@@ -2,7 +2,7 @@
 
 import pytest
 from datetime import datetime, timedelta
-from backend.intelligence.types.application_status_tracking import ApplicationStatusTracking
+from intelligence.types.application_status_tracking import ApplicationStatusTracking
 
 @pytest.mark.asyncio
 async def test_basic_status_tracking():

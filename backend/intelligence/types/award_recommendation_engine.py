@@ -5,7 +5,7 @@ strategic value, win probability, and gap coverage.
 """
 
 from typing import Any, Dict, List
-from backend.intelligence.types.base import BaseIntelligenceType
+from intelligence.types.base import BaseIntelligenceType
 
 
 class AwardRecommendationEngine(BaseIntelligenceType):

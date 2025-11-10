@@ -14,7 +14,7 @@ import logging
 try:
     from memory.memory_system import MemorySystem
 except ImportError:
-    from backend.memory.memory_system import MemorySystem
+    from memory.memory_system import MemorySystem
 
 
 logger = logging.getLogger(__name__)

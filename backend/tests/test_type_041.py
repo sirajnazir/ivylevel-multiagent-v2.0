@@ -2,7 +2,7 @@
 
 import pytest
 from datetime import datetime, timedelta
-from backend.intelligence.types.application_checklist_generation import ApplicationChecklistGeneration
+from intelligence.types.application_checklist_generation import ApplicationChecklistGeneration
 
 @pytest.mark.asyncio
 async def test_basic_checklist_generation():
