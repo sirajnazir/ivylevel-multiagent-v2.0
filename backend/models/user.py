@@ -4,10 +4,8 @@ User Model
 User authentication and profile model for the IvyLevel platform.
 """
 
-from sqlalchemy import Column, String, Boolean, DateTime, Enum as SQLEnum
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Column, String, Boolean, DateTime, Enum as SQLEnum, Integer
 from datetime import datetime
-import uuid
 import enum
 
 # Handle both relative and absolute imports
@@ -35,7 +33,7 @@ class User(Base):
     __tablename__ = "users"
 
     # Primary key
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    id = Column(Integer, primary_key=True, autoincrement=True)
 
     # Authentication
     email = Column(String(255), unique=True, nullable=False, index=True)
@@ -66,7 +64,7 @@ class User(Base):
     def to_dict(self):
         """Convert user to dictionary"""
         return {
-            "id": str(self.id),
+            "id": self.id,  # Return as integer (matches database)
             "email": self.email,
             "first_name": self.first_name,
             "last_name": self.last_name,

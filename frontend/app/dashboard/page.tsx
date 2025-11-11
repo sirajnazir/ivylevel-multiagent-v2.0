@@ -1,258 +1,416 @@
-/**
- * Dashboard Page
- *
- * Student dashboard with:
- * - Goal progress overview
- * - Agent status cards
- * - Quick actions
- * - Recent activity
- *
- * File: frontend/app/dashboard/page.tsx
- * Version: 1.0
- * Date: January 9, 2025
- */
-
 'use client';
 
-import React from 'react';
-import { ProtectedRoute, useAuth } from '@/lib/auth/AuthContext';
-import { useGoalProgress, useOrchestration } from '@/lib/orchestration/useOrchestration';
-import { AgentCard } from '@/components/core/AgentAvatar';
-import type { AgentId } from '@/components/core/AgentAvatar';
+/**
+ * Homepage
+ *
+ * Simple homepage to test infrastructure:
+ * - Design system
+ * - Primitive components
+ * - StudentContext
+ * - API integration
+ * - Trace logging
+ */
+
+import { useStudent } from '@/lib/context';
+import { useAuth } from '@/lib/auth/AuthContext';
+import {
+  Button,
+  Card,
+  CardHeader,
+  CardBody,
+  Badge,
+  Avatar,
+  Loading,
+  Skeleton,
+} from '@/components/primitives';
 import Link from 'next/link';
 
-function DashboardContent() {
-  const { user } = useAuth();
-  const { goals, isLoading: goalsLoading, refresh } = useGoalProgress();
-  const { orchestrationStatus } = useOrchestration();
+export default function HomePage() {
+  const { student, loading, error } = useStudent();
+  const { logout, user } = useAuth();
 
-  const agents: Array<{ id: AgentId; description: string }> = [
-    { id: 'assessment', description: 'Analyze your profile and identify opportunities for improvement' },
-    { id: 'gameplan', description: 'Create your strategic roadmap to college success' },
-    { id: 'execution', description: 'Manage your weekly 168-hour schedule and track progress' },
-    { id: 'awards', description: 'Find and apply to prestigious awards and competitions' },
-    { id: 'extracurriculars', description: 'Build impactful extracurricular activities' },
-    { id: 'programs', description: 'Discover summer programs and research opportunities' },
-    { id: 'scholarships', description: 'Search for scholarships and financial aid' },
-  ];
-
-  return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="md:flex md:items-center md:justify-between">
-            <div className="flex-1 min-w-0">
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Welcome back, {user?.first_name || 'Student'}!
-              </h1>
-              <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                Your personalized college admissions dashboard
-              </p>
-            </div>
-            <div className="mt-4 flex md:mt-0 md:ml-4">
-              <Link
-                href="/orchestration"
-                className="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-              >
-                Start Coaching Session
-              </Link>
-            </div>
-          </div>
+  if (loading) {
+    return (
+      <div className="container mx-auto px-4 py-12">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <Skeleton height="3rem" />
+          <Skeleton height="6rem" count={3} />
         </div>
       </div>
+    );
+  }
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Progress Overview */}
-        {goals && !goalsLoading && (
-          <div className="mb-8">
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-              Your Progress
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-                <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
-                  Overall Progress
-                </div>
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
-                  {goals.completion_percentage.toFixed(0)}%
-                </div>
-                <div className="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                  <div
-                    className="bg-blue-600 h-2 rounded-full transition-all"
-                    style={{ width: `${goals.completion_percentage}%` }}
-                  />
-                </div>
-              </div>
+  if (error) {
+    return (
+      <div className="container mx-auto px-4 py-12">
+        <Card variant="elevated" className="max-w-2xl mx-auto">
+          <CardBody>
+            <div className="text-center py-8">
+              <div className="text-error text-5xl mb-4">⚠️</div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                Failed to Load Student Profile
+              </h2>
+              <p className="text-gray-600 mb-6">{error}</p>
+              <p className="text-sm text-gray-500">
+                Make sure the backend is running at{' '}
+                <code className="bg-gray-100 px-2 py-1 rounded">
+                  http://localhost:8000
+                </code>
+              </p>
+            </div>
+          </CardBody>
+        </Card>
+      </div>
+    );
+  }
 
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-                <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
-                  Current Phase
-                </div>
-                <div className="text-2xl font-bold text-purple-600 dark:text-purple-400 capitalize">
-                  {goals.current_phase}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Coaching phase
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-                <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
-                  Weeks Completed
-                </div>
-                <div className="text-3xl font-bold text-green-600 dark:text-green-400">
-                  {goals.progress.weeks_completed || 0}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  of 93 weeks
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-                <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
-                  Actions Completed
-                </div>
-                <div className="text-3xl font-bold text-orange-600 dark:text-orange-400">
-                  {goals.progress.actions_completed || 0}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Total completed
-                </div>
-              </div>
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="max-w-6xl mx-auto space-y-8">
+        {/* Header */}
+        <div className="text-center">
+          <div className="flex justify-end mb-4">
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-gray-600">
+                Logged in as: <span className="font-semibold">{user?.email}</span>
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => logout()}
+              >
+                Logout
+              </Button>
             </div>
           </div>
-        )}
+          <h1 className="text-5xl font-bold text-ivy-green mb-4">
+            Welcome to IvyLevel
+          </h1>
+          <p className="text-xl text-gray-600">
+            Multi-Agent College Admissions Coaching Platform
+          </p>
+          <div className="mt-6 flex items-center justify-center gap-4">
+            <Badge variant="ivy" size="lg">
+              v{process.env.NEXT_PUBLIC_VERSION}
+            </Badge>
+            <Badge variant="success" dot>
+              Backend Connected
+            </Badge>
+          </div>
+        </div>
 
-        {/* Milestones */}
-        {goals && !goalsLoading && (
-          <div className="mb-8">
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-              Milestones
-            </h2>
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-              <div className="space-y-4">
-                {Object.entries(goals.milestones).map(([milestone, completed]) => (
-                  <div key={milestone} className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`
-                          w-6 h-6 rounded-full flex items-center justify-center
-                          ${completed
-                            ? 'bg-green-500 text-white'
-                            : 'bg-gray-200 dark:bg-gray-700 text-gray-400'
-                          }
-                        `}
-                      >
-                        {completed && (
-                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path
-                              fillRule="evenodd"
-                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-                        )}
-                      </div>
-                      <span className="text-gray-900 dark:text-white capitalize">
-                        {milestone.replace(/_/g, ' ')}
-                      </span>
-                    </div>
-                    <span
-                      className={`text-sm ${
-                        completed
-                          ? 'text-green-600 dark:text-green-400'
-                          : 'text-gray-500 dark:text-gray-400'
-                      }`}
-                    >
-                      {completed ? 'Complete' : 'Pending'}
-                    </span>
+        {/* Student Profile Card */}
+        {student && (
+          <Card variant="elevated">
+            <CardHeader
+              title={`Hello, ${student.firstName || student.name}!`}
+              subtitle={`${student.school} • Class of ${student.graduationYear}`}
+              action={
+                <Avatar
+                  initials={student.firstName?.[0] + student.lastName?.[0]}
+                  size="lg"
+                  status="online"
+                />
+              }
+            />
+            <CardBody>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* IvyScore */}
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-ivy-green mb-2">
+                    {student.ivyScore?.current?.toFixed(1) || 'N/A'}
                   </div>
-                ))}
+                  <div className="text-sm text-gray-600">IvyScore</div>
+                  <Badge variant="info" size="sm" className="mt-2">
+                    Updated Today
+                  </Badge>
+                </div>
+
+                {/* GPA */}
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-academic-gold mb-2">
+                    {student.profile?.gpa?.toFixed(2) || 'N/A'}
+                  </div>
+                  <div className="text-sm text-gray-600">GPA</div>
+                </div>
+
+                {/* Grade */}
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-gray-900 mb-2">
+                    {student.grade ? `${student.grade}th` : 'N/A'}
+                  </div>
+                  <div className="text-sm text-gray-600">Grade</div>
+                </div>
               </div>
-            </div>
-          </div>
+            </CardBody>
+          </Card>
         )}
 
-        {/* Agent Team */}
-        <div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-            Your Coaching Team
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {agents.map((agent) => {
-              const agentStatus = orchestrationStatus?.agents.find((a) => a.id === agent.id);
+        {/* Agent Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Assessment Agent */}
+          <Link href="/assessment">
+            <Card variant="interactive">
+              <CardBody>
+                <div className="flex items-start gap-4">
+                  <Badge agentType="assessment" size="lg">AS</Badge>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-lg mb-2">
+                      Assessment Agent
+                    </h3>
+                    <p className="text-sm text-gray-600 mb-4">
+                      Analyze your profile and identify gaps
+                    </p>
+                    <Button size="sm" variant="primary" fullWidth>
+                      Start Assessment →
+                    </Button>
+                  </div>
+                </div>
+              </CardBody>
+            </Card>
+          </Link>
 
-              return (
-                <Link key={agent.id} href="/orchestration">
-                  <AgentCard
-                    agentId={agent.id}
-                    status={agentStatus?.status || 'idle'}
-                    progress={agentStatus?.progress}
-                    description={agent.description}
-                    active={orchestrationStatus?.current_agent === agent.id}
-                  />
-                </Link>
-              );
-            })}
-          </div>
+          {/* GamePlan Agent */}
+          <Link href="/gameplan">
+            <Card variant="interactive">
+              <CardBody>
+                <div className="flex items-start gap-4">
+                  <Badge agentType="gameplan" size="lg">GP</Badge>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-lg mb-2">
+                      GamePlan Agent
+                    </h3>
+                    <p className="text-sm text-gray-600 mb-4">
+                      Build your strategic roadmap
+                    </p>
+                    <Button size="sm" variant="primary" fullWidth>
+                      View Roadmap →
+                    </Button>
+                  </div>
+                </div>
+              </CardBody>
+            </Card>
+          </Link>
+
+          {/* Execution Agent */}
+          <Link href="/execution">
+            <Card variant="interactive">
+              <CardBody>
+                <div className="flex items-start gap-4">
+                  <Badge agentType="execution" size="lg">EX</Badge>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-lg mb-2">
+                      Execution Agent
+                    </h3>
+                    <p className="text-sm text-gray-600 mb-4">
+                      Manage your 168-hour weekly schedule
+                    </p>
+                    <Button size="sm" variant="primary" fullWidth>
+                      Open Schedule →
+                    </Button>
+                  </div>
+                </div>
+              </CardBody>
+            </Card>
+          </Link>
+
+          {/* Awards Specialist */}
+          <Card variant="interactive">
+            <CardBody>
+              <div className="flex items-start gap-4">
+                <Badge agentType="awards" size="lg">AW</Badge>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-lg mb-2">
+                    Awards Specialist
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    Find award opportunities
+                  </p>
+                  <Button size="sm" variant="outline" fullWidth disabled>
+                    Coming Soon
+                  </Button>
+                </div>
+              </div>
+            </CardBody>
+          </Card>
+
+          {/* ECs Specialist */}
+          <Card variant="interactive">
+            <CardBody>
+              <div className="flex items-start gap-4">
+                <Badge agentType="ecs" size="lg">EC</Badge>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-lg mb-2">
+                    ECs Specialist
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    Optimize extracurricular activities
+                  </p>
+                  <Button size="sm" variant="outline" fullWidth disabled>
+                    Coming Soon
+                  </Button>
+                </div>
+              </div>
+            </CardBody>
+          </Card>
+
+          {/* Programs Specialist */}
+          <Card variant="interactive">
+            <CardBody>
+              <div className="flex items-start gap-4">
+                <Badge agentType="programs" size="lg">PR</Badge>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-lg mb-2">
+                    Programs Specialist
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    Discover summer programs
+                  </p>
+                  <Button size="sm" variant="outline" fullWidth disabled>
+                    Coming Soon
+                  </Button>
+                </div>
+              </div>
+            </CardBody>
+          </Card>
         </div>
 
-        {/* Quick Actions */}
-        <div className="mt-8">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-            Quick Actions
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Link
-              href="/orchestration"
-              className="block p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-colors"
-            >
-              <div className="text-4xl mb-2">💬</div>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-1">
-                Chat with Agents
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Start a coaching session with our AI agents
-              </p>
-            </Link>
+        {/* Advanced Features */}
+        <Card variant="elevated" className="border-2 border-ivy-green">
+          <CardHeader
+            title="Advanced Features"
+            subtitle="Multi-agent orchestration and collaboration"
+            action={<Badge variant="ivy">BETA</Badge>}
+          />
+          <CardBody>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Link href="/orchestration">
+                <div className="p-4 border border-border-light rounded-lg hover:shadow-md transition-shadow cursor-pointer">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-r from-ivy-green to-blue-600 flex items-center justify-center text-white font-bold">
+                      🤝
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900">Multi-Agent Orchestration</h4>
+                      <p className="text-xs text-gray-600">See AI agents collaborate in real-time</p>
+                    </div>
+                  </div>
+                  <ul className="text-xs text-gray-600 space-y-1 mb-3">
+                    <li>• Multi-agent conversations</li>
+                    <li>• Agent handoff system</li>
+                    <li>• Specialist team integration</li>
+                    <li>• Intelligence execution viewer</li>
+                  </ul>
+                  <Button variant="primary" size="sm" fullWidth>
+                    Explore Orchestration →
+                  </Button>
+                </div>
+              </Link>
 
-            <Link
-              href="/specialists"
-              className="block p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-purple-500 dark:hover:border-purple-400 transition-colors"
-            >
-              <div className="text-4xl mb-2">🎯</div>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-1">
-                Get Recommendations
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Explore awards, programs, and scholarships
-              </p>
-            </Link>
+              <div className="p-4 border border-border-light rounded-lg bg-gray-50">
+                <div className="flex items-start gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-white font-bold">
+                    📊
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Analytics Dashboard</h4>
+                    <p className="text-xs text-gray-600">Track progress with detailed insights</p>
+                  </div>
+                </div>
+                <ul className="text-xs text-gray-600 space-y-1 mb-3">
+                  <li>• IvyScore trends</li>
+                  <li>• Activity heatmaps</li>
+                  <li>• Goal completion rates</li>
+                  <li>• Competitive benchmarking</li>
+                </ul>
+                <Button variant="outline" size="sm" fullWidth disabled>
+                  Coming in Phase 6
+                </Button>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
 
-            <button
-              onClick={refresh}
-              className="block p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-green-500 dark:hover:border-green-400 transition-colors text-left w-full"
-            >
-              <div className="text-4xl mb-2">🔄</div>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-1">
-                Refresh Progress
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Update your latest achievements and milestones
-              </p>
-            </button>
-          </div>
-        </div>
+        {/* Design System Demo */}
+        <Card>
+          <CardHeader title="Design System Demo" subtitle="Testing primitive components" />
+          <CardBody>
+            <div className="space-y-6">
+              {/* Buttons */}
+              <div>
+                <h4 className="font-semibold mb-3">Buttons</h4>
+                <div className="flex flex-wrap gap-3">
+                  <Button variant="primary">Primary</Button>
+                  <Button variant="secondary">Secondary</Button>
+                  <Button variant="outline">Outline</Button>
+                  <Button variant="ghost">Ghost</Button>
+                  <Button variant="danger">Danger</Button>
+                  <Button variant="primary" loading>
+                    Loading
+                  </Button>
+                </div>
+              </div>
+
+              {/* Badges */}
+              <div>
+                <h4 className="font-semibold mb-3">Badges</h4>
+                <div className="flex flex-wrap gap-2">
+                  <Badge variant="default">Default</Badge>
+                  <Badge variant="success" dot>Success</Badge>
+                  <Badge variant="warning" dot>Warning</Badge>
+                  <Badge variant="error" dot>Error</Badge>
+                  <Badge variant="info">Info</Badge>
+                  <Badge variant="ivy">IvyLevel</Badge>
+                </div>
+              </div>
+
+              {/* Loading States */}
+              <div>
+                <h4 className="font-semibold mb-3">Loading States</h4>
+                <div className="flex flex-wrap gap-8 items-center">
+                  <Loading variant="spinner" size="sm" />
+                  <Loading variant="dots" size="md" />
+                  <Loading variant="pulse" size="lg" />
+                </div>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
+
+        {/* System Status */}
+        <Card variant="flat">
+          <CardBody>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <Badge variant="success" dot className="mb-2">
+                  Backend API
+                </Badge>
+                <p className="text-xs text-gray-500">
+                  {process.env.NEXT_PUBLIC_API_URL}
+                </p>
+              </div>
+              <div>
+                <Badge variant="success" dot className="mb-2">
+                  Trace Logging
+                </Badge>
+                <p className="text-xs text-gray-500">Enabled</p>
+              </div>
+              <div>
+                <Badge variant="success" dot className="mb-2">
+                  Student Context
+                </Badge>
+                <p className="text-xs text-gray-500">Loaded</p>
+              </div>
+              <div>
+                <Badge variant="success" dot className="mb-2">
+                  Design System
+                </Badge>
+                <p className="text-xs text-gray-500">Active</p>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
       </div>
     </div>
-  );
-}
-
-export default function DashboardPage() {
-  return (
-    <ProtectedRoute requiredRoles={['student', 'coach']}>
-      <DashboardContent />
-    </ProtectedRoute>
   );
 }

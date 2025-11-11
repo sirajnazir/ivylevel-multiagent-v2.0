@@ -1,399 +1,140 @@
 'use client';
 
-/**
- * Homepage
- *
- * Simple homepage to test infrastructure:
- * - Design system
- * - Primitive components
- * - StudentContext
- * - API integration
- * - Trace logging
- */
+import { useRouter } from 'next/navigation';
+import { GraduationCap, Users, Shield, ArrowRight } from 'lucide-react';
 
-import { useStudent } from '@/lib/context';
-import {
-  Button,
-  Card,
-  CardHeader,
-  CardBody,
-  Badge,
-  Avatar,
-  Loading,
-  Skeleton,
-} from '@/components/primitives';
-import Link from 'next/link';
+// IvyLevel Brand Logo Component
+const IvylevelFullLogo = () => (
+  <svg style={{width: '92px', height: '27px'}} viewBox="0 0 92 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9.34866 11.2647V15.0609C9.75237 11.7555 12.5671 9.19429 15.9792 9.19429V16.771C15.9792 20.4644 12.9866 23.457 9.29325 23.457V21.2997C4.42835 21.2681 0.493347 17.3173 0.493347 12.4482V2.4093C5.382 2.4093 9.34866 6.37184 9.34866 11.2647Z" fill="#FE4A22"/>
+    <path d="M8.34308 3.04325C9.37714 2.4749 10.2275 1.62228 10.7924 0.586304C11.3598 1.62053 12.2135 2.47106 13.2492 3.03571C12.2143 3.60315 11.364 4.45602 10.7999 5.49266C10.232 4.45868 9.3788 3.60753 8.34308 3.04325Z" fill="#FE4A22"/>
+    <path d="M51.1788 5.17236H52.6249V21.5033H51.1788V5.17236Z" fill="#641432"/>
+    <path d="M24.5442 6.5116H24.4901C24.0476 6.5116 23.6889 6.86935 23.6889 7.31064C23.6889 7.75197 24.0476 8.10972 24.4901 8.10972H24.5442C24.9867 8.10972 25.3454 7.75197 25.3454 7.31064C25.3454 6.86935 24.9867 6.5116 24.5442 6.5116Z" fill="#641432"/>
+    <path d="M23.8066 10.2825V21.5041H25.2532V10.2825H23.8066Z" fill="#641432"/>
+    <path d="M32.6366 18.448C32.7066 18.277 32.7729 18.0981 32.835 17.9115L35.6113 10.2825H37.1512L32.765 21.5041H31.2018L26.8627 10.2825H28.4725L31.2485 17.9115C31.311 18.067 31.373 18.2264 31.4351 18.3897C31.4976 18.553 31.5597 18.7047 31.6218 18.8446C31.6842 19.0468 31.7501 19.2413 31.8201 19.4279C31.8901 19.6146 31.9563 19.7935 32.0184 19.9647C32.0809 19.8089 32.1467 19.6496 32.2167 19.4862C32.2867 19.3229 32.3529 19.1479 32.415 18.9613C32.4929 18.7902 32.5666 18.6191 32.6366 18.448Z" fill="#641432"/>
+    <path d="M44.4157 17.6548C44.3537 17.8103 44.2874 17.9814 44.2174 18.1681C44.1474 18.3547 44.0658 18.5413 43.9724 18.728L43.8325 19.1013C43.7858 19.2257 43.7471 19.3501 43.7158 19.4746C43.3892 18.728 43.1405 18.1292 42.9692 17.6781L40.0062 10.2825H38.3968L42.9459 21.2008L40.8461 26.4269H42.386L48.7319 10.2825H47.1921L44.4157 17.6548Z" fill="#641432"/>
+    <path fillRule="evenodd" clipRule="evenodd" d="M63.1106 10.6771C62.364 10.1949 61.462 9.95386 60.4046 9.95386C59.4247 9.95386 58.5382 10.2066 57.7449 10.7121C56.9517 11.2176 56.3255 11.9174 55.8668 12.8118C55.4081 13.7061 55.1785 14.7132 55.1785 15.833C55.1785 17.0929 55.4002 18.1738 55.8434 19.0759C56.2867 19.9781 56.9088 20.6622 57.7099 21.1288C58.5107 21.5954 59.4401 21.8287 60.498 21.8287C61.4466 21.8287 62.2669 21.6654 62.959 21.3388C63.6514 21.0122 64.1917 20.5689 64.5804 20.0093C64.9696 19.4492 65.2183 18.8115 65.327 18.0961H63.8805C63.7405 18.936 63.3714 19.5698 62.7723 19.9977C62.1736 20.4251 61.4233 20.6389 60.5213 20.6389C59.7589 20.6389 59.0864 20.4639 58.5032 20.1143C57.9199 19.7644 57.4649 19.247 57.1383 18.5627C56.8117 17.8783 56.6405 17.0618 56.625 16.113H65.397V15.7864C65.397 14.6199 65.2029 13.5972 64.8138 12.7185C64.425 11.8397 63.8572 11.1592 63.1106 10.6771ZM56.695 14.9932C56.7884 13.8733 57.1696 12.9517 57.8382 12.2285C58.5069 11.5053 59.3622 11.1437 60.4046 11.1437C61.4466 11.1437 62.3173 11.4936 62.9239 12.1935C63.5306 12.8934 63.8418 13.8267 63.8572 14.9932H56.695Z" fill="#641432"/>
+    <path d="M72.0414 18.448C72.1114 18.277 72.1777 18.0981 72.2397 17.9115L75.0161 10.2825H76.556L72.1697 21.5041H70.6066L66.2675 10.2825H67.8773L70.6532 17.9115C70.7157 18.067 70.7778 18.2264 70.8399 18.3897C70.9024 18.553 70.9645 18.7047 71.0265 18.8446C71.089 19.0468 71.1549 19.2413 71.2249 19.4279C71.2948 19.6146 71.3611 19.7935 71.4232 19.9647C71.4857 19.8089 71.5515 19.6496 71.6215 19.4862C71.6915 19.3229 71.7577 19.1479 71.8198 18.9613C71.8977 18.7902 71.9714 18.6191 72.0414 18.448Z" fill="#641432"/>
+    <path fillRule="evenodd" clipRule="evenodd" d="M85.2609 10.6771C84.5143 10.1949 83.6123 9.95386 82.5545 9.95386C81.5746 9.95386 80.688 10.2066 79.8948 10.7121C79.1015 11.2176 78.4758 11.9174 78.0166 12.8118C77.5579 13.7061 77.3284 14.7132 77.3284 15.833C77.3284 17.0929 77.55 18.1738 77.9933 19.0759C78.4366 19.9781 79.059 20.6622 79.8598 21.1288C80.6609 21.5954 81.59 21.8287 82.6478 21.8287C83.5965 21.8287 84.4168 21.6654 85.1092 21.3388C85.8012 21.0122 86.3416 20.5689 86.7307 20.0093C87.1194 19.4492 87.3681 18.8115 87.4773 18.0961H86.0308C85.8908 18.936 85.5213 19.5698 84.9226 19.9977C84.3235 20.4251 83.5731 20.6389 82.6711 20.6389C81.9091 20.6389 81.2363 20.4639 80.653 20.1143C80.0698 19.7644 79.6148 19.247 79.2882 18.5627C78.9615 17.8783 78.7907 17.0618 78.7749 16.113H87.5473V15.7864C87.5473 14.6199 87.3527 13.5972 86.964 12.7185C86.5749 11.8397 86.0075 11.1592 85.2609 10.6771ZM78.8449 14.9932C78.9382 13.8733 79.3194 12.9517 79.9881 12.2285C80.6568 11.5053 81.5125 11.1437 82.5545 11.1437C83.5965 11.1437 84.4676 11.4936 85.0742 12.1935C85.6808 12.8934 85.9916 13.8267 86.0075 14.9932H78.8449Z" fill="#641432"/>
+    <path d="M90.0909 5.17236H91.5374V21.5033H90.0909V5.17236Z" fill="#641432"/>
+  </svg>
+);
 
-export default function HomePage() {
-  const { student, loading, error } = useStudent();
+export default function EntryPortal() {
+  const router = useRouter();
 
-  if (loading) {
-    return (
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto space-y-6">
-          <Skeleton height="3rem" />
-          <Skeleton height="6rem" count={3} />
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="container mx-auto px-4 py-12">
-        <Card variant="elevated" className="max-w-2xl mx-auto">
-          <CardBody>
-            <div className="text-center py-8">
-              <div className="text-error text-5xl mb-4">⚠️</div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                Failed to Load Student Profile
-              </h2>
-              <p className="text-gray-600 mb-6">{error}</p>
-              <p className="text-sm text-gray-500">
-                Make sure the backend is running at{' '}
-                <code className="bg-gray-100 px-2 py-1 rounded">
-                  http://localhost:8000
-                </code>
-              </p>
-            </div>
-          </CardBody>
-        </Card>
-      </div>
-    );
-  }
+  const handleRoleSelection = (role: 'student' | 'coach' | 'admin') => {
+    router.push(`/auth/login?role=${role}`);
+  };
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-6xl mx-auto space-y-8">
-        {/* Header */}
-        <div className="text-center">
-          <h1 className="text-5xl font-bold text-ivy-green mb-4">
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-pink-50 to-purple-50 flex items-center justify-center p-4">
+      <div className="max-w-5xl w-full">
+        {/* Logo & Title */}
+        <div className="text-center mb-16">
+          <div className="flex justify-center mb-6">
+            <IvylevelFullLogo />
+          </div>
+          <h1 className="text-5xl font-bold text-gray-900 mb-4">
             Welcome to IvyLevel
           </h1>
           <p className="text-xl text-gray-600">
-            Multi-Agent College Admissions Coaching Platform
+            Your Personalized College Preparation Platform
           </p>
-          <div className="mt-6 flex items-center justify-center gap-4">
-            <Badge variant="ivy" size="lg">
-              v{process.env.NEXT_PUBLIC_VERSION}
-            </Badge>
-            <Badge variant="success" dot>
-              Backend Connected
-            </Badge>
+          <p className="text-sm text-gray-500 mt-2">v1.1.0 • Multi-Agent AI Coaching</p>
+        </div>
+
+        {/* Role Selection Cards */}
+        <div className="grid md:grid-cols-3 gap-8 mb-12">
+          {/* Student Card */}
+          <div
+            onClick={() => handleRoleSelection('student')}
+            className="group bg-white rounded-2xl shadow-lg p-8 cursor-pointer transform transition-all hover:scale-105 hover:shadow-2xl border-2 border-transparent hover:border-orange-500"
+          >
+            <div className="flex flex-col items-center text-center">
+              <div className="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-orange-200 transition">
+                <GraduationCap className="w-12 h-12 text-orange-600" />
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-3">I'm a Student</h2>
+              <p className="text-gray-600 mb-6 text-sm">
+                Access your personalized college prep dashboard with AI-powered coaching
+              </p>
+              <div className="flex items-center text-orange-600 font-semibold group-hover:gap-3 transition-all">
+                Enter as Student <ArrowRight className="w-5 h-5 ml-2" />
+              </div>
+            </div>
+          </div>
+
+          {/* Coach Card */}
+          <div
+            onClick={() => handleRoleSelection('coach')}
+            className="group bg-white rounded-2xl shadow-lg p-8 cursor-pointer transform transition-all hover:scale-105 hover:shadow-2xl border-2 border-transparent hover:border-purple-500"
+          >
+            <div className="flex flex-col items-center text-center">
+              <div className="w-24 h-24 bg-purple-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-purple-200 transition">
+                <Users className="w-12 h-12 text-purple-600" />
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-3">I'm a Coach</h2>
+              <p className="text-gray-600 mb-6 text-sm">
+                Access your coaching dashboard and student management tools
+              </p>
+              <div className="flex items-center text-purple-600 font-semibold group-hover:gap-3 transition-all">
+                Enter as Coach <ArrowRight className="w-5 h-5 ml-2" />
+              </div>
+            </div>
+          </div>
+
+          {/* Admin Card */}
+          <div
+            onClick={() => handleRoleSelection('admin')}
+            className="group bg-white rounded-2xl shadow-lg p-8 cursor-pointer transform transition-all hover:scale-105 hover:shadow-2xl border-2 border-transparent hover:border-red-500"
+          >
+            <div className="flex flex-col items-center text-center">
+              <div className="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-red-200 transition">
+                <Shield className="w-12 h-12 text-red-600" />
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-3">Admin Access</h2>
+              <p className="text-gray-600 mb-6 text-sm">
+                Manage platform settings, users, and analytics
+              </p>
+              <div className="flex items-center text-red-600 font-semibold group-hover:gap-3 transition-all">
+                Admin Portal <ArrowRight className="w-5 h-5 ml-2" />
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Student Profile Card */}
-        {student && (
-          <Card variant="elevated">
-            <CardHeader
-              title={`Hello, ${student.firstName || student.name}!`}
-              subtitle={`${student.school} • Class of ${student.graduationYear}`}
-              action={
-                <Avatar
-                  initials={student.firstName?.[0] + student.lastName?.[0]}
-                  size="lg"
-                  status="online"
-                />
-              }
-            />
-            <CardBody>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {/* IvyScore */}
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-ivy-green mb-2">
-                    {student.ivyScore?.current?.toFixed(1) || 'N/A'}
-                  </div>
-                  <div className="text-sm text-gray-600">IvyScore</div>
-                  <Badge variant="info" size="sm" className="mt-2">
-                    Updated Today
-                  </Badge>
-                </div>
-
-                {/* GPA */}
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-academic-gold mb-2">
-                    {student.profile?.gpa?.toFixed(2) || 'N/A'}
-                  </div>
-                  <div className="text-sm text-gray-600">GPA</div>
-                </div>
-
-                {/* Grade */}
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-gray-900 mb-2">
-                    {student.grade ? `${student.grade}th` : 'N/A'}
-                  </div>
-                  <div className="text-sm text-gray-600">Grade</div>
-                </div>
-              </div>
-            </CardBody>
-          </Card>
-        )}
-
-        {/* Agent Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Assessment Agent */}
-          <Link href="/assessment">
-            <Card variant="interactive">
-              <CardBody>
-                <div className="flex items-start gap-4">
-                  <Badge agentType="assessment" size="lg">AS</Badge>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg mb-2">
-                      Assessment Agent
-                    </h3>
-                    <p className="text-sm text-gray-600 mb-4">
-                      Analyze your profile and identify gaps
-                    </p>
-                    <Button size="sm" variant="primary" fullWidth>
-                      Start Assessment →
-                    </Button>
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          </Link>
-
-          {/* GamePlan Agent */}
-          <Link href="/gameplan">
-            <Card variant="interactive">
-              <CardBody>
-                <div className="flex items-start gap-4">
-                  <Badge agentType="gameplan" size="lg">GP</Badge>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg mb-2">
-                      GamePlan Agent
-                    </h3>
-                    <p className="text-sm text-gray-600 mb-4">
-                      Build your strategic roadmap
-                    </p>
-                    <Button size="sm" variant="primary" fullWidth>
-                      View Roadmap →
-                    </Button>
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          </Link>
-
-          {/* Execution Agent */}
-          <Link href="/execution">
-            <Card variant="interactive">
-              <CardBody>
-                <div className="flex items-start gap-4">
-                  <Badge agentType="execution" size="lg">EX</Badge>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg mb-2">
-                      Execution Agent
-                    </h3>
-                    <p className="text-sm text-gray-600 mb-4">
-                      Manage your 168-hour weekly schedule
-                    </p>
-                    <Button size="sm" variant="primary" fullWidth>
-                      Open Schedule →
-                    </Button>
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          </Link>
-
-          {/* Awards Specialist */}
-          <Card variant="interactive">
-            <CardBody>
-              <div className="flex items-start gap-4">
-                <Badge agentType="awards" size="lg">AW</Badge>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-lg mb-2">
-                    Awards Specialist
-                  </h3>
-                  <p className="text-sm text-gray-600 mb-4">
-                    Find award opportunities
-                  </p>
-                  <Button size="sm" variant="outline" fullWidth disabled>
-                    Coming Soon
-                  </Button>
-                </div>
-              </div>
-            </CardBody>
-          </Card>
-
-          {/* ECs Specialist */}
-          <Card variant="interactive">
-            <CardBody>
-              <div className="flex items-start gap-4">
-                <Badge agentType="ecs" size="lg">EC</Badge>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-lg mb-2">
-                    ECs Specialist
-                  </h3>
-                  <p className="text-sm text-gray-600 mb-4">
-                    Optimize extracurricular activities
-                  </p>
-                  <Button size="sm" variant="outline" fullWidth disabled>
-                    Coming Soon
-                  </Button>
-                </div>
-              </div>
-            </CardBody>
-          </Card>
-
-          {/* Programs Specialist */}
-          <Card variant="interactive">
-            <CardBody>
-              <div className="flex items-start gap-4">
-                <Badge agentType="programs" size="lg">PR</Badge>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-lg mb-2">
-                    Programs Specialist
-                  </h3>
-                  <p className="text-sm text-gray-600 mb-4">
-                    Discover summer programs
-                  </p>
-                  <Button size="sm" variant="outline" fullWidth disabled>
-                    Coming Soon
-                  </Button>
-                </div>
-              </div>
-            </CardBody>
-          </Card>
+        {/* Platform Stats */}
+        <div className="bg-white/80 backdrop-blur rounded-xl shadow-lg p-6 mb-8">
+          <div className="grid grid-cols-4 gap-6 text-center">
+            <div>
+              <div className="text-3xl font-bold text-orange-600">7</div>
+              <div className="text-sm text-gray-600 mt-1">AI Agents</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-purple-600">47</div>
+              <div className="text-sm text-gray-600 mt-1">Intelligence Types</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-blue-600">93</div>
+              <div className="text-sm text-gray-600 mt-1">Week Roadmap</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-green-600">92%</div>
+              <div className="text-sm text-gray-600 mt-1">Success Rate</div>
+            </div>
+          </div>
         </div>
 
-        {/* Advanced Features */}
-        <Card variant="elevated" className="border-2 border-ivy-green">
-          <CardHeader
-            title="Advanced Features"
-            subtitle="Multi-agent orchestration and collaboration"
-            action={<Badge variant="ivy">BETA</Badge>}
-          />
-          <CardBody>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Link href="/orchestration">
-                <div className="p-4 border border-border-light rounded-lg hover:shadow-md transition-shadow cursor-pointer">
-                  <div className="flex items-start gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-r from-ivy-green to-blue-600 flex items-center justify-center text-white font-bold">
-                      🤝
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900">Multi-Agent Orchestration</h4>
-                      <p className="text-xs text-gray-600">See AI agents collaborate in real-time</p>
-                    </div>
-                  </div>
-                  <ul className="text-xs text-gray-600 space-y-1 mb-3">
-                    <li>• Multi-agent conversations</li>
-                    <li>• Agent handoff system</li>
-                    <li>• Specialist team integration</li>
-                    <li>• Intelligence execution viewer</li>
-                  </ul>
-                  <Button variant="primary" size="sm" fullWidth>
-                    Explore Orchestration →
-                  </Button>
-                </div>
-              </Link>
-
-              <div className="p-4 border border-border-light rounded-lg bg-gray-50">
-                <div className="flex items-start gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-white font-bold">
-                    📊
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Analytics Dashboard</h4>
-                    <p className="text-xs text-gray-600">Track progress with detailed insights</p>
-                  </div>
-                </div>
-                <ul className="text-xs text-gray-600 space-y-1 mb-3">
-                  <li>• IvyScore trends</li>
-                  <li>• Activity heatmaps</li>
-                  <li>• Goal completion rates</li>
-                  <li>• Competitive benchmarking</li>
-                </ul>
-                <Button variant="outline" size="sm" fullWidth disabled>
-                  Coming in Phase 6
-                </Button>
-              </div>
-            </div>
-          </CardBody>
-        </Card>
-
-        {/* Design System Demo */}
-        <Card>
-          <CardHeader title="Design System Demo" subtitle="Testing primitive components" />
-          <CardBody>
-            <div className="space-y-6">
-              {/* Buttons */}
-              <div>
-                <h4 className="font-semibold mb-3">Buttons</h4>
-                <div className="flex flex-wrap gap-3">
-                  <Button variant="primary">Primary</Button>
-                  <Button variant="secondary">Secondary</Button>
-                  <Button variant="outline">Outline</Button>
-                  <Button variant="ghost">Ghost</Button>
-                  <Button variant="danger">Danger</Button>
-                  <Button variant="primary" loading>
-                    Loading
-                  </Button>
-                </div>
-              </div>
-
-              {/* Badges */}
-              <div>
-                <h4 className="font-semibold mb-3">Badges</h4>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="default">Default</Badge>
-                  <Badge variant="success" dot>Success</Badge>
-                  <Badge variant="warning" dot>Warning</Badge>
-                  <Badge variant="error" dot>Error</Badge>
-                  <Badge variant="info">Info</Badge>
-                  <Badge variant="ivy">IvyLevel</Badge>
-                </div>
-              </div>
-
-              {/* Loading States */}
-              <div>
-                <h4 className="font-semibold mb-3">Loading States</h4>
-                <div className="flex flex-wrap gap-8 items-center">
-                  <Loading variant="spinner" size="sm" />
-                  <Loading variant="dots" size="md" />
-                  <Loading variant="pulse" size="lg" />
-                </div>
-              </div>
-            </div>
-          </CardBody>
-        </Card>
-
-        {/* System Status */}
-        <Card variant="flat">
-          <CardBody>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-              <div>
-                <Badge variant="success" dot className="mb-2">
-                  Backend API
-                </Badge>
-                <p className="text-xs text-gray-500">
-                  {process.env.NEXT_PUBLIC_API_URL}
-                </p>
-              </div>
-              <div>
-                <Badge variant="success" dot className="mb-2">
-                  Trace Logging
-                </Badge>
-                <p className="text-xs text-gray-500">Enabled</p>
-              </div>
-              <div>
-                <Badge variant="success" dot className="mb-2">
-                  Student Context
-                </Badge>
-                <p className="text-xs text-gray-500">Loaded</p>
-              </div>
-              <div>
-                <Badge variant="success" dot className="mb-2">
-                  Design System
-                </Badge>
-                <p className="text-xs text-gray-500">Active</p>
-              </div>
-            </div>
-          </CardBody>
-        </Card>
+        {/* Footer */}
+        <div className="text-center">
+          <p className="text-sm text-gray-500 mb-2">
+            Need help? <a href="mailto:support@ivylevel.com" className="text-orange-600 hover:underline">Contact Support</a>
+          </p>
+          <p className="text-xs text-gray-400">
+            © 2025 IvyLevel • Powered by Advanced Multi-Agent AI
+          </p>
+        </div>
       </div>
     </div>
   );

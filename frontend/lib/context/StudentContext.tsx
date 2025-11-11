@@ -168,12 +168,20 @@ export const StudentProvider: React.FC<StudentProviderProps> = ({
  * useStudent Hook
  *
  * Access student context from any component
+ * Returns null state when not authenticated (e.g., during logout)
  */
 export const useStudent = (): StudentContextState => {
   const context = useContext(StudentContext);
 
+  // Return safe defaults when StudentProvider is not mounted (e.g., during logout)
   if (context === undefined) {
-    throw new Error('useStudent must be used within a StudentProvider');
+    return {
+      student: null,
+      loading: false,
+      error: null,
+      refreshStudent: async () => {},
+      updateProfile: async () => {},
+    };
   }
 
   return context;

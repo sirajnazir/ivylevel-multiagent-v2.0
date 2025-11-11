@@ -10,7 +10,7 @@ app = FastAPI(title="IvyLevel v1.0", version="1.0.0")
 # CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["http://localhost:3000", "http://localhost:3001"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -34,7 +34,9 @@ from api.routers import (
     programs,
     scholarships,
     orchestration,
-    auth
+    auth,
+    intelligence_trace,
+    traces  # NEW: Deep trace endpoints
 )
 
 app.include_router(assessment.router)
@@ -47,6 +49,8 @@ app.include_router(programs.router)
 app.include_router(scholarships.router)
 app.include_router(orchestration.router)
 app.include_router(auth.router)
+app.include_router(traces.router)  # NEW: Deep trace endpoints
+app.include_router(intelligence_trace.router)
 
 
 # WebSocket endpoint for real-time updates

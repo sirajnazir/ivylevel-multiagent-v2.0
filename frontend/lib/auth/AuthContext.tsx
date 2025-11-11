@@ -26,6 +26,7 @@ export interface User {
   first_name: string;
   last_name: string;
   role: 'student' | 'coach' | 'admin';
+  student_id?: string;  // NEW: Student ID from students table (for student role)
   is_active: boolean;
   is_verified: boolean;
   mfa_enabled: boolean;
@@ -207,7 +208,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.detail || 'Login failed');
+        // Handle Pydantic validation errors (422)
+        if (Array.isArray(error.detail)) {
+          const messages = error.detail.map((e: any) => e.msg).join(', ');
+          throw new Error(messages || 'Validation failed');
+        }
+        // Handle string error messages
+        throw new Error(typeof error.detail === 'string' ? error.detail : 'Login failed');
       }
 
       const data = await response.json();

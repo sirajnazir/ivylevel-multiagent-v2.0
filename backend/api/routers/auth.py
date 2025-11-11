@@ -371,19 +371,36 @@ async def refresh_token(request: RefreshRequest):
 
 
 @router.get("/me")
-async def get_current_user_info(current_user: User = Depends(get_current_user)):
+async def get_current_user_info(
+    current_user: User = Depends(get_current_user),
+    db_session = Depends(get_db_session)
+):
     """
     Get current user information
 
-    Returns the authenticated user's profile.
+    Returns the authenticated user's profile, including student_id if they're a student.
     """
+    # Look up student_id from students table based on email
+    student_id = None
+    if current_user.role == "student":
+        from sqlalchemy import text
+        result = db_session.execute(
+            text("SELECT student_id FROM students WHERE email = :email"),
+            {"email": current_user.email}
+        ).first()
+        if result:
+            student_id = result[0]
+
     return {
-        "id": str(current_user.id),
+        "id": current_user.id,  # Return as integer (matches database)
         "email": current_user.email,
         "first_name": current_user.first_name,
         "last_name": current_user.last_name,
         "role": current_user.role,
+        "student_id": student_id,  # NEW: Include student_id for students
         "mfa_enabled": current_user.mfa_enabled,
+        "is_active": current_user.is_active,
+        "is_verified": current_user.is_verified,
         "created_at": current_user.created_at.isoformat() if current_user.created_at else None,
         "last_login_at": current_user.last_login_at.isoformat() if current_user.last_login_at else None
     }
