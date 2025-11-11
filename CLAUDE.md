@@ -992,3 +992,111 @@ cur.execute("INSERT INTO conversation_state ...")
 - `TYPE-081` - Assessment Summary (summarize collected facts)
 
 ---
+
+## Documentation Organization Rules
+
+### CRITICAL: Keep Project Root Clean
+
+**MANDATORY:** All documentation files MUST be organized into subdirectories.
+
+### Required Directory Structure
+
+```
+/
+├── docs/
+│   ├── specifications/          # Master specs only (IVYLEVEL_VX.Y_SPECIFICATION.md)
+│   ├── implementation-complete/ # Implementation summaries (IVYLEVEL_VX.Y_IMPLEMENTATION_COMPLETE.md)
+│   ├── bug-reports/            # All BUG_REPORT_*.md files
+│   ├── validation-reports/     # *_COMPLETE.md, SYSTEM_READY*.md, E2E_TEST_RESULTS.md
+│   ├── guides/                 # TESTING_GUIDE.md, DEPLOYMENT_GUIDE.md, etc.
+│   └── architecture/           # Architecture diagrams, system design docs
+├── CLAUDE.md                    # Development rules (this file)
+├── README.md                    # Project overview
+├── START_HERE.md                # New session orientation
+└── IMPLEMENTATION_TRACKER.md    # Current work tracking
+```
+
+### File Naming Conventions
+
+**Master Specifications:**
+- `docs/specifications/IVYLEVEL_V1.2_SPECIFICATION.md`
+- Format: `IVYLEVEL_V{major}.{minor}_SPECIFICATION.md`
+- Time-stamped with "Last Updated: YYYY-MM-DD"
+- Comprehensive, includes all features implemented
+
+**Implementation Complete Reports:**
+- `docs/implementation-complete/IVYLEVEL_V1.2_IMPLEMENTATION_COMPLETE.md`
+- Format: `IVYLEVEL_V{major}.{minor}_IMPLEMENTATION_COMPLETE.md`
+- Created AFTER each major version milestone
+- Summary of what was built, tested, deployed
+
+**Bug Reports:**
+- `docs/bug-reports/BUG_REPORT_{number}_{issue_name}.md`
+- Numbered sequentially
+- Include root cause, impact, proposed fix
+
+**Validation Reports:**
+- `docs/validation-reports/{FEATURE}_COMPLETE.md`
+- `docs/validation-reports/SYSTEM_READY_V{version}.md`
+- Evidence that feature/system works as expected
+
+**Guides:**
+- `docs/guides/TESTING_GUIDE.md`
+- `docs/guides/DEPLOYMENT_GUIDE.md`
+- `docs/guides/{FEATURE}_INTEGRATION_GUIDE.md`
+
+### Mandatory Actions on Every Implementation
+
+**After completing ANY new feature:**
+
+1. ✅ Update master spec: `docs/specifications/IVYLEVEL_V{current}_SPECIFICATION.md`
+2. ✅ Move temporary docs to proper subdirectories
+3. ✅ Update `IMPLEMENTATION_TRACKER.md` (mark items done)
+4. ✅ Keep project root clean (only 4 files: CLAUDE.md, README.md, START_HERE.md, IMPLEMENTATION_TRACKER.md)
+
+**After completing a MAJOR milestone (e.g., v1.2 → v1.3):**
+
+1. ✅ Create new spec: `docs/specifications/IVYLEVEL_V1.3_SPECIFICATION.md`
+2. ✅ Create completion report: `docs/implementation-complete/IVYLEVEL_V1.3_IMPLEMENTATION_COMPLETE.md`
+3. ✅ Archive old versions (keep for reference)
+4. ✅ Git commit with version tag
+
+### What Belongs in Project Root
+
+**ONLY these files allowed in root:**
+
+1. `CLAUDE.md` - Development rules (this file)
+2. `README.md` - Project overview and quick start
+3. `START_HERE.md` - New session orientation
+4. `IMPLEMENTATION_TRACKER.md` - Current work tracking
+
+**Everything else** → `docs/` subdirectories
+
+### Cleanup Command
+
+Run this after every implementation session:
+
+```bash
+# Move misplaced docs
+find . -maxdepth 1 -name "BUG_REPORT_*.md" -exec mv {} docs/bug-reports/ \;
+find . -maxdepth 1 -name "*_COMPLETE.md" -exec mv {} docs/validation-reports/ \;
+find . -maxdepth 1 -name "*_GUIDE.md" -exec mv {} docs/guides/ \;
+
+# Verify clean root
+ls -1 *.md | grep -v -E "(CLAUDE|README|START_HERE|IMPLEMENTATION_TRACKER)" && echo "⚠️ Clean up needed" || echo "✅ Project root clean"
+```
+
+### Version Management
+
+**Current version tracked in:**
+- `docs/specifications/IVYLEVEL_V{current}_SPECIFICATION.md` (comprehensive)
+- `docs/implementation-complete/IVYLEVEL_V{current}_IMPLEMENTATION_COMPLETE.md` (summary)
+
+**When to increment version:**
+- **Major (X.0):** New agent, major architecture change
+- **Minor (X.Y):** New feature, significant enhancement
+- **Patch (X.Y.Z):** Bug fixes (optional, can use minor)
+
+**Current version:** v1.2.0 (Perfect Assessment Agent with State Management)
+
+---
