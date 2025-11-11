@@ -16,17 +16,20 @@ This implementation fixes ALL 6 critical issues identified in BUG_REPORT_001.
 import json
 import re
 import logging
-import os
 from datetime import datetime
 from typing import Dict, Any, List, Optional, Tuple
-from anthropic import Anthropic
+from utils.claude_client import get_claude_client
+from agents.intelligence_integration import get_intelligence_integration
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# Initialize Anthropic client
-client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+# Initialize Claude client (universal wrapper with message validation)
+claude_client = get_claude_client()
+
+# Initialize intelligence integration
+intelligence_integration = get_intelligence_integration()
 
 
 class DebugTracer:
@@ -472,17 +475,17 @@ Respond with ONLY JSON array - no other text:
 
 Extract now:"""
 
-            response = client.messages.create(
+            response = claude_client.chat(
                 model="claude-sonnet-4-20250514",
                 max_tokens=2000,
                 messages=[{'role': 'user', 'content': prompt}]
             )
 
-            self.tracer.log('LLM', f'Response received: {len(response.content[0].text)} chars')
+            self.tracer.log('LLM', f'Response received: {len(response.text)} chars')
 
             # Parse JSON response
             self.tracer.log('LLM', 'Parsing JSON fact extraction')
-            response_text = response.content[0].text.strip()
+            response_text = response.text.strip()
 
             # Remove markdown code blocks if present
             response_text = re.sub(r'```json\n?', '', response_text)
@@ -536,20 +539,21 @@ Extract now:"""
 
         self.tracer.log('QUESTION', f'Context: Phase {self.state["current_phase"]} ({phase_name}), Layer {self.state["current_layer"]} ({layer_name})')
 
-        # Build conversation history for LLM
+        # Build system prompt and conversation history for LLM
         self.tracer.log('LLM', f'Building message history: {len(self.state["conversation_history"])} messages')
-        messages = self._build_message_history()
+        system_prompt, messages = self._build_message_history()
 
-        self.tracer.log('LLM', f'Calling Claude API with {len(messages)} messages')
+        self.tracer.log('LLM', f'Calling Claude API with system prompt + {len(messages)} messages')
 
         try:
-            response = client.messages.create(
+            response = claude_client.chat(
                 model="claude-sonnet-4-20250514",
                 max_tokens=1000,
-                messages=messages
+                system=system_prompt,  # ✅ System prompt as top-level parameter
+                messages=messages      # ✅ Only user/assistant messages
             )
 
-            response_text = response.content[0].text
+            response_text = response.text
             self.tracer.log('LLM', f'Response received: {len(response_text)} chars')
 
             # Track question if it's a question
@@ -567,13 +571,18 @@ Extract now:"""
             self.tracer.log('LLM', f'Error: {e}')
             return "I'm having trouble generating a response. Can you tell me more about yourself?"
 
-    def _build_message_history(self) -> List[Dict]:
-        """Build complete conversation history for LLM context"""
+    def _build_message_history(self) -> Tuple[str, List[Dict]]:
+        """Build system prompt and conversation history for LLM context
+
+        Returns:
+            (system_prompt, messages) - Separated for correct Anthropic API format
+        """
 
         phase_name = self.phase_manager.get_phase_name(self.state['current_phase'])
         layer_name = self.phase_manager.get_layer_name(self.state['current_layer'])
 
-        system_prompt = f"""You are Coach Jenny, an experienced college admissions coach conducting an assessment.
+        # Base system prompt (generic)
+        base_prompt = f"""You are Coach Jenny, an experienced college admissions coach conducting an assessment.
 
 CURRENT ASSESSMENT STATE:
 - Phase: {self.state['current_phase']}/4 ({phase_name})
@@ -600,16 +609,23 @@ STYLE GUIDELINES:
 
 Generate your response now:"""
 
-        messages = [{'role': 'system', 'content': system_prompt}]
+        # Enhance with real intelligence
+        system_prompt = intelligence_integration.enhance_system_prompt(
+            base_prompt=base_prompt,
+            phase=self.state['current_phase'],
+            layer=self.state['current_layer'],
+            facts_collected=self.state['facts_collected']
+        )
 
-        # Add ALL conversation history
+        # Build messages WITHOUT system role (only user/assistant)
+        messages = []
         for msg in self.state['conversation_history']:
             messages.append({
                 'role': msg['role'],
                 'content': msg['content']
             })
 
-        return messages
+        return system_prompt, messages
 
 
 def get_or_create_agent(student_id: str, db_conn) -> AssessmentAgent:
