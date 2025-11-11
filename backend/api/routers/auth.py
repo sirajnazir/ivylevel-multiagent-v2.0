@@ -287,6 +287,49 @@ async def login(
                 detail="Account is disabled"
             )
 
+        # HARD REQUIREMENT: Reset new-huda account data on every login
+        # This ensures clean slate for testing assessment progression
+        if request.email == "new-huda@ivylevel.com" or user.email == "new-huda@ivylevel.com":
+            logger.info(f"[AUTO-RESET] Resetting all data for new-huda account")
+            try:
+                # Import here to avoid circular dependency
+                import psycopg2
+                import os
+
+                DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/ivylevel")
+                db_conn = psycopg2.connect(DATABASE_URL)
+                cur = db_conn.cursor()
+
+                # Get student_id for new-huda
+                student_id = "new-huda"
+
+                # Delete assessment state
+                cur.execute("DELETE FROM conversation_state WHERE student_id = %s", (student_id,))
+                deleted_state = cur.rowcount
+
+                # Delete question history
+                cur.execute("DELETE FROM question_history WHERE student_id = %s", (student_id,))
+                deleted_questions = cur.rowcount
+
+                # Delete debug traces
+                cur.execute("DELETE FROM assessment_debug_traces WHERE student_id = %s", (student_id,))
+                deleted_traces = cur.rowcount
+
+                # Delete vital facts
+                cur.execute("DELETE FROM vital_facts WHERE student_id = %s", (student_id,))
+                deleted_facts = cur.rowcount
+
+                db_conn.commit()
+                cur.close()
+                db_conn.close()
+
+                logger.info(f"[AUTO-RESET] Deleted: {deleted_state} states, {deleted_questions} questions, {deleted_traces} traces, {deleted_facts} facts")
+                logger.info(f"[AUTO-RESET] new-huda account reset complete - clean slate ready")
+
+            except Exception as reset_error:
+                logger.error(f"[AUTO-RESET] Failed to reset new-huda data: {reset_error}", exc_info=True)
+                # Continue with login even if reset fails
+
         # Check MFA
         if user.mfa_enabled:
             # Return temporary token for MFA verification
