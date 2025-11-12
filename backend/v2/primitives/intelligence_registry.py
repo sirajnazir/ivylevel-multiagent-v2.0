@@ -111,7 +111,7 @@ class IntelligenceRegistry:
             SELECT *
             FROM intelligence_type_registry
             WHERE type_id = $1
-            AND status = 'active'
+            AND active = true
         """
 
         row = await execute_one(query, type_id)
@@ -152,7 +152,7 @@ class IntelligenceRegistry:
             SELECT type_id
             FROM intelligence_type_registry
             WHERE category = $1
-            AND status = 'active'
+            AND active = true
             ORDER BY type_id
         """
 
@@ -191,7 +191,7 @@ class IntelligenceRegistry:
             SELECT type_id
             FROM intelligence_type_registry
             WHERE domain = $1
-            AND status = 'active'
+            AND active = true
             ORDER BY type_id
         """
 
@@ -224,7 +224,7 @@ class IntelligenceRegistry:
         query = """
             SELECT type_id
             FROM intelligence_type_registry
-            WHERE status = 'active'
+            WHERE active = true
             ORDER BY category, domain, type_id
         """
 
@@ -341,7 +341,7 @@ class IntelligenceRegistry:
         query = """
             SELECT COUNT(*) as count
             FROM intelligence_type_registry
-            WHERE status = 'active'
+            WHERE active = true
         """
 
         row = await execute_one(query)
