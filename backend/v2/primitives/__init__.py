@@ -11,6 +11,8 @@ These are the 5 primitives that form the foundation of v2.0:
 
 from .base_agent import BaseAgent
 from .fact_store import FactStore
+from .intelligence_registry import IntelligenceRegistry
+from .intelligence_type import IntelligenceType
 from .types import (
     AgentQuery,
     AgentResponse,
@@ -23,6 +25,8 @@ from .types import (
 __all__ = [
     'BaseAgent',
     'FactStore',
+    'IntelligenceRegistry',
+    'IntelligenceType',
     'AgentQuery',
     'AgentResponse',
     'FactCategory',
