@@ -63,12 +63,12 @@ class AssessmentAgentV2(BaseAgent):
     # =========================================================================
 
     ASSESSMENT_INTELLIGENCE_IDS = [
-        'TYPE-080',  # Diagnostic Profile Assessment
-        'TYPE-081',  # Identity Fusion Synthesis
-        'TYPE-082',  # Gap Analysis Matrix
-        'TYPE-083',  # Archetype Classification
-        'TYPE-084',  # Reality Calibration
-        'TYPE-085',  # Narrative Coherence Audit
+        'TYPE-080',  # Diagnostic Profile Assessment (90% fidelity)
+        'TYPE-081',  # IvyScore Calculation (92% fidelity) - CROWN JEWEL
+        'TYPE-082',  # Gap Analysis Matrix (88% fidelity)
+        'TYPE-083',  # Archetype Classification (87% fidelity)
+        'TYPE-084',  # Reality Calibration Protocol (86% fidelity)
+        'TYPE-085',  # Narrative Coherence Audit (85% fidelity)
     ]
 
     # =========================================================================
