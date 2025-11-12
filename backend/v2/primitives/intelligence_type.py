@@ -302,16 +302,25 @@ class IntelligenceType:
         Returns:
             IntelligenceType instance
         """
-        # Parse framework
+        import json
+
+        # Parse framework - JSONB comes as string from asyncpg, need to parse
+        framework_data = row.get('framework_data')
+        if isinstance(framework_data, str):
+            framework_data = json.loads(framework_data)
+
         framework = Framework(
             framework_id=row['framework_id'],
             name=row['framework_name'],
             description=row.get('framework_description', ''),
-            data=row.get('framework_data', {})
+            data=framework_data or {}
         )
 
-        # Parse tactics (from JSONB)
+        # Parse tactics (from JSONB) - asyncpg returns JSONB as strings
         tactics_data = row.get('tactics', [])
+        if isinstance(tactics_data, str):
+            tactics_data = json.loads(tactics_data)
+
         tactics = [
             Tactic(
                 name=t.get('name', ''),
@@ -319,11 +328,14 @@ class IntelligenceType:
                 expected_outcome=t.get('expected_outcome', ''),
                 process=t.get('process', [])
             )
-            for t in tactics_data
+            for t in (tactics_data or [])
         ]
 
-        # Parse techniques (from JSONB)
+        # Parse techniques (from JSONB) - asyncpg returns JSONB as strings
         techniques_data = row.get('techniques', [])
+        if isinstance(techniques_data, str):
+            techniques_data = json.loads(techniques_data)
+
         techniques = [
             Technique(
                 name=t.get('name', ''),
@@ -331,8 +343,25 @@ class IntelligenceType:
                 process=t.get('process', ''),
                 output=t.get('output', '')
             )
-            for t in techniques_data
+            for t in (techniques_data or [])
         ]
+
+        # Parse other JSONB fields
+        metrics = row.get('metrics', {})
+        if isinstance(metrics, str):
+            metrics = json.loads(metrics)
+
+        triggers = row.get('triggers', {})
+        if isinstance(triggers, str):
+            triggers = json.loads(triggers)
+
+        provenance = row.get('provenance', {})
+        if isinstance(provenance, str):
+            provenance = json.loads(provenance)
+
+        archetype_adaptations = row.get('archetype_adaptations', {})
+        if isinstance(archetype_adaptations, str):
+            archetype_adaptations = json.loads(archetype_adaptations)
 
         return cls(
             type_id=row['type_id'],
@@ -344,10 +373,10 @@ class IntelligenceType:
             tactics=tactics,
             techniques=techniques,
             chip_ids=row.get('chip_ids', []),
-            metrics=row.get('metrics', {}),
-            triggers=row.get('triggers', {}),
-            provenance=row.get('provenance', {}),
-            archetype_adaptations=row.get('archetype_adaptations', {}),
+            metrics=metrics or {},
+            triggers=triggers or {},
+            provenance=provenance or {},
+            archetype_adaptations=archetype_adaptations or {},
             status=row.get('status', 'active')
         )
 
