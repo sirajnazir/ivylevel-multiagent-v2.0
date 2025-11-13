@@ -387,12 +387,14 @@ PYTHONPATH=$PWD:$PYTHONPATH python3 -m pytest tests/test_hybrid_intelligence.py 
 - ✅ Feature flags control v2 rollout
 - ✅ Side-by-side deployment (no migration downtime)
 
-### Rollout Plan
-1. **Week 1-2:** Deploy v2 to staging, run parallel tests
-2. **Week 3:** Deploy to production with feature flag (off)
-3. **Week 4:** Enable for 10% of new students
-4. **Week 5-8:** Gradually increase to 100%
-5. **Week 9+:** Deprecate v1.6 (maintain for 6 months)
+### Rollout Plan (Direct to Production)
+1. **Week 1:** Test v2 in production with feature flag (off by default)
+2. **Week 2:** Enable for test users in production (feature flag)
+3. **Week 3:** Enable for 10% of new students
+4. **Week 4-6:** Gradually increase to 100%
+5. **Week 7+:** Deprecate v1.6 (maintain for 6 months)
+
+**Note:** No staging environment - all testing done in production with feature flags.
 
 ---
 

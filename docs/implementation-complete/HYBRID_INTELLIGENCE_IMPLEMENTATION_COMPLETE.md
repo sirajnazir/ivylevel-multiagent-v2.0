@@ -502,15 +502,15 @@ tests/test_hybrid_intelligence.py::TestHybridIntegration::test_end_to_end_withou
 
 ## Next Steps
 
-### Immediate (Week 1-2)
-1. Deploy to staging environment
-2. Run integration tests with database
-3. Test LLM augmentation with real API calls
-4. Verify fact extraction accuracy
+### Immediate (Direct to Production)
+1. Run integration tests with production database
+2. Test LLM augmentation with real API calls
+3. Verify fact extraction accuracy
+4. Create API endpoints for hybrid agent
 
-### Short-Term (Week 3-4)
-1. Create API endpoints for hybrid agent
-2. Add feature flag for v2 rollout
+### Short-Term (Week 1-2)
+1. Add feature flag for v2 rollout (on/off toggle in production)
+2. Enable for test users in production
 3. Implement enhanced fact extraction with Claude
 4. Add progress persistence to database
 
