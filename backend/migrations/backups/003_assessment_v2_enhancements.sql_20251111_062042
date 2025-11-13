@@ -1,0 +1,78 @@
+-- ========================================
+-- Migration 003: Assessment Agent v2 Enhancements
+-- ========================================
+-- Purpose: Add columns to support enhanced assessment agent with:
+--   - Fact extraction metadata
+--   - Phase progression enforcement
+--   - EQ calibration tracking
+--
+-- Related: BUG #007 fix (assessment_agent_v2_fixed.py)
+-- ========================================
+
+-- Enable DDL for migration
+SET app.migration = true;
+
+-- Add columns to vital_facts table for better tracking
+ALTER TABLE vital_facts
+ADD COLUMN IF NOT EXISTS confidence DECIMAL(3,2) DEFAULT 0.80,
+ADD COLUMN IF NOT EXISTS source_id VARCHAR(255),
+ADD COLUMN IF NOT EXISTS extraction_method VARCHAR(50) DEFAULT 'llm';
+
+-- Add columns to conversation_state for phase progression
+ALTER TABLE conversation_state
+ADD COLUMN IF NOT EXISTS collected_fact_kinds TEXT[] DEFAULT '{}',
+ADD COLUMN IF NOT EXISTS phase_advancement_blocked BOOLEAN DEFAULT false,
+ADD COLUMN IF NOT EXISTS missing_required_facts TEXT[] DEFAULT '{}';
+
+-- Create index on student_id + kind for faster fact lookups
+CREATE INDEX IF NOT EXISTS idx_vital_facts_student_kind
+ON vital_facts(student_id, kind);
+
+-- Create index on student_id for conversation state lookups
+CREATE INDEX IF NOT EXISTS idx_conversation_state_student
+ON conversation_state(student_id);
+
+-- Add EQ calibration tracking table
+CREATE TABLE IF NOT EXISTS eq_calibration_stats (
+    stat_id SERIAL PRIMARY KEY,
+    student_id VARCHAR(255) NOT NULL,
+    session_id VARCHAR(255) NOT NULL,
+    response_count INTEGER DEFAULT 0,
+    celebration_count INTEGER DEFAULT 0,
+    celebration_rate DECIMAL(4,3) DEFAULT 0.000,
+    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(student_id, session_id)
+);
+
+-- Create index for EQ stats lookups
+CREATE INDEX IF NOT EXISTS idx_eq_stats_student_session
+ON eq_calibration_stats(student_id, session_id);
+
+-- Add phase progression audit log
+CREATE TABLE IF NOT EXISTS phase_progression_log (
+    log_id SERIAL PRIMARY KEY,
+    student_id VARCHAR(255) NOT NULL,
+    session_id VARCHAR(255) NOT NULL,
+    from_phase INTEGER NOT NULL,
+    from_layer INTEGER NOT NULL,
+    to_phase INTEGER NOT NULL,
+    to_layer INTEGER NOT NULL,
+    advancement_reason TEXT,
+    blocked BOOLEAN DEFAULT false,
+    missing_facts TEXT[],
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create index for phase progression lookups
+CREATE INDEX IF NOT EXISTS idx_phase_log_student
+ON phase_progression_log(student_id, timestamp DESC);
+
+-- Insert initial EQ stats for existing students
+INSERT INTO eq_calibration_stats (student_id, session_id, response_count, celebration_count)
+SELECT DISTINCT student_id, 'migration_init', 0, 0
+FROM conversation_state
+ON CONFLICT (student_id, session_id) DO NOTHING;
+
+-- Migration complete
+COMMENT ON TABLE eq_calibration_stats IS 'Tracks EQ calibration stats to enforce Jenny''s 11% celebration rate';
+COMMENT ON TABLE phase_progression_log IS 'Audit log for phase progression to ensure quality gates enforced';
