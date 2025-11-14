@@ -24,38 +24,31 @@ async def root():
 async def health():
     return {"status": "healthy", "version": "1.0.0"}
 
+# V1.6 routers archived - now using v2.0 universal API
 from api.routers import (
-    assessment,
     students,
-    gameplan,
-    execution,
-    awards,
-    extracurriculars,
-    programs,
-    scholarships,
-    orchestration,
     auth,
     intelligence_trace,
-    traces  # NEW: Deep trace endpoints
+    traces
 )
 
 # V2.0 Agent Routes
 from api.v2.routes.agents import router as agents_v2_router
 
-app.include_router(assessment.router)
+# app.include_router(assessment.router)  # v1.6 - archived
 app.include_router(students.router)
-app.include_router(gameplan.router)
-app.include_router(execution.router)
-app.include_router(awards.router)
-app.include_router(extracurriculars.router)
-app.include_router(programs.router)
-app.include_router(scholarships.router)
-app.include_router(orchestration.router)
+# app.include_router(gameplan.router)  # v1.6 - archived
+# app.include_router(execution.router)  # v1.6 - archived
+# app.include_router(awards.router)  # v1.6 - archived
+# app.include_router(extracurriculars.router)  # v1.6 - archived
+# app.include_router(programs.router)  # v1.6 - archived
+# app.include_router(scholarships.router)  # v1.6 - archived
+# app.include_router(orchestration.router)  # v1.6 - archived
 app.include_router(auth.router)
-app.include_router(traces.router)  # NEW: Deep trace endpoints
+app.include_router(traces.router)
 app.include_router(intelligence_trace.router)
 
-# V2.0 Agent Routes
+# V2.0 Agent Routes (Universal API for all 7 agents)
 app.include_router(agents_v2_router)
 
 
