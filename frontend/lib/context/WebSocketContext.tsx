@@ -256,9 +256,9 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
     connect();
   }, [connect]);
 
-  // Auto-connect on mount
+  // Auto-connect on mount (only if studentId is provided)
   useEffect(() => {
-    if (autoConnect) {
+    if (autoConnect && studentId) {
       connect();
     }
 
@@ -272,7 +272,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
         wsRef.current.close(1000, 'Component unmounting');
       }
     };
-  }, [autoConnect, connect]);
+  }, [autoConnect, studentId, connect]);
 
   const value: WebSocketContextValue = {
     status,

@@ -22,6 +22,7 @@ const IvylevelFullLogo = () => (
 
 export default function EntryPortal() {
   const router = useRouter();
+  const version = process.env.NEXT_PUBLIC_VERSION || '2.0.0';
 
   const handleRoleSelection = (role: 'student' | 'coach' | 'admin') => {
     router.push(`/auth/login?role=${role}`);
@@ -41,7 +42,7 @@ export default function EntryPortal() {
           <p className="text-xl text-gray-600">
             Your Personalized College Preparation Platform
           </p>
-          <p className="text-sm text-gray-500 mt-2">v1.1.0 • Multi-Agent AI Coaching</p>
+          <p className="text-sm text-gray-500 mt-2">v{version} • Multi-Agent AI Coaching</p>
         </div>
 
         {/* Role Selection Cards */}
