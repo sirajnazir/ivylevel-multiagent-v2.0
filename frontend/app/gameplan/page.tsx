@@ -1,17 +1,17 @@
 'use client';
 
 /**
- * Awards Agent Page
+ * GamePlan Agent Page
  *
- * Strategic gameplan and competitions discovery and application support.
+ * Strategic college application roadmap development.
  * Uses V2 Agent API for real-time coaching.
  *
  * Features:
- * - Award discovery and recommendations
- * - Application strategy and timeline
- * - Essay writing support
- * - Interview preparation
- * - Award portfolio building
+ * - Multi-year planning
+ * - Milestone tracking
+ * - Timeline management
+ * - Resource allocation
+ * - Strategic guidance
  */
 
 import { useState, useEffect } from 'react';
@@ -27,7 +27,7 @@ import {
 } from '@/components/primitives';
 import { ChatMessage } from '@/components/agent-ui';
 
-export default function AwardsPage() {
+export default function GamePlanPage() {
   const { student, loading } = useStudent();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputMessage, setInputMessage] = useState('');
@@ -60,7 +60,7 @@ export default function AwardsPage() {
           }
         ]);
       } catch (error) {
-        console.error('[Awards] Failed to load agent:', error);
+        console.error('[GamePlan] Failed to load agent:', error);
       }
     };
 
@@ -104,7 +104,7 @@ export default function AwardsPage() {
         }));
       }
     } catch (error) {
-      console.error('[Awards] Chat error:', error);
+      console.error('[GamePlan] Chat error:', error);
       setMessages(prev => [...prev, {
         role: 'assistant',
         content: 'I apologize, but I encountered an error. Please try again.',
@@ -151,7 +151,7 @@ export default function AwardsPage() {
       {/* Main Chat Interface */}
       <Card>
         <CardHeader>
-          <h2 className="text-xl font-semibold">Chat with Awards Agent</h2>
+          <h2 className="text-xl font-semibold">Chat with GamePlan Agent</h2>
           {agentStatus && (
             <div className="flex gap-4 mt-2 text-sm text-gray-600">
               <span>Facts Extracted: {agentStatus.facts_extracted || 0}</span>
