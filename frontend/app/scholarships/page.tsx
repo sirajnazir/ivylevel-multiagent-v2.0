@@ -128,7 +128,7 @@ export default function ScholarshipsPage() {
       {/* Header */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-2">
-          <h1 className="text-3xl font-bold">Scholarships</h1>
+          <div className="flex items-center gap-3"><h1 className="text-3xl font-bold">Scholarships</h1><Badge variant="success" size="sm">v2.0</Badge></div>
           {agentStatus && (
             <Badge variant="primary">
               Phase: {agentStatus.current_phase || 'discovery'}
@@ -137,6 +137,9 @@ export default function ScholarshipsPage() {
         </div>
         <p className="text-gray-600">
           {metadata?.description || 'Scholarship strategy and application tracking'}
+        </p>
+        <p className="text-xs text-gray-400 mt-1">
+          backend/agents/v2/scholarships_agent_v2.py (Universal v2.0 API)
         </p>
       </div>
 

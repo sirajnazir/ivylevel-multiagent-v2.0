@@ -1,16 +1,16 @@
 'use client';
 
 /**
- * Assessment Agent Page
+ * Assessment Agent Page - V2.0
  *
- * Main interface for the Assessment Agent.
- * Demonstrates Phase 2 components in action.
+ * Comprehensive student assessment using v2.0 agent architecture.
+ * Uses V2 Agent API for real-time coaching.
  *
  * Features:
- * - Profile assessment via chat
- * - Gap analysis display
- * - IvyScore visualization
- * - Multi-step profile intake (if needed)
+ * - 4-phase assessment (Foundation → Academics → Activities → Synthesis)
+ * - Fact extraction and intelligence gathering
+ * - Phase progression tracking
+ * - Natural conversation flow
  */
 
 import { useState, useEffect } from 'react';
@@ -23,407 +23,220 @@ import {
   Badge,
   Button,
   Loading,
-  Skeleton,
 } from '@/components/primitives';
-import {
-  AgentChat,
-  IvyScoreChart,
-  GapAnalysisGrid,
-  ChatMessage,
-  IvyScoreData,
-  GapDimension,
-} from '@/components/agent-ui';
-import { DebugTraceViewer } from '@/components/assessment/DebugTraceViewer';
-import { CitationDisplay } from '@/components/assessment/CitationDisplay';
+import { ChatMessage } from '@/components/agent-ui';
 
 export default function AssessmentPage() {
   const { student, loading } = useStudent();
-
-  // ✅ Start with EMPTY messages - backend provides welcome
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [inputMessage, setInputMessage] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [isLoadingWelcome, setIsLoadingWelcome] = useState(true);
-  const [ivyScoreData, setIvyScoreData] = useState<IvyScoreData | null>(null);
-  const [gapAnalysis, setGapAnalysis] = useState<GapDimension[]>([]);
-  const [dataLoading, setDataLoading] = useState(true);
+  const [agentStatus, setAgentStatus] = useState<any>(null);
+  const [metadata, setMetadata] = useState<any>(null);
 
-  // ✅ Load conversation state (existing or trigger welcome for new)
+  // Load agent welcome message and metadata
   useEffect(() => {
-    let isSubscribed = true;  // ✅ Prevent race conditions from double-render
+    if (!student?.id) return;
 
-    const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
-    const verifyStateVersion = async (retryCount = 0): Promise<boolean> => {
-      const expectedVersion = sessionStorage.getItem('expected_state_version');
-
-      if (!expectedVersion) {
-        console.log('[STATE] No version to verify, loading normally');
-        return true; // No verification needed
-      }
-
-      if (!student?.id) return false;
-
+    const loadAgent = async () => {
       try {
-        const status = await api.assessment.getStatus(student.id);
+        // Get metadata
+        const metadataResponse = await api.agentV2.getMetadata('assessment');
+        setMetadata(metadataResponse);
 
-        if (status.state_version === expectedVersion) {
-          console.log('[STATE] ✓ Version verified:', expectedVersion);
-          sessionStorage.removeItem('expected_state_version');
-          return true;
-        }
+        // Get status
+        const statusResponse = await api.agentV2.getStatus('assessment', student.id);
+        setAgentStatus(statusResponse);
 
-        // Version mismatch - retry up to 5 times
-        if (retryCount < 5) {
-          console.log('[STATE] Version mismatch, retrying...', {
-            expected: expectedVersion,
-            actual: status.state_version,
-            attempt: retryCount + 1
-          });
-          await sleep(100);
-          return verifyStateVersion(retryCount + 1);
-        }
+        // Send empty message to trigger welcome
+        const response = await api.agentV2.chat('assessment', '', student.id, student.first_name);
 
-        // Give up after 5 retries
-        console.warn('[STATE] ⚠ Version verification timeout after 5 retries');
-        sessionStorage.removeItem('expected_state_version');
-        return true; // Proceed anyway
+        setMessages([
+          {
+            role: 'assistant',
+            content: response.response,
+            timestamp: new Date().toISOString(),
+          }
+        ]);
       } catch (error) {
-        console.error('[STATE] Verification error:', error);
-        return true; // Proceed on error
+        console.error('[Assessment] Failed to load agent:', error);
       }
     };
 
-    const loadConversation = async () => {
-      if (!student?.id) return;
+    loadAgent();
+  }, [student?.id, student?.first_name]);
 
-      setIsLoadingWelcome(true);
+  const handleSendMessage = async () => {
+    if (!inputMessage.trim() || !student?.id) return;
 
-      try {
-        // NEW: Verify state version before loading
-        const versionVerified = await verifyStateVersion();
-        if (!versionVerified || !isSubscribed) return;
-
-        // First, check if conversation state exists
-        const stateResponse = await api.assessment.getStatus(student.id);
-
-        // ✅ Check if still subscribed (component not unmounted)
-        if (!isSubscribed) return;
-
-        if (stateResponse.message_count > 0 && stateResponse.conversation_history?.length > 0) {
-          // ✅ Existing conversation - load history
-          console.log('Loading existing conversation:', stateResponse.message_count, 'messages');
-
-          const loadedMessages: ChatMessage[] = stateResponse.conversation_history.map((msg: any, idx: number) => ({
-            id: (idx + 1).toString(),
-            role: msg.role === 'user' ? 'user' : 'agent',
-            content: msg.content,
-            timestamp: new Date(msg.timestamp || Date.now()),
-            agentType: msg.role === 'assistant' ? 'assessment' : undefined,
-          }));
-
-          setMessages(loadedMessages);
-        } else {
-          // ✅ New conversation - trigger welcome
-          console.log('New conversation - triggering welcome');
-
-          const response = await api.assessment.sendMessage(student.id, 'Hi');
-
-          // ✅ Check if still subscribed after async call
-          if (!isSubscribed) return;
-
-          const welcomeMessage: ChatMessage = {
-            id: '1',
-            role: 'agent',
-            content: response.response,  // ✅ Backend's structured welcome
-            timestamp: new Date(),
-            agentType: 'assessment',
-            citations: response.citations,  // v1.5: Include citations
-          };
-
-          setMessages([welcomeMessage]);
-        }
-      } catch (error) {
-        console.error('Error loading conversation:', error);
-        console.error('Error details:', {
-          message: error?.message,
-          status: error?.status,
-          details: error?.details,
-          studentId: student?.id,
-          type: typeof error,
-          keys: error ? Object.keys(error) : []
-        });
-
-        if (!isSubscribed) return;
-
-        // Fallback message if backend fails
-        const fallbackMessage: ChatMessage = {
-          id: '1',
-          role: 'agent',
-          content: 'Welcome! I had trouble loading. Please refresh the page.',
-          timestamp: new Date(),
-          agentType: 'assessment',
-        };
-
-        setMessages([fallbackMessage]);
-      } finally {
-        if (isSubscribed) {
-          setIsLoadingWelcome(false);
-        }
-      }
-    };
-
-    loadConversation();
-
-    // ✅ Cleanup function - prevents double API calls in StrictMode
-    return () => {
-      isSubscribed = false;
-    };
-  }, [student?.id]);
-
-  // Fetch IvyScore and gap analysis data from API
-  useEffect(() => {
-    const fetchData = async () => {
-      if (!student?.id) return;
-
-      setDataLoading(true);
-      try {
-        // Fetch IvyScore data
-        const ivyScoreResponse = await api.student.getIvyScore(student.id);
-
-        // Transform API response to IvyScoreData format
-        const transformedIvyScore: IvyScoreData = {
-          overall: ivyScoreResponse.current || 7.2,
-          dimensions: [
-            { name: 'Academic', score: ivyScoreResponse.dimensions?.academic || 7.5, weight: 30 },
-            { name: 'Extracurricular', score: ivyScoreResponse.dimensions?.extracurricular || 6.8, weight: 25 },
-            { name: 'Leadership', score: ivyScoreResponse.dimensions?.leadership || 7.0, weight: 20 },
-            { name: 'Awards', score: ivyScoreResponse.dimensions?.awards || 6.0, weight: 15 },
-            { name: 'Essays', score: ivyScoreResponse.dimensions?.essays || 7.5, weight: 10 },
-            { name: 'Recommendations', score: ivyScoreResponse.dimensions?.recommendations || 7.0, weight: 0 },
-          ],
-          history: ivyScoreResponse.history || [],
-        };
-        setIvyScoreData(transformedIvyScore);
-
-        // Fetch gap analysis (placeholder - would use actual endpoint when available)
-        // For now, use the backend-provided data or empty array
-        setGapAnalysis([]);
-      } catch (error) {
-        console.error('Error fetching assessment data:', error);
-        // Set fallback data on error
-        setIvyScoreData({
-          overall: student?.ivyScore?.current || 7.2,
-          dimensions: [
-            { name: 'Academic', score: 7.5, weight: 30 },
-            { name: 'Extracurricular', score: 6.8, weight: 25 },
-            { name: 'Leadership', score: 7.0, weight: 20 },
-            { name: 'Awards', score: 6.0, weight: 15 },
-            { name: 'Essays', score: 7.5, weight: 10 },
-          ],
-          history: [],
-        });
-      } finally {
-        setDataLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [student?.id]);
-
-  /**
-   * Handle sending a message to the agent
-   */
-  const handleSendMessage = async (content: string) => {
-    if (!student?.id) {
-      console.error('No student ID available');
-      return;
-    }
-
-    // Add user message
     const userMessage: ChatMessage = {
-      id: Date.now().toString(),
       role: 'user',
-      content,
-      timestamp: new Date(),
+      content: inputMessage.trim(),
+      timestamp: new Date().toISOString(),
     };
-    setMessages((prev) => [...prev, userMessage]);
 
-    // Show agent typing
+    setMessages(prev => [...prev, userMessage]);
+    setInputMessage('');
     setIsTyping(true);
 
     try {
-      // Call real backend API
-      const response = await api.assessment.sendMessage(student.id, content);
+      const response = await api.agentV2.chat(
+        'assessment',
+        userMessage.content,
+        student.id,
+        student.first_name
+      );
 
-      const agentMessage: ChatMessage = {
-        id: (Date.now() + 1).toString(),
-        role: 'agent',
+      const assistantMessage: ChatMessage = {
+        role: 'assistant',
         content: response.response,
-        timestamp: new Date(),
-        agentType: 'assessment',
-        citations: response.citations, // v1.5: Include intelligence citations
+        timestamp: new Date().toISOString(),
       };
 
-      setMessages((prev) => [...prev, agentMessage]);
+      setMessages(prev => [...prev, assistantMessage]);
+
+      // Update status
+      if (response.phase) {
+        setAgentStatus((prev: any) => ({
+          ...prev,
+          current_phase: response.phase,
+        }));
+      }
     } catch (error) {
-      console.error('Error sending message to assessment agent:', error);
-
-      // Show error message to user
-      const errorMessage: ChatMessage = {
-        id: (Date.now() + 1).toString(),
-        role: 'agent',
-        content: 'Sorry, I encountered an error processing your message. Please try again.',
-        timestamp: new Date(),
-        agentType: 'assessment',
-      };
-
-      setMessages((prev) => [...prev, errorMessage]);
+      console.error('[Assessment] Chat error:', error);
+      setMessages(prev => [...prev, {
+        role: 'assistant',
+        content: 'I apologize, but I encountered an error. Please try again.',
+        timestamp: new Date().toISOString(),
+      }]);
     } finally {
       setIsTyping(false);
     }
   };
 
-  // ✅ Show loading while fetching welcome message OR initial data
-  if (loading || dataLoading || isLoadingWelcome) {
+  if (loading || !student) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <Skeleton height="3rem" className="mb-6" />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <Skeleton height="400px" className="lg:col-span-2" />
-          <Skeleton height="400px" />
-        </div>
-        {isLoadingWelcome && (
-          <div className="mt-4 text-center text-sm text-gray-500">
-            Loading Assessment Agent...
-          </div>
-        )}
+      <div className="flex items-center justify-center h-screen">
+        <Loading size="lg" />
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Page Header */}
-      <div className="mb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <h1 className="text-3xl font-bold text-gray-900">
-            Assessment Agent
-          </h1>
-          <Badge agentType="assessment" size="lg">
-            AS
-          </Badge>
+    <div className="container mx-auto p-6 max-w-6xl">
+      {/* Header */}
+      <div className="mb-6">
+        <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center gap-3">
+            <h1 className="text-3xl font-bold">Assessment Agent</h1>
+            <Badge variant="success" size="sm">
+              v2.0
+            </Badge>
+          </div>
+          {agentStatus && (
+            <Badge variant="primary">
+              Phase: {agentStatus.current_phase || 'foundation'}
+            </Badge>
+          )}
         </div>
         <p className="text-gray-600">
-          Analyze your profile, identify gaps, and get personalized recommendations
+          {metadata?.description || 'Comprehensive student assessment across 27 intelligence layers'}
+        </p>
+        <p className="text-xs text-gray-400 mt-1">
+          backend/agents/v2/assessment_agent_v2.py (Universal v2.0 API)
         </p>
       </div>
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        {/* Chat Interface (2/3 width) */}
-        <div className="lg:col-span-2">
-          <div className="h-[600px] border border-border-light rounded-lg overflow-hidden bg-white shadow-sm">
-            <AgentChat
-              agentType="assessment"
-              agentName="Assessment Agent"
-              messages={messages}
-              onSendMessage={handleSendMessage}
-              isTyping={isTyping}
-              placeholder="Share your academic background..."
-            />
-          </div>
-        </div>
-
-        {/* IvyScore Chart (1/3 width) */}
-        <div>
-          {ivyScoreData && (
-            <IvyScoreChart
-              data={ivyScoreData}
-              showDimensions={true}
-              showHistory={true}
-            />
-          )}
-        </div>
-      </div>
-
-      {/* Gap Analysis Section */}
-      {gapAnalysis.length > 0 && (
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900">
-                Gap Analysis
-              </h2>
-              <p className="text-gray-600 text-sm mt-1">
-                Areas where you can improve to reach your target score
-              </p>
+      {/* Main Chat Interface */}
+      <Card>
+        <CardHeader>
+          <h2 className="text-xl font-semibold">Chat with Assessment Agent</h2>
+          {agentStatus && (
+            <div className="flex gap-4 mt-2 text-sm text-gray-600">
+              <span>Facts Extracted: {agentStatus.facts_extracted || 0}</span>
+              <span>Conversation Turns: {agentStatus.conversation_turns || 0}</span>
             </div>
-            <Button variant="outline" size="sm">
-              View Full Report
-            </Button>
+          )}
+        </CardHeader>
+        <CardBody>
+          {/* Messages */}
+          <div className="space-y-4 mb-4 h-96 overflow-y-auto">
+            {messages.map((msg, idx) => (
+              <div
+                key={idx}
+                className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              >
+                <div
+                  className={`max-w-[80%] rounded-lg p-4 ${
+                    msg.role === 'user'
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-gray-100 text-gray-900'
+                  }`}
+                >
+                  <p className="whitespace-pre-wrap">{msg.content}</p>
+                </div>
+              </div>
+            ))}
+            {isTyping && (
+              <div className="flex justify-start">
+                <div className="bg-gray-100 rounded-lg p-4">
+                  <div className="flex gap-1">
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-100" />
+                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-200" />
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
-          <GapAnalysisGrid dimensions={gapAnalysis} />
-        </div>
-      )}
-
-      {/* Debug Trace Viewer - Development Only */}
-      {process.env.NEXT_PUBLIC_ENABLE_TRACES === 'true' && student?.id && (
-        <div className="mb-8">
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">
-              Debug Traces
-            </h2>
-            <p className="text-gray-600 text-sm mt-1">
-              Real-time view of Assessment Agent operations and decision-making
-            </p>
+          {/* Input */}
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={inputMessage}
+              onChange={(e) => setInputMessage(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+              placeholder="Share your academic background, interests, and goals..."
+              className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              disabled={isTyping}
+            />
+            <Button
+              onClick={handleSendMessage}
+              disabled={!inputMessage.trim() || isTyping}
+            >
+              Send
+            </Button>
           </div>
-          <DebugTraceViewer
-            studentId={student.id}
-            autoRefresh={true}
-            refreshInterval={5000}
-          />
-        </div>
+        </CardBody>
+      </Card>
+
+      {/* Metadata Card */}
+      {metadata && (
+        <Card className="mt-6">
+          <CardHeader>
+            <h3 className="text-lg font-semibold">Agent Information</h3>
+          </CardHeader>
+          <CardBody>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <p className="text-sm text-gray-600">Intelligence Types</p>
+                <p className="font-semibold">{metadata.intelligence_types?.length || 0} types</p>
+              </div>
+              <div>
+                <p className="text-sm text-gray-600">Phases</p>
+                <div className="flex gap-2 mt-1">
+                  {metadata.phases?.map((phase: string) => (
+                    <Badge key={phase} variant="secondary" size="sm">
+                      {phase}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
       )}
-
-      {/* Action Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card variant="interactive">
-          <CardHeader title="Complete Profile" />
-          <CardBody>
-            <p className="text-sm text-gray-600 mb-4">
-              Fill out your complete academic and extracurricular profile for better analysis
-            </p>
-            <Button variant="primary" size="sm" fullWidth>
-              Start Profile
-            </Button>
-          </CardBody>
-        </Card>
-
-        <Card variant="interactive">
-          <CardHeader title="Schedule Deep Dive" />
-          <CardBody>
-            <p className="text-sm text-gray-600 mb-4">
-              Book a comprehensive assessment session for detailed analysis
-            </p>
-            <Button variant="primary" size="sm" fullWidth>
-              Schedule Now
-            </Button>
-          </CardBody>
-        </Card>
-
-        <Card variant="interactive">
-          <CardHeader title="View History" />
-          <CardBody>
-            <p className="text-sm text-gray-600 mb-4">
-              See how your profile has evolved and track improvements over time
-            </p>
-            <Button variant="outline" size="sm" fullWidth>
-              View Timeline
-            </Button>
-          </CardBody>
-        </Card>
-      </div>
     </div>
   );
 }

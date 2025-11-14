@@ -128,7 +128,12 @@ export default function AwardsPage() {
       {/* Header */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-2">
-          <h1 className="text-3xl font-bold">Awards & Competitions</h1>
+          <div className="flex items-center gap-3">
+            <h1 className="text-3xl font-bold">Awards & Competitions</h1>
+            <Badge variant="success" size="sm">
+              v2.0
+            </Badge>
+          </div>
           {agentStatus && (
             <Badge variant="primary">
               Phase: {agentStatus.current_phase || 'discovery'}
@@ -137,6 +142,9 @@ export default function AwardsPage() {
         </div>
         <p className="text-gray-600">
           {metadata?.description || 'Strategic award identification and application'}
+        </p>
+        <p className="text-xs text-gray-400 mt-1">
+          backend/agents/v2/awards_agent_v2.py (Universal v2.0 API)
         </p>
       </div>
 

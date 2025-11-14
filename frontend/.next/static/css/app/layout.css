@@ -901,11 +901,17 @@ video {
 .h-8 {
   height: var(--space-8);
 }
+.h-96 {
+  height: 24rem;
+}
 .h-\[600px\] {
   height: 600px;
 }
 .h-full {
   height: 100%;
+}
+.h-screen {
+  height: 100vh;
 }
 .max-h-48 {
   max-height: 12rem;
@@ -2261,6 +2267,12 @@ video {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: var(--transition-base);
 }
+.delay-100 {
+  transition-delay: 100ms;
+}
+.delay-200 {
+  transition-delay: 200ms;
+}
 .duration-1000 {
   transition-duration: 1000ms;
 }
@@ -2742,6 +2754,11 @@ body {
 .focus\:ring-blue-500:focus {
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(59 130 246 / var(--tw-ring-opacity, 1));
+}
+
+.focus\:ring-indigo-500:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(99 102 241 / var(--tw-ring-opacity, 1));
 }
 
 .focus\:ring-ivy-green:focus {
