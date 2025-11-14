@@ -66,10 +66,14 @@ class ApiClient {
         });
       }
 
+      // Get auth token from localStorage
+      const token = typeof window !== 'undefined' ? localStorage.getItem('ivylevel_access_token') : null;
+
       const response = await fetch(url.toString(), {
         method,
         headers: {
           ...this.defaultHeaders,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
           ...options?.headers,
         },
         body: options?.body ? JSON.stringify(options.body) : undefined,

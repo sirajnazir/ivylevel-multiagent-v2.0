@@ -99,6 +99,51 @@ export const agentApi = {
 };
 
 /**
+ * Agent API V2 (Universal endpoints for all 7 agents)
+ */
+export const agentApiV2 = {
+  /**
+   * Universal chat endpoint for all agents
+   */
+  chat: (agentType: string, message: string, studentId: string, studentName?: string) =>
+    apiClient.post('/api/agents/v2/chat', {
+      agent_type: agentType,
+      student_id: studentId,
+      message,
+      student_name: studentName || 'there',
+    }),
+
+  /**
+   * Get agent metadata (intelligence types, phases, description)
+   */
+  getMetadata: (agentType: string) =>
+    apiClient.get(`/api/agents/v2/${agentType}/metadata`),
+
+  /**
+   * Get agent status for a student
+   */
+  getStatus: (agentType: string, studentId: string) =>
+    apiClient.get(`/api/agents/v2/${agentType}/status/${studentId}`),
+
+  /**
+   * Request agent-to-agent handoff
+   */
+  handoff: (fromAgent: string, toAgent: string, studentId: string, context?: any) =>
+    apiClient.post('/api/agents/v2/handoff', {
+      from_agent: fromAgent,
+      to_agent: toAgent,
+      student_id: studentId,
+      context,
+    }),
+
+  /**
+   * Health check for v2 agents
+   */
+  health: () =>
+    apiClient.get('/api/agents/v2/health'),
+};
+
+/**
  * Assessment API
  */
 export const assessmentApi = {
@@ -353,6 +398,7 @@ export const api = {
   student: studentApi,
   intelligence: intelligenceApi,
   agent: agentApi,
+  agentV2: agentApiV2,
   assessment: assessmentApi,
   gameplan: gameplanApi,
   execution: executionApi,

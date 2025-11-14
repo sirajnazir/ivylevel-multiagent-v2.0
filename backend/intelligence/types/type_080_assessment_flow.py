@@ -19,7 +19,7 @@ Date: 2025-11-12
 """
 
 from typing import Dict, List, Optional, Any
-from backend.intelligence.base.base_intelligence import (
+from intelligence.base.base_intelligence import (
     BaseIntelligenceType,
     AgentQuery,
     IntelligenceResult,

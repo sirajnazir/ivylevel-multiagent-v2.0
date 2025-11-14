@@ -1,56 +1,71 @@
 """
 Application Configuration
 
-Centralized configuration management using environment variables.
+DEPRECATED: This file is maintained for backward compatibility only.
+All new code should import directly from core.env_config instead.
+
+For example:
+    from core.env_config import ANTHROPIC_API_KEY, DATABASE_URL
+
+Instead of:
+    from core.config import settings
+    api_key = settings.ANTHROPIC_API_KEY
 """
 
-import os
-from typing import Optional
 from pydantic import BaseModel
-from dotenv import load_dotenv
-
-# Load environment variables
-load_dotenv()
+from core.env_config import (
+    ANTHROPIC_API_KEY,
+    DATABASE_URL,
+    REDIS_URL,
+    PINECONE_API_KEY,
+    PINECONE_ENVIRONMENT,
+    ENVIRONMENT,
+    DEBUG,
+    LOG_LEVEL,
+    JWT_SECRET_KEY,
+    JWT_ALGORITHM,
+    ACCESS_TOKEN_EXPIRE_MINUTES,
+    REFRESH_TOKEN_EXPIRE_DAYS,
+)
 
 
 class Settings(BaseModel):
-    """Application settings"""
+    """Application settings - uses centralized env_config"""
 
     # Application
     APP_NAME: str = "IvyLevel Multi-Agent Platform"
     VERSION: str = "1.0.0"
-    ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
-    DEBUG: bool = os.getenv("DEBUG", "true").lower() == "true"
+    ENVIRONMENT: str = ENVIRONMENT
+    DEBUG: bool = DEBUG
 
     # Security
-    SECRET_KEY: str = os.getenv("SECRET_KEY", "dev-secret-key-please-change-in-production")
-    ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
-    REFRESH_TOKEN_EXPIRE_DAYS: int = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "7"))
+    SECRET_KEY: str = JWT_SECRET_KEY
+    ALGORITHM: str = JWT_ALGORITHM
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = ACCESS_TOKEN_EXPIRE_MINUTES
+    REFRESH_TOKEN_EXPIRE_DAYS: int = REFRESH_TOKEN_EXPIRE_DAYS
 
     # Database
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/ivylevel")
+    DATABASE_URL: str = DATABASE_URL
 
     # Anthropic API
-    ANTHROPIC_API_KEY: str = os.getenv("ANTHROPIC_API_KEY", "")
+    ANTHROPIC_API_KEY: str = ANTHROPIC_API_KEY
 
     # Redis (for hot memory)
-    REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379")
+    REDIS_URL: str = REDIS_URL
 
     # Pinecone (for cold memory)
-    PINECONE_API_KEY: str = os.getenv("PINECONE_API_KEY", "")
-    PINECONE_ENVIRONMENT: str = os.getenv("PINECONE_ENVIRONMENT", "")
-    PINECONE_INDEX_NAME: str = os.getenv("PINECONE_INDEX_NAME", "ivylevel-cold-memory")
+    PINECONE_API_KEY: str = PINECONE_API_KEY
+    PINECONE_ENVIRONMENT: str = PINECONE_ENVIRONMENT
+    PINECONE_INDEX_NAME: str = "ivylevel-cold-memory"
 
     # CORS
     CORS_ORIGINS: list = ["http://localhost:3000", "http://localhost:3001"]
 
     # Logging
-    LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")
+    LOG_LEVEL: str = LOG_LEVEL
 
     class Config:
         case_sensitive = True
-        env_file = ".env"
 
 
 # Create global settings instance

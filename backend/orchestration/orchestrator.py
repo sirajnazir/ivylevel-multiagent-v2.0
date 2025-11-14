@@ -25,7 +25,7 @@ from datetime import datetime
 
 # Agent imports
 try:
-    from agents.assessment_agent import AssessmentAgent
+    from agents.assessment_agent import EnhancedAssessmentAgent as AssessmentAgent
     from agents.gameplan_agent import GamePlanAgent
     from agents.execution_agent import ExecutionAgent
     from agents.awards_agent import AwardsAgent
@@ -33,7 +33,7 @@ try:
     from agents.programs_agent import ProgramsAgent
     from agents.scholarships_agent import ScholarshipsAgent
 except ImportError:
-    from agents.assessment_agent import AssessmentAgent
+    from agents.assessment_agent import EnhancedAssessmentAgent as AssessmentAgent
     from agents.gameplan_agent import GamePlanAgent
     from agents.execution_agent import ExecutionAgent
     from agents.awards_agent import AwardsAgent

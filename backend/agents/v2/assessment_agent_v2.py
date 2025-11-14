@@ -25,15 +25,15 @@ Date: 2025-11-12
 """
 
 from typing import Dict, List, Optional, Any
-from backend.intelligence.base.base_intelligence import (
+from intelligence.base.base_intelligence import (
     BaseAgent,
     AgentQuery,
     Fact,
     FactStore
 )
-from backend.intelligence.types.type_080_assessment_flow import TYPE_080_FourPhaseAssessmentFlow
-from backend.v2.primitives.intelligence_registry import IntelligenceRegistry
-from backend.utils.claude_client import get_claude_client
+from intelligence.types.type_080_assessment_flow import TYPE_080_FourPhaseAssessmentFlow
+from v2.primitives.intelligence_registry import IntelligenceRegistry
+from utils.claude_client import get_claude_client
 
 
 class AssessmentAgentV2(BaseAgent):

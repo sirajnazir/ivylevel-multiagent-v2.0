@@ -65,16 +65,57 @@ class TurnTrace:
     handover_ready: bool
 
 class IntelligenceTracer:
-    def __init__(self):
+    def __init__(self, db_conn=None):
         self.trace_log: List[IntelligenceTrace] = []
         self.session_intelligences: Dict[str, List[IntelligenceTrace]] = {}
         self.turn_traces: Dict[str, List[TurnTrace]] = {}  # NEW: Turn-level traces
         self.current_turn_data: Dict[str, Dict] = {}  # NEW: Current turn accumulator
         self.enabled = True
+        self.db_conn = db_conn  # Database connection for direct logging
+        self.student_id = None  # Current student ID
 
         # Create logs directory if it doesn't exist
         self.logs_dir = Path("/tmp/ivylevel_traces")
         self.logs_dir.mkdir(exist_ok=True)
+
+    def set_student_id(self, student_id: str):
+        """Set the current student ID for logging"""
+        self.student_id = student_id
+
+    def log(self, category: str, message: str, metadata: Dict[str, Any] = None):
+        """
+        Simple logging method for assessment agent compatibility
+
+        Writes directly to assessment_debug_traces table
+        """
+        if not self.enabled:
+            return
+
+        if not self.student_id:
+            logger.warning("No student_id set for tracer.log()")
+            return
+
+        # Log to console
+        logger.info(f"[{category}] {message}")
+
+        # Log to database if connection available
+        if self.db_conn:
+            try:
+                cur = self.db_conn.cursor()
+                cur.execute("""
+                    INSERT INTO assessment_debug_traces (
+                        student_id, trace_category, message, metadata, timestamp
+                    ) VALUES (%s, %s, %s, %s, NOW())
+                """, (
+                    self.student_id,
+                    category,
+                    message,
+                    json.dumps(metadata) if metadata else None
+                ))
+                self.db_conn.commit()
+                cur.close()
+            except Exception as e:
+                logger.error(f"Failed to write trace to database: {e}")
 
     def start_turn(self, student_id: str, turn_number: int, user_message: str, facts_before: int, phase_before: int):
         """Start tracking a new conversation turn"""

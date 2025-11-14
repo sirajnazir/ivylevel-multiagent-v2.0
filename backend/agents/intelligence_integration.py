@@ -79,7 +79,8 @@ class IntelligenceIntegration:
         base_prompt: str,
         phase: int,
         layer: int,
-        facts_collected: int = 0
+        facts_collected: int = 0,
+        tracer: Optional[Any] = None
     ) -> str:
         """
         Enhance base system prompt with Jenny's coaching intelligence
@@ -89,6 +90,7 @@ class IntelligenceIntegration:
             phase: Current phase (1-4)
             layer: Current layer (1-27)
             facts_collected: Number of facts collected so far
+            tracer: Optional DebugTracer for intelligence tracking (v1.5)
 
         Returns:
             Enhanced prompt with Jenny's tone, frameworks, and guidance
@@ -108,14 +110,22 @@ class IntelligenceIntegration:
             phase_key = phase_map.get(phase, "P1-FOUNDATION")
             phase_guidance = self.coaching_loader.get_phase_guidance(phase_key)
 
+            # v1.5: Track EQ profile application
+            if tracer and self.jenny_tone:
+                tracer.log_eq_profile_application(
+                    warmth_freq=self.jenny_tone.get("warmth_frequency", 0),
+                    celebration_freq=self.jenny_tone.get("celebration_frequency", 0),
+                    specificity_freq=self.jenny_tone.get("specificity_frequency", 0)
+                )
+
             # Build Jenny's tone profile section
             tone_section = self._build_tone_section()
 
-            # Build coaching frameworks section
-            frameworks_section = self._build_frameworks_section(phase)
+            # Build coaching frameworks section (with tracking)
+            frameworks_section = self._build_frameworks_section(phase, tracer)
 
-            # Build phase-specific guidance section
-            phase_section = self._build_phase_section(phase_guidance)
+            # Build phase-specific guidance section (with tracking)
+            phase_section = self._build_phase_section(phase_guidance, tracer)
 
             # Combine all sections
             enhanced_prompt = f"""{base_prompt}
@@ -136,6 +146,14 @@ Apply this coaching intelligence to your response. Sound like Jenny, not ChatGPT
 """
 
             logger.debug(f"[INTEL_INTEGRATION] ✓ Enhanced prompt: {len(enhanced_prompt)} chars")
+
+            # v1.5: Track intelligence type execution
+            if tracer:
+                tracer.log_intelligence_type(
+                    intel_type="INTEL_INTEGRATION",
+                    intel_description="Prompt enhancement with Jenny's coaching intelligence",
+                    result_summary=f"Enhanced {len(base_prompt)} char prompt to {len(enhanced_prompt)} chars"
+                )
 
             return enhanced_prompt
 
@@ -184,7 +202,7 @@ KEY TONE RULES:
 
         return tone_section
 
-    def _build_frameworks_section(self, phase: int) -> str:
+    def _build_frameworks_section(self, phase: int, tracer: Optional[Any] = None) -> str:
         """Build coaching frameworks section"""
         if not self.coaching_loader:
             return ""
@@ -209,6 +227,13 @@ KEY TONE RULES:
         section = "🎯 AVAILABLE COACHING FRAMEWORKS:\n\n"
 
         for framework in frameworks[:3]:  # Limit to top 3 to avoid prompt bloat
+            # v1.5: Track framework application
+            if tracer:
+                tracer.log_framework_application(
+                    framework_name=framework.framework_name,
+                    framework_description=framework.when_to_use
+                )
+
             section += f"**{framework.framework_name}**\n"
             section += f"When to use: {framework.when_to_use}\n"
             section += "Steps:\n"
@@ -218,7 +243,7 @@ KEY TONE RULES:
 
         return section
 
-    def _build_phase_section(self, phase_guidance) -> str:
+    def _build_phase_section(self, phase_guidance, tracer: Optional[Any] = None) -> str:
         """Build phase-specific guidance section"""
         if not phase_guidance:
             return ""
@@ -240,6 +265,19 @@ Common Challenges in This Phase:
         if phase_guidance.silver_bullets:
             section += f"\n💡 {len(phase_guidance.silver_bullets)} Silver Bullets Available:\n"
             for bullet in phase_guidance.silver_bullets[:3]:  # Show top 3
+                # v1.5: Track chip usage
+                if tracer:
+                    tracer.log_chip_usage(
+                        chip_id=bullet.chip_id if hasattr(bullet, 'chip_id') else bullet.source_week,
+                        silver_bullet_title=bullet.title,
+                        source_week=bullet.source_week
+                    )
+                    tracer.log_provenance(
+                        source_type="KB Chip",
+                        source_reference=bullet.source_week,
+                        content_summary=bullet.title
+                    )
+
                 section += f"  • {bullet.title}\n"
 
         return section

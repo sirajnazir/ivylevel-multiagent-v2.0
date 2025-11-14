@@ -1,0 +1,672 @@
+════════════════════════════════════════════════════════════════════════
+PART 1: TABLE INVENTORY
+════════════════════════════════════════════════════════════════════════
+
+📋 All tables with "fact" in name:
+                   List of relations
+ Schema |           Name            | Type  |  Owner   
+--------+---------------------------+-------+----------
+ public | admissions_rubric_factors | table | postgres
+ public | fact_kind_rules           | table | postgres
+ public | fact_kinds                | table | postgres
+ public | fact_observations         | table | postgres
+ public | fact_priorities           | table | postgres
+ public | factor_feature_map        | table | postgres
+ public | ivyready_snapshot_factors | table | postgres
+ public | moat_rubric_factors       | table | postgres
+ public | query_trace_artifacts     | table | postgres
+ public | student_facts             | table | postgres
+ public | vital_facts               | table | postgres
+(11 rows)
+
+
+📋 Complete table inventory:
+                        List of relations
+ Schema |               Name               | Type  |    Owner     
+--------+----------------------------------+-------+--------------
+ public | a2a_handover_log                 | table | postgres
+ public | academic_courses                 | table | postgres
+ public | academic_gpa                     | table | postgres
+ public | academic_grades                  | table | postgres
+ public | academic_terms                   | table | postgres
+ public | academics_events                 | table | postgres
+ public | academics_vitals                 | table | postgres
+ public | action_defs                      | table | postgres
+ public | action_feature_effects           | table | postgres
+ public | admission_checklist              | table | ivylevel_app
+ public | admissions_rubric                | table | postgres
+ public | admissions_rubric_factors        | table | postgres
+ public | admissions_rubric_scores         | table | postgres
+ public | agent_conversation_handoffs      | table | postgres
+ public | agent_conversation_sessions      | table | postgres
+ public | agent_conversation_turns         | table | postgres
+ public | agent_runs                       | table | postgres
+ public | application_components           | table | postgres
+ public | assessment_debug_traces          | table | postgres
+ public | assessment_sessions              | table | postgres
+ public | autonomy_loop_log                | table | postgres
+ public | award_targets                    | table | postgres
+ public | award_targets_enum               | table | postgres
+ public | canon                            | table | postgres
+ public | chat_messages                    | table | postgres
+ public | chat_session_summaries           | table | postgres
+ public | chat_sessions                    | table | postgres
+ public | chips                            | table | postgres
+ public | coach_intelligence               | table | postgres
+ public | coaches                          | table | postgres
+ public | coaching_frameworks              | table | postgres
+ public | coaching_intelligence_extraction | table | postgres
+ public | college_list                     | table | postgres
+ public | context_engineering_logs         | table | postgres
+ public | conversation_state               | table | postgres
+ public | conversation_turns               | table | postgres
+ public | cross_namespace_links            | table | postgres
+ public | deadlines                        | table | postgres
+ public | ec_targets                       | table | postgres
+ public | ec_vitals                        | table | postgres
+ public | emotional_trajectory             | table | postgres
+ public | eq_calibration_stats             | table | postgres
+ public | eq_qa_samples                    | table | postgres
+ public | eq_signal_sets                   | table | postgres
+ public | eq_signals                       | table | postgres
+ public | eq_utterances                    | table | postgres
+ public | essay_progress                   | table | ivylevel_app
+ public | essays                           | table | postgres
+ public | events                           | table | postgres
+ public | evidence_links                   | table | postgres
+ public | execution_rules                  | table | postgres
+ public | fact_kind_rules                  | table | postgres
+ public | fact_kinds                       | table | postgres
+ public | fact_observations                | table | postgres
+ public | fact_priorities                  | table | postgres
+ public | factor_feature_map               | table | postgres
+ public | feature_defs                     | table | postgres
+ public | feature_flags                    | table | postgres
+ public | feature_snapshot_values          | table | postgres
+ public | feature_snapshots                | table | postgres
+ public | framework_kinds                  | table | postgres
+ public | game_plan_milestones             | table | postgres
+ public | game_plan_phases                 | table | postgres
+ public | game_plans                       | table | postgres
+ public | gameplan_events                  | table | postgres
+ public | gameplan_reports                 | table | postgres
+ public | gameplan_revisions               | table | postgres
+ public | growth_events                    | table | postgres
+ public | intelligence_activations         | table | snazir
+ public | intent_classifications           | table | postgres
+ public | interactions                     | table | postgres
+ public | interactions_fts                 | table | postgres
+ public | interactive_sessions             | table | postgres
+ public | ivyready_snapshot_factors        | table | postgres
+ public | ivyready_snapshot_features       | table | postgres
+ public | ivyready_snapshots               | table | postgres
+ public | ivyscore_history                 | table | postgres
+ public | jtbd                             | table | postgres
+ public | jtbd_weekly                      | table | postgres
+ public | kb_chip_links                    | table | postgres
+ public | kb_chips                         | table | postgres
+ public | kb_docs                          | table | postgres
+ public | kb_embeddings                    | table | postgres
+ public | kb_items                         | table | postgres
+ public | kb_scan_cursors                  | table | postgres
+ public | kb_sources                       | table | postgres
+ public | lifecycle_items                  | table | postgres
+ public | moat_ao_perspectives             | table | postgres
+ public | moat_cds_colleges                | table | postgres
+ public | moat_competition_results         | table | postgres
+ public | moat_contributor_stats           | table | postgres
+ public | moat_essay_examples              | table | postgres
+ public | moat_placement_history           | table | postgres
+ public | moat_research_articles           | table | postgres
+ public | moat_rubric_factors              | table | postgres
+ public | moat_school_profiles             | table | postgres
+ public | moat_student_success_patterns    | table | postgres
+ public | moat_student_twins               | table | postgres
+ public | moat_summer_programs             | table | postgres
+ public | moat_tactic_applications         | table | postgres
+ public | moat_tactic_chips                | table | postgres
+ public | multiagent_messages              | table | snazir
+ public | multiagent_sessions              | table | snazir
+ public | narrative_targets                | table | postgres
+ public | notifications                    | table | postgres
+ public | observations                     | table | postgres
+ public | opportunities                    | table | postgres
+ public | outbox                           | table | postgres
+ public | outcomes                         | table | postgres
+ public | outcomes_backup_20250930_151933  | table | postgres
+ public | outcomes_backup_20250930_152339  | table | postgres
+ public | outcomes_backup_20250930_152520  | table | postgres
+ public | outcomes_backup_20250930_152622  | table | postgres
+ public | outcomes_backup_20250930_152919  | table | postgres
+ public | outcomes_backup_20250930_153115  | table | postgres
+ public | outcomes_backup_20250930_153331  | table | postgres
+ public | outcomes_backup_20250930_153430  | table | postgres
+ public | parallel_plans                   | table | postgres
+ public | phase_progression_log            | table | postgres
+ public | plan_events                      | table | postgres
+ public | projects                         | table | postgres
+ public | proof_audit_log                  | table | postgres
+ public | proof_registry                   | table | postgres
+ public | quarterly_reviews                | table | postgres
+ public | query_log                        | table | postgres
+ public | query_trace_artifacts            | table | postgres
+ public | query_trace_events               | table | postgres
+ public | query_traces                     | table | postgres
+ public | question_history                 | table | postgres
+ public | readiness_feature_weights        | table | postgres
+ public | readiness_forecast_features      | table | postgres
+ public | readiness_snapshots              | table | postgres
+ public | reflection_iterations            | table | postgres
+ public | sat_timeline_enum                | table | postgres
+ public | scheduled_jobs                   | table | postgres
+ public | scholarships                     | table | postgres
+ public | session_prep                     | table | postgres
+ public | sessions                         | table | postgres
+ public | sources                          | table | postgres
+ public | strategic_insights               | table | postgres
+ public | strategy_chain_traces            | table | postgres
+ public | student_coach_assignments        | table | postgres
+ public | student_context                  | table | postgres
+ public | student_facts                    | table | postgres
+ public | student_lifecycle_states         | table | postgres
+ public | student_policy_memory            | table | postgres
+ public | student_state                    | table | postgres
+ public | student_tasks                    | table | postgres
+ public | students                         | table | postgres
+ public | system_events                    | table | postgres
+ public | tactic_kinds                     | table | postgres
+ public | tactical_plans                   | table | postgres
+ public | tasks                            | table | postgres
+ public | timeline_events                  | table | postgres
+ public | tone_cue_training                | table | postgres
+ public | trust_cue_training               | table | postgres
+ public | unified_context                  | table | postgres
+ public | users                            | table | postgres
+ public | vital_facts                      | table | postgres
+ public | weekly_execution_plans           | table | postgres
+ public | weekly_progress_snapshots        | table | postgres
+ public | weekly_vitals                    | table | postgres
+(162 rows)
+
+
+📊 Total table count:
+ total_tables 
+--------------
+          162
+(1 row)
+
+
+════════════════════════════════════════════════════════════════════════
+PART 2: FACT TABLE STRUCTURES
+════════════════════════════════════════════════════════════════════════
+
+🏗️  vital_facts table:
+                                                              Table "public.vital_facts"
+      Column       |           Type           | Collation | Nullable |         Default          | Storage  | Compression | Stats target | Description 
+-------------------+--------------------------+-----------+----------+--------------------------+----------+-------------+--------------+-------------
+ fact_id           | uuid                     |           | not null | uuid_generate_v4()       | plain    |             |              | 
+ student_id        | text                     |           | not null |                          | extended |             |              | 
+ kind              | text                     |           | not null |                          | extended |             |              | 
+ value             | text                     |           | not null |                          | extended |             |              | 
+ unit              | text                     |           |          |                          | extended |             |              | 
+ fact_date         | timestamp with time zone |           | not null |                          | plain    |             |              | 
+ source_id         | text                     |           | not null |                          | extended |             |              | 
+ created_ts        | timestamp with time zone |           |          | now()                    | plain    |             |              | 
+ confidence        | fact_confidence          |           | not null | 'high'::fact_confidence  | plain    |             |              | 
+ numeric_value     | integer                  |           |          |                          | plain    |             |              | 
+ modality          | text                     |           |          |                          | extended |             |              | 
+ extraction_method | character varying(50)    |           |          | 'llm'::character varying | extended |             |              | 
+Indexes:
+    "vital_facts_pkey" PRIMARY KEY, btree (fact_id)
+    "idx_facts_kind" btree (kind)
+    "idx_facts_student_date" btree (student_id, fact_date DESC)
+    "idx_vital_facts_student_kind" btree (student_id, kind)
+Check constraints:
+    "act_score_range" CHECK (kind <> 'act_composite'::text OR numeric_value IS NULL OR numeric_value >= 1 AND numeric_value <= 36)
+    "sat_score_range" CHECK (kind <> 'sat_total_score'::text OR numeric_value IS NULL OR numeric_value >= 200 AND numeric_value <= 1600)
+Foreign-key constraints:
+    "vital_facts_kind_fkey" FOREIGN KEY (kind) REFERENCES fact_kinds(kind)
+    "vital_facts_source_id_fkey" FOREIGN KEY (source_id) REFERENCES sources(source_id) ON DELETE RESTRICT
+    "vital_facts_student_id_fkey" FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE
+Access method: heap
+
+
+🏗️  kb_items table:
+                                                                                             Table "public.kb_items"
+      Column      |           Type           | Collation | Nullable |    Default     | Storage  | Compression | Stats target |                                    Description                                    
+------------------+--------------------------+-----------+----------+----------------+----------+-------------+--------------+-----------------------------------------------------------------------------------
+ item_id          | text                     |           | not null |                | extended |             |              | 
+ student_id       | text                     |           | not null |                | extended |             |              | 
+ item_type        | text                     |           | not null |                | extended |             |              | 
+ subtype          | text                     |           |          |                | extended |             |              | 
+ title_name       | text                     |           | not null |                | extended |             |              | 
+ tier1_state      | text                     |           | not null |                | extended |             |              | Primary state: Planned | In Transit | Submitted | Outcome | Archived
+ tier2_substate   | text                     |           |          |                | extended |             |              | Secondary state specific to item_type (e.g., Targeted, Applied, Winner, Finalist)
+ status_detail    | text                     |           |          |                | extended |             |              | 
+ key_metric_type  | text                     |           |          |                | extended |             |              | 
+ key_metric_value | text                     |           |          |                | extended |             |              | 
+ key_metric_unit  | text                     |           |          |                | extended |             |              | 
+ deadline_date    | date                     |           |          |                | plain    |             |              | 
+ event_date       | date                     |           |          |                | plain    |             |              | 
+ submit_date      | date                     |           |          |                | plain    |             |              | 
+ outcome_date     | date                     |           |          |                | plain    |             |              | 
+ owner            | text                     |           |          |                | extended |             |              | 
+ cadence          | text                     |           |          |                | extended |             |              | 
+ evidence_links   | text[]                   |           |          |                | extended |             |              | Array of URLs to proofs, artifacts, confirmations
+ source_ref       | text                     |           | not null |                | extended |             |              | Provenance reference (e.g., Common App UNC, Outcomes.csv row 42, GamePlan v1)
+ confidence       | text                     |           |          | 'medium'::text | extended |             |              | 
+ created_ts       | timestamp with time zone |           |          | now()          | plain    |             |              | 
+ updated_ts       | timestamp with time zone |           |          | now()          | plain    |             |              | 
+ edges            | jsonb                    |           |          | '[]'::jsonb    | extended |             |              | v8.0: JSONB array of {target_id, relation} for self-learning graph
+Indexes:
+    "kb_items_pkey" PRIMARY KEY, btree (item_id)
+    "idx_kb_items_by_student" btree (student_id)
+    "idx_kb_items_edges" gin (edges)
+    "idx_kb_items_type_state" btree (item_type, tier1_state, outcome_date, event_date, submit_date)
+    "kb_items_by_student" btree (student_id)
+    "kb_items_source_ref" btree (source_ref)
+    "kb_items_temporal" btree (student_id, item_type, COALESCE(outcome_date, event_date, submit_date, deadline_date))
+    "kb_items_type_state" btree (item_type, tier1_state, outcome_date, event_date, submit_date)
+Check constraints:
+    "kb_items_confidence_check" CHECK (confidence = ANY (ARRAY['high'::text, 'medium'::text, 'low'::text]))
+    "kb_items_tier1_state_check" CHECK (tier1_state = ANY (ARRAY['Planned'::text, 'In Transit'::text, 'Submitted'::text, 'Outcome'::text, 'Archived'::text]))
+Referenced by:
+    TABLE "cross_namespace_links" CONSTRAINT "cross_namespace_links_source_chip_id_fkey" FOREIGN KEY (source_chip_id) REFERENCES kb_items(item_id) ON DELETE CASCADE
+    TABLE "cross_namespace_links" CONSTRAINT "cross_namespace_links_target_chip_id_fkey" FOREIGN KEY (target_chip_id) REFERENCES kb_items(item_id) ON DELETE CASCADE
+    TABLE "proof_registry" CONSTRAINT "proof_registry_chip_id_fkey" FOREIGN KEY (chip_id) REFERENCES kb_items(item_id) ON DELETE CASCADE
+    TABLE "tone_cue_training" CONSTRAINT "tone_cue_training_chip_id_fkey" FOREIGN KEY (chip_id) REFERENCES kb_items(item_id) ON DELETE CASCADE
+Access method: heap
+
+
+🏗️  fact_kinds table:
+                                         Table "public.fact_kinds"
+   Column    | Type | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+-------------+------+-----------+----------+---------+----------+-------------+--------------+-------------
+ kind        | text |           | not null |         | extended |             |              | 
+ description | text |           |          |         | extended |             |              | 
+Indexes:
+    "fact_kinds_pkey" PRIMARY KEY, btree (kind)
+Referenced by:
+    TABLE "vital_facts" CONSTRAINT "vital_facts_kind_fkey" FOREIGN KEY (kind) REFERENCES fact_kinds(kind)
+Access method: heap
+
+
+🏗️  student_facts table (if exists):
+                                                                       Table "public.student_facts"
+       Column       |            Type             | Collation | Nullable |                  Default                  | Storage  | Compression | Stats target | Description 
+--------------------+-----------------------------+-----------+----------+-------------------------------------------+----------+-------------+--------------+-------------
+ id                 | integer                     |           | not null | nextval('student_facts_id_seq'::regclass) | plain    |             |              | 
+ student_id         | text                        |           | not null |                                           | extended |             |              | 
+ fact_key           | text                        |           | not null |                                           | extended |             |              | 
+ fact_value         | text                        |           | not null |                                           | extended |             |              | 
+ fact_when          | timestamp without time zone |           |          |                                           | plain    |             |              | 
+ provenance_chip_id | text                        |           |          |                                           | extended |             |              | 
+ updated_at         | timestamp without time zone |           | not null | now()                                     | plain    |             |              | 
+Indexes:
+    "student_facts_pkey" PRIMARY KEY, btree (id)
+    "idx_student_facts_student_key" btree (student_id, fact_key)
+Access method: heap
+
+
+🏗️  facts_normalized table (if exists):
+                                    View "public.facts_normalized"
+      Column      |           Type           | Collation | Nullable | Default | Storage  | Description 
+------------------+--------------------------+-----------+----------+---------+----------+-------------
+ fact_id          | uuid                     |           |          |         | plain    | 
+ student_id       | text                     |           |          |         | extended | 
+ kind             | text                     |           |          |         | extended | 
+ value            | text                     |           |          |         | extended | 
+ unit             | text                     |           |          |         | extended | 
+ fact_date        | timestamp with time zone |           |          |         | plain    | 
+ source_id        | text                     |           |          |         | extended | 
+ created_ts       | timestamp with time zone |           |          |         | plain    | 
+ confidence       | fact_confidence          |           |          |         | plain    | 
+ datatype         | fact_datatype            |           |          |         | plain    | 
+ normalized_value | text                     |           |          |         | extended | 
+ is_valid         | boolean                  |           |          |         | plain    | 
+ validation_error | text                     |           |          |         | extended | 
+View definition:
+ SELECT f.fact_id,
+    f.student_id,
+    f.kind,
+    f.value,
+    f.unit,
+    f.fact_date,
+    f.source_id,
+    f.created_ts,
+    f.confidence,
+    r.datatype,
+        CASE
+            WHEN r.datatype = 'int'::fact_datatype THEN
+            CASE
+                WHEN f.value ~ '^\d+$'::text THEN f.value::bigint::text
+                WHEN f.value ~ '^\d+\.\d+$'::text THEN round(f.value::numeric)::bigint::text
+                ELSE NULL::text
+            END
+            WHEN r.datatype = 'float'::fact_datatype THEN
+            CASE
+                WHEN f.value ~ '^\d+(\.\d+)?$'::text THEN f.value::double precision::text
+                ELSE NULL::text
+            END
+            WHEN r.datatype = 'boolean'::fact_datatype THEN
+            CASE
+                WHEN lower(f.value) = ANY (ARRAY['true'::text, 'false'::text, '1'::text, '0'::text, 'yes'::text, 'no'::text, 't'::text, 'f'::text, 'y'::text, 'n'::text]) THEN (lower(f.value) = ANY (ARRAY['true'::text, '1'::text, 'yes'::text, 't'::text, 'y'::text]))::text
+                ELSE NULL::text
+            END
+            WHEN r.datatype = 'date'::fact_datatype THEN
+            CASE
+                WHEN f.value ~ '^\d{4}-\d{2}-\d{2}'::text THEN f.value::date::text
+                ELSE NULL::text
+            END
+            WHEN r.datatype = 'enum'::fact_datatype THEN f.value
+            ELSE f.value
+        END AS normalized_value,
+        CASE
+            WHEN r.kind IS NULL THEN false
+            WHEN r.datatype = ANY (ARRAY['int'::fact_datatype, 'float'::fact_datatype]) THEN
+            CASE
+                WHEN f.value ~ '^\d+(\.\d+)?$'::text THEN (r.min_numeric IS NULL OR f.value::numeric::double precision >= r.min_numeric) AND (r.max_numeric IS NULL OR f.value::numeric::double precision <= r.max_numeric)
+                ELSE false
+            END
+            WHEN r.datatype = 'boolean'::fact_datatype THEN lower(f.value) = ANY (ARRAY['true'::text, 'false'::text, '1'::text, '0'::text, 'yes'::text, 'no'::text, 't'::text, 'f'::text, 'y'::text, 'n'::text])
+            WHEN r.datatype = 'date'::fact_datatype THEN f.value ~ '^\d{4}-\d{2}-\d{2}'::text
+            WHEN r.datatype = 'enum'::fact_datatype THEN r.enum_values IS NULL OR (f.value = ANY (r.enum_values))
+            WHEN r.datatype = 'string'::fact_datatype THEN r.regex IS NULL OR f.value ~ r.regex
+            ELSE false
+        END AS is_valid,
+        CASE
+            WHEN r.kind IS NULL THEN 'Unknown fact kind: '::text || f.kind
+            WHEN (r.datatype = ANY (ARRAY['int'::fact_datatype, 'float'::fact_datatype])) AND NOT f.value ~ '^\d+(\.\d+)?$'::text THEN 'Not a number: '::text || f.value
+            WHEN (r.datatype = ANY (ARRAY['int'::fact_datatype, 'float'::fact_datatype])) AND f.value ~ '^\d+(\.\d+)?$'::text THEN
+            CASE
+                WHEN r.min_numeric IS NOT NULL AND f.value::numeric::double precision < r.min_numeric THEN (('Below minimum '::text || r.min_numeric) || ': '::text) || f.value
+                WHEN r.max_numeric IS NOT NULL AND f.value::numeric::double precision > r.max_numeric THEN (('Above maximum '::text || r.max_numeric) || ': '::text) || f.value
+                ELSE NULL::text
+            END
+            WHEN r.datatype = 'boolean'::fact_datatype AND (lower(f.value) <> ALL (ARRAY['true'::text, 'false'::text, '1'::text, '0'::text, 'yes'::text, 'no'::text, 't'::text, 'f'::text, 'y'::text, 'n'::text])) THEN 'Not a boolean: '::text || f.value
+            WHEN r.datatype = 'date'::fact_datatype AND NOT f.value ~ '^\d{4}-\d{2}-\d{2}'::text THEN 'Not a valid date: '::text || f.value
+            WHEN r.datatype = 'enum'::fact_datatype AND r.enum_values IS NOT NULL AND NOT (f.value = ANY (r.enum_values)) THEN (('Not in allowed values ('::text || array_to_string(r.enum_values, ', '::text)) || '): '::text) || f.value
+            ELSE NULL::text
+        END AS validation_error
+   FROM vital_facts f
+     LEFT JOIN fact_kind_rules r ON f.kind = r.kind;
+
+
+════════════════════════════════════════════════════════════════════════
+PART 3: DATA INVENTORY
+════════════════════════════════════════════════════════════════════════
+
+📊 Record counts per fact table:
+    table_name    | row_count 
+------------------+-----------
+ vital_facts      |       288
+ kb_items         |        63
+ fact_kinds       |       104
+ student_facts    |         0
+ facts_normalized |       288
+(5 rows)
+
+
+📝 Sample vital_facts records:
+               fact_id                | student_id |        kind         |                   value                   | unit |           fact_date           |        source_id        |          created_ts           | confidence | numeric_value | modality | extraction_method 
+--------------------------------------+------------+---------------------+-------------------------------------------+------+-------------------------------+-------------------------+-------------------------------+------------+---------------+----------+-------------------
+ c0cb82fb-5338-4389-864c-93b2a96208e5 | huda-2025  | profile_grade_level | 11th grade                                |      | 2025-11-09 23:14:05.863415-08 | conversation            | 2025-11-09 23:14:05.863508-08 | high       |               | tier_1   | llm
+ 2111e54f-2b48-4cd1-9e99-7d62bd9fc838 | new-huda   | gpa_unweighted      | 3.93                                      |      | 2025-11-11 06:37:46.05721-08  | SRC-ASSESSMENT-new-huda | 2025-11-11 06:37:46.05721-08  | high       |               |          | llm
+ 3f3fd3df-820c-4b36-826e-1e14b16ffb8b | huda-2025  | act_composite       | 15                                        |      | 2023-06-26 00:00:00-07        | SRC-0147                | 2025-09-30 15:35:08.619023-07 | high       |            15 |          | llm
+ 615511e3-5252-469a-899a-b9b809e5569b | huda-2025  | act_composite       | podcast clip, game demo GIF, article link |      | 2023-06-26 00:00:00-07        | SRC-0147                | 2025-09-30 15:35:08.619023-07 | medium     |               |          | llm
+ 575fa96f-f012-4eb5-a8d3-7af12aeeea6a | huda-2025  | act_composite       | 15                                        |      | 2023-07-07 00:00:00-07        | SRC-0148                | 2025-09-30 15:35:08.619023-07 | high       |            15 |          | llm
+(5 rows)
+
+
+📝 Sample kb_items records:
+                item_id                 | student_id |     item_type     | subtype  |                                 title_name                                 | tier1_state | tier2_substate |  status_detail   | key_metric_type | key_metric_value | key_metric_unit | deadline_date | event_date | submit_date | outcome_date | owner | cadence | evidence_links |           source_ref            | confidence |          created_ts          |          updated_ts          | edges 
+----------------------------------------+------------+-------------------+----------+----------------------------------------------------------------------------+-------------+----------------+------------------+-----------------+------------------+-----------------+---------------+------------+-------------+--------------+-------+---------+----------------+---------------------------------+------------+------------------------------+------------------------------+-------
+ award-huda-2025-ncwit-national         | huda-2025  | Award_Competition | national | NCWIT Aspirations in Computing Award - National Awardee                    | Outcome     | Winner         | National Awardee | placement       | National Awardee |                 |               | 2024-03-15 |             | 2024-03-15   |       |         |                | Common App UNC - Honors Section | high       | 2025-10-02 20:45:14.57382-07 | 2025-10-02 20:45:14.57382-07 | []
+ award-huda-2025-ncwit-regional         | huda-2025  | Award_Competition | regional | NCWIT Aspirations in Computing Award - Northern California Regional Winner | Outcome     | Winner         | Regional Winner  | placement       | Regional Winner  |                 |               | 2024-03-15 |             | 2024-03-15   |       |         |                | Common App UNC - Honors Section | high       | 2025-10-02 20:45:14.57382-07 | 2025-10-02 20:45:14.57382-07 | []
+ award-huda-2025-g4c-writing-impact     | huda-2025  | Award_Competition | national | Games for Change Writing Impact Award                                      | Outcome     | Winner         | Winner           | placement       | Winner           |                 |               | 2024-07-20 |             | 2024-07-20   |       |         |                | Common App UNC - Honors Section | high       | 2025-10-02 20:45:14.57382-07 | 2025-10-02 20:45:14.57382-07 | []
+ award-huda-2025-ap-scholar-distinction | huda-2025  | Award_Competition | national | AP Scholar with Distinction                                                | Outcome     | Recipient      | Recipient        | placement       | Recipient        |                 |               | 2024-07-01 |             | 2024-07-01   |       |         |                | Common App UNC - Honors Section | high       | 2025-10-02 20:45:14.57382-07 | 2025-10-02 20:45:14.57382-07 | []
+ award-huda-2025-college-board-rural    | huda-2025  | Award_Competition | national | College Board National Rural and Small Town Award                          | Outcome     | Recipient      | Recipient        | placement       | Recipient        |                 |               | 2024-09-01 |             | 2024-09-01   |       |         |                | Common App UNC - Honors Section | high       | 2025-10-02 20:45:14.57382-07 | 2025-10-02 20:45:14.57382-07 | []
+(5 rows)
+
+
+📚 ALL fact kinds (proven taxonomy):
+psql:scripts/db_forensics.sql:66: ERROR:  column "category" does not exist
+LINE 1: SELECT kind, category, description
+                     ^
+
+📊 Fact kinds by category:
+psql:scripts/db_forensics.sql:72: ERROR:  column "category" does not exist
+LINE 1: SELECT category, COUNT(*) as kind_count
+               ^
+
+════════════════════════════════════════════════════════════════════════
+PART 4: STUDENT DATA PATTERNS
+════════════════════════════════════════════════════════════════════════
+
+👥 Total students with facts:
+ total_students 
+----------------
+              2
+(1 row)
+
+
+📈 Facts per student (top 10):
+ student_id | fact_count 
+------------+------------
+ huda-2025  |        275
+ new-huda   |         13
+(2 rows)
+
+
+🔝 Most common fact kinds:
+            kind            | usage_count 
+----------------------------+-------------
+ coach_session_count        |         219
+ act_composite              |          16
+ ap_score                   |          15
+ sat_total_score            |           4
+ profile_grade_level        |           4
+ portfolio_demo_count       |           3
+ test_integration_test      |           2
+ test_adapter_test          |           2
+ award_won                  |           2
+ test_tier4_test            |           1
+ awards_recommendations     |           1
+ test_tier5_test            |           1
+ activities_project_outcome |           1
+ sat_math                   |           1
+ interests_career_interest  |           1
+ context_academic_stage     |           1
+ gpa_unweighted             |           1
+ sat_ebrw                   |           1
+ activities_volunteer_work  |           1
+ activities_project_work    |           1
+(20 rows)
+
+
+👤 Sample student profile:
+        kind         |                   value                   | confidence |          created_ts           
+---------------------+-------------------------------------------+------------+-------------------------------
+ coach_session_count | True                                      | medium     | 2025-09-30 15:35:08.619023-07
+ coach_session_count | Member/Lead                               | high       | 2025-09-30 15:35:08.619023-07
+ coach_session_count | 4                                         | medium     | 2025-09-30 15:35:08.619023-07
+ coach_session_count | 3                                         | medium     | 2025-09-30 15:35:08.619023-07
+ act_composite       | podcast clip, game demo GIF, article link | medium     | 2025-09-30 15:35:08.619023-07
+ coach_session_count | Participant/Team Lead                     | high       | 2025-09-30 15:35:08.619023-07
+ coach_session_count | 8                                         | medium     | 2025-09-30 15:35:08.619023-07
+ act_composite       | 15                                        | high       | 2025-09-30 15:35:08.619023-07
+ act_composite       | 6                                         | medium     | 2025-09-30 15:35:08.619023-07
+ coach_session_count | 4                                         | medium     | 2025-09-30 15:35:08.619023-07
+ coach_session_count | 20                                        | medium     | 2025-09-30 15:35:08.619023-07
+ coach_session_count | 1                                         | high       | 2025-09-30 15:35:08.619023-07
+ coach_session_count | yes                                       | low        | 2025-09-30 15:35:08.619023-07
+ coach_session_count | 7–10 days                                 | high       | 2025-09-30 15:35:08.619023-07
+ act_composite       | 15                                        | high       | 2025-09-30 15:35:08.619023-07
+ coach_session_count | Volunteer/Instructor                      | high       | 2025-09-30 15:35:08.619023-07
+ ap_score            | 5                                         | medium     | 2025-09-30 15:35:08.619023-07
+ ap_score            | 4                                         | medium     | 2025-09-30 15:35:08.619023-07
+ coach_session_count | 1                                         | medium     | 2025-09-30 15:35:08.619023-07
+ ap_score            | Editor/Journalist                         | high       | 2025-09-30 15:35:08.619023-07
+(20 rows)
+
+
+════════════════════════════════════════════════════════════════════════
+PART 5: ASSESSMENT AGENT TABLES
+════════════════════════════════════════════════════════════════════════
+
+🗣️  conversation_state table:
+                                                                           Table "public.conversation_state"
+          Column           |            Type             | Collation | Nullable |                    Default                     | Storage  | Compression | Stats target | Description 
+---------------------------+-----------------------------+-----------+----------+------------------------------------------------+----------+-------------+--------------+-------------
+ id                        | integer                     |           | not null | nextval('conversation_state_id_seq'::regclass) | plain    |             |              | 
+ student_id                | text                        |           | not null |                                                | extended |             |              | 
+ current_phase             | integer                     |           | not null | 1                                              | plain    |             |              | 
+ current_layer             | integer                     |           | not null | 1                                              | plain    |             |              | 
+ facts_collected           | integer                     |           | not null | 0                                              | plain    |             |              | 
+ message_count             | integer                     |           | not null | 0                                              | plain    |             |              | 
+ questions_asked           | jsonb                       |           |          | '[]'::jsonb                                    | extended |             |              | 
+ conversation_history      | jsonb                       |           |          | '[]'::jsonb                                    | extended |             |              | 
+ session_start             | timestamp without time zone |           |          | CURRENT_TIMESTAMP                              | plain    |             |              | 
+ last_activity             | timestamp without time zone |           |          | CURRENT_TIMESTAMP                              | plain    |             |              | 
+ welcome_sent              | boolean                     |           |          | false                                          | plain    |             |              | 
+ phase_1_completed         | timestamp without time zone |           |          |                                                | plain    |             |              | 
+ phase_2_completed         | timestamp without time zone |           |          |                                                | plain    |             |              | 
+ phase_3_completed         | timestamp without time zone |           |          |                                                | plain    |             |              | 
+ phase_4_completed         | timestamp without time zone |           |          |                                                | plain    |             |              | 
+ created_at                | timestamp without time zone |           |          | CURRENT_TIMESTAMP                              | plain    |             |              | 
+ updated_at                | timestamp without time zone |           |          | CURRENT_TIMESTAMP                              | plain    |             |              | 
+ state_version             | uuid                        |           |          | gen_random_uuid()                              | plain    |             |              | 
+ collected_fact_kinds      | text[]                      |           |          | '{}'::text[]                                   | extended |             |              | 
+ phase_advancement_blocked | boolean                     |           |          | false                                          | plain    |             |              | 
+ missing_required_facts    | text[]                      |           |          | '{}'::text[]                                   | extended |             |              | 
+Indexes:
+    "conversation_state_pkey" PRIMARY KEY, btree (id)
+    "conversation_state_student_id_key" UNIQUE CONSTRAINT, btree (student_id)
+    "idx_conv_state_activity" btree (last_activity)
+    "idx_conv_state_phase" btree (current_phase)
+    "idx_conv_state_student" btree (student_id)
+    "idx_conversation_state_student" btree (student_id)
+    "idx_conversation_state_version" btree (state_version)
+Triggers:
+    trg_update_conversation_state_timestamp BEFORE UPDATE ON conversation_state FOR EACH ROW EXECUTE FUNCTION update_conversation_state_timestamp()
+    update_conversation_state_updated_at BEFORE UPDATE ON conversation_state FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()
+Access method: heap
+
+
+❓ question_history table:
+                                                                        Table "public.question_history"
+       Column        |            Type             | Collation | Nullable |                   Default                    | Storage  | Compression | Stats target | Description 
+---------------------+-----------------------------+-----------+----------+----------------------------------------------+----------+-------------+--------------+-------------
+ id                  | integer                     |           | not null | nextval('question_history_id_seq'::regclass) | plain    |             |              | 
+ student_id          | text                        |           | not null |                                              | extended |             |              | 
+ question_text       | text                        |           | not null |                                              | extended |             |              | 
+ question_normalized | text                        |           | not null |                                              | extended |             |              | 
+ layer               | integer                     |           | not null |                                              | plain    |             |              | 
+ phase               | integer                     |           | not null |                                              | plain    |             |              | 
+ asked_at            | timestamp without time zone |           |          | CURRENT_TIMESTAMP                            | plain    |             |              | 
+Indexes:
+    "question_history_pkey" PRIMARY KEY, btree (id)
+    "idx_question_normalized" btree (question_normalized)
+    "idx_question_student" btree (student_id)
+Access method: heap
+
+
+🐛 assessment_debug_traces table:
+                                                                     Table "public.assessment_debug_traces"
+     Column     |            Type             | Collation | Nullable |                       Default                       | Storage  | Compression | Stats target | Description 
+----------------+-----------------------------+-----------+----------+-----------------------------------------------------+----------+-------------+--------------+-------------
+ id             | integer                     |           | not null | nextval('assessment_debug_traces_id_seq'::regclass) | plain    |             |              | 
+ student_id     | text                        |           | not null |                                                     | extended |             |              | 
+ trace_category | character varying(50)       |           | not null |                                                     | extended |             |              | 
+ message        | text                        |           | not null |                                                     | extended |             |              | 
+ metadata       | jsonb                       |           |          | '{}'::jsonb                                         | extended |             |              | 
+ timestamp      | timestamp without time zone |           |          | CURRENT_TIMESTAMP                                   | plain    |             |              | 
+Indexes:
+    "assessment_debug_traces_pkey" PRIMARY KEY, btree (id)
+    "idx_debug_category" btree (trace_category)
+    "idx_debug_student" btree (student_id)
+    "idx_debug_timestamp" btree ("timestamp")
+Access method: heap
+
+
+📊 Sample conversation states:
+  student_id  | current_phase | current_layer | facts_collected | message_count 
+--------------+---------------+---------------+-----------------+---------------
+ test-debug   |             1 |             1 |               0 |             1
+ test-debug-2 |             1 |             1 |               0 |             1
+ test-debug-3 |             1 |             1 |               0 |             1
+ test-final   |             1 |             1 |               0 |             1
+ 1            |             4 |            27 |             100 |            34
+(5 rows)
+
+
+📊 Question history sample:
+psql:scripts/db_forensics.sql:124: ERROR:  column "normalized_question" does not exist
+LINE 1: SELECT student_id, normalized_question, times_asked, last_as...
+                           ^
+
+════════════════════════════════════════════════════════════════════════
+PART 6: RELATIONSHIPS & INDEXES
+════════════════════════════════════════════════════════════════════════
+
+🔗 Foreign keys on vital_facts:
+       constraint_name       | table_name  | column_name | foreign_table_name | foreign_column_name 
+-----------------------------+-------------+-------------+--------------------+---------------------
+ vital_facts_student_id_fkey | vital_facts | student_id  | students           | student_id
+ vital_facts_kind_fkey       | vital_facts | kind        | fact_kinds         | kind
+ vital_facts_source_id_fkey  | vital_facts | source_id   | sources            | source_id
+(3 rows)
+
+
+📇 Indexes on vital_facts:
+          indexname           |                                              indexdef                                              
+------------------------------+----------------------------------------------------------------------------------------------------
+ vital_facts_pkey             | CREATE UNIQUE INDEX vital_facts_pkey ON public.vital_facts USING btree (fact_id)
+ idx_facts_student_date       | CREATE INDEX idx_facts_student_date ON public.vital_facts USING btree (student_id, fact_date DESC)
+ idx_facts_kind               | CREATE INDEX idx_facts_kind ON public.vital_facts USING btree (kind)
+ idx_vital_facts_student_kind | CREATE INDEX idx_vital_facts_student_kind ON public.vital_facts USING btree (student_id, kind)
+(4 rows)
+
+
+📇 Indexes on kb_items:
+        indexname        |                                                                       indexdef                                                                        
+-------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ kb_items_pkey           | CREATE UNIQUE INDEX kb_items_pkey ON public.kb_items USING btree (item_id)
+ kb_items_by_student     | CREATE INDEX kb_items_by_student ON public.kb_items USING btree (student_id)
+ kb_items_type_state     | CREATE INDEX kb_items_type_state ON public.kb_items USING btree (item_type, tier1_state, outcome_date, event_date, submit_date)
+ kb_items_source_ref     | CREATE INDEX kb_items_source_ref ON public.kb_items USING btree (source_ref)
+ kb_items_temporal       | CREATE INDEX kb_items_temporal ON public.kb_items USING btree (student_id, item_type, COALESCE(outcome_date, event_date, submit_date, deadline_date))
+ idx_kb_items_type_state | CREATE INDEX idx_kb_items_type_state ON public.kb_items USING btree (item_type, tier1_state, outcome_date, event_date, submit_date)
+ idx_kb_items_by_student | CREATE INDEX idx_kb_items_by_student ON public.kb_items USING btree (student_id)
+ idx_kb_items_edges      | CREATE INDEX idx_kb_items_edges ON public.kb_items USING gin (edges)
+(8 rows)
+
+
+════════════════════════════════════════════════════════════════════════
+BONUS: CRITICAL OPERATIONAL DATA
+════════════════════════════════════════════════════════════════════════
+
+⏱️  Most recent activity:
+     table_name     |         latest_record         
+--------------------+-------------------------------
+ vital_facts        | 2025-11-11 06:39:00.302107-08
+ conversation_state | 2025-11-11 06:39:10.158165-08
+(2 rows)
+
+
+📊 Student enrollment status:
+psql:scripts/db_forensics.sql:173: ERROR:  column "created_at" does not exist
+LINE 1: SELECT email, full_name, created_at
+                                 ^
+HINT:  Perhaps you meant to reference the column "students.created_ts".
+
+🎯 Facts collected in last 24 hours:
+ recent_facts 
+--------------
+           13
+(1 row)
+
+
+════════════════════════════════════════════════════════════════════════
+FORENSICS COMPLETE ✅
+════════════════════════════════════════════════════════════════════════

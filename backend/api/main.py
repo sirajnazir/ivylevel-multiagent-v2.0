@@ -39,6 +39,9 @@ from api.routers import (
     traces  # NEW: Deep trace endpoints
 )
 
+# V2.0 Agent Routes
+from api.v2.routes.agents import router as agents_v2_router
+
 app.include_router(assessment.router)
 app.include_router(students.router)
 app.include_router(gameplan.router)
@@ -51,6 +54,9 @@ app.include_router(orchestration.router)
 app.include_router(auth.router)
 app.include_router(traces.router)  # NEW: Deep trace endpoints
 app.include_router(intelligence_trace.router)
+
+# V2.0 Agent Routes
+app.include_router(agents_v2_router)
 
 
 # WebSocket endpoint for real-time updates

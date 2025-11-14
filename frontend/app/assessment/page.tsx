@@ -33,22 +33,152 @@ import {
   IvyScoreData,
   GapDimension,
 } from '@/components/agent-ui';
+import { DebugTraceViewer } from '@/components/assessment/DebugTraceViewer';
+import { CitationDisplay } from '@/components/assessment/CitationDisplay';
 
 export default function AssessmentPage() {
   const { student, loading } = useStudent();
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: '1',
-      role: 'agent',
-      content: `Hi! I'm the Assessment Agent. I'll help you understand your current profile and identify areas for improvement. Let's start by discussing your academic background. What grade are you in?`,
-      timestamp: new Date(),
-      agentType: 'assessment',
-    },
-  ]);
+
+  // ✅ Start with EMPTY messages - backend provides welcome
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isTyping, setIsTyping] = useState(false);
+  const [isLoadingWelcome, setIsLoadingWelcome] = useState(true);
   const [ivyScoreData, setIvyScoreData] = useState<IvyScoreData | null>(null);
   const [gapAnalysis, setGapAnalysis] = useState<GapDimension[]>([]);
   const [dataLoading, setDataLoading] = useState(true);
+
+  // ✅ Load conversation state (existing or trigger welcome for new)
+  useEffect(() => {
+    let isSubscribed = true;  // ✅ Prevent race conditions from double-render
+
+    const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+    const verifyStateVersion = async (retryCount = 0): Promise<boolean> => {
+      const expectedVersion = sessionStorage.getItem('expected_state_version');
+
+      if (!expectedVersion) {
+        console.log('[STATE] No version to verify, loading normally');
+        return true; // No verification needed
+      }
+
+      if (!student?.id) return false;
+
+      try {
+        const status = await api.assessment.getStatus(student.id);
+
+        if (status.state_version === expectedVersion) {
+          console.log('[STATE] ✓ Version verified:', expectedVersion);
+          sessionStorage.removeItem('expected_state_version');
+          return true;
+        }
+
+        // Version mismatch - retry up to 5 times
+        if (retryCount < 5) {
+          console.log('[STATE] Version mismatch, retrying...', {
+            expected: expectedVersion,
+            actual: status.state_version,
+            attempt: retryCount + 1
+          });
+          await sleep(100);
+          return verifyStateVersion(retryCount + 1);
+        }
+
+        // Give up after 5 retries
+        console.warn('[STATE] ⚠ Version verification timeout after 5 retries');
+        sessionStorage.removeItem('expected_state_version');
+        return true; // Proceed anyway
+      } catch (error) {
+        console.error('[STATE] Verification error:', error);
+        return true; // Proceed on error
+      }
+    };
+
+    const loadConversation = async () => {
+      if (!student?.id) return;
+
+      setIsLoadingWelcome(true);
+
+      try {
+        // NEW: Verify state version before loading
+        const versionVerified = await verifyStateVersion();
+        if (!versionVerified || !isSubscribed) return;
+
+        // First, check if conversation state exists
+        const stateResponse = await api.assessment.getStatus(student.id);
+
+        // ✅ Check if still subscribed (component not unmounted)
+        if (!isSubscribed) return;
+
+        if (stateResponse.message_count > 0 && stateResponse.conversation_history?.length > 0) {
+          // ✅ Existing conversation - load history
+          console.log('Loading existing conversation:', stateResponse.message_count, 'messages');
+
+          const loadedMessages: ChatMessage[] = stateResponse.conversation_history.map((msg: any, idx: number) => ({
+            id: (idx + 1).toString(),
+            role: msg.role === 'user' ? 'user' : 'agent',
+            content: msg.content,
+            timestamp: new Date(msg.timestamp || Date.now()),
+            agentType: msg.role === 'assistant' ? 'assessment' : undefined,
+          }));
+
+          setMessages(loadedMessages);
+        } else {
+          // ✅ New conversation - trigger welcome
+          console.log('New conversation - triggering welcome');
+
+          const response = await api.assessment.sendMessage(student.id, 'Hi');
+
+          // ✅ Check if still subscribed after async call
+          if (!isSubscribed) return;
+
+          const welcomeMessage: ChatMessage = {
+            id: '1',
+            role: 'agent',
+            content: response.response,  // ✅ Backend's structured welcome
+            timestamp: new Date(),
+            agentType: 'assessment',
+            citations: response.citations,  // v1.5: Include citations
+          };
+
+          setMessages([welcomeMessage]);
+        }
+      } catch (error) {
+        console.error('Error loading conversation:', error);
+        console.error('Error details:', {
+          message: error?.message,
+          status: error?.status,
+          details: error?.details,
+          studentId: student?.id,
+          type: typeof error,
+          keys: error ? Object.keys(error) : []
+        });
+
+        if (!isSubscribed) return;
+
+        // Fallback message if backend fails
+        const fallbackMessage: ChatMessage = {
+          id: '1',
+          role: 'agent',
+          content: 'Welcome! I had trouble loading. Please refresh the page.',
+          timestamp: new Date(),
+          agentType: 'assessment',
+        };
+
+        setMessages([fallbackMessage]);
+      } finally {
+        if (isSubscribed) {
+          setIsLoadingWelcome(false);
+        }
+      }
+    };
+
+    loadConversation();
+
+    // ✅ Cleanup function - prevents double API calls in StrictMode
+    return () => {
+      isSubscribed = false;
+    };
+  }, [student?.id]);
 
   // Fetch IvyScore and gap analysis data from API
   useEffect(() => {
@@ -131,6 +261,7 @@ export default function AssessmentPage() {
         content: response.response,
         timestamp: new Date(),
         agentType: 'assessment',
+        citations: response.citations, // v1.5: Include intelligence citations
       };
 
       setMessages((prev) => [...prev, agentMessage]);
@@ -152,7 +283,8 @@ export default function AssessmentPage() {
     }
   };
 
-  if (loading || dataLoading) {
+  // ✅ Show loading while fetching welcome message OR initial data
+  if (loading || dataLoading || isLoadingWelcome) {
     return (
       <div className="container mx-auto px-4 py-8">
         <Skeleton height="3rem" className="mb-6" />
@@ -160,6 +292,11 @@ export default function AssessmentPage() {
           <Skeleton height="400px" className="lg:col-span-2" />
           <Skeleton height="400px" />
         </div>
+        {isLoadingWelcome && (
+          <div className="mt-4 text-center text-sm text-gray-500">
+            Loading Assessment Agent...
+          </div>
+        )}
       </div>
     );
   }
@@ -227,6 +364,25 @@ export default function AssessmentPage() {
           </div>
 
           <GapAnalysisGrid dimensions={gapAnalysis} />
+        </div>
+      )}
+
+      {/* Debug Trace Viewer - Development Only */}
+      {process.env.NEXT_PUBLIC_ENABLE_TRACES === 'true' && student?.id && (
+        <div className="mb-8">
+          <div className="mb-6">
+            <h2 className="text-2xl font-bold text-gray-900">
+              Debug Traces
+            </h2>
+            <p className="text-gray-600 text-sm mt-1">
+              Real-time view of Assessment Agent operations and decision-making
+            </p>
+          </div>
+          <DebugTraceViewer
+            studentId={student.id}
+            autoRefresh={true}
+            refreshInterval={5000}
+          />
         </div>
       )}
 

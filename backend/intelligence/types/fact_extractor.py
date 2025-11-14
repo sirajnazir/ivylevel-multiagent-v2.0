@@ -7,14 +7,10 @@ With this, it becomes an intelligent coach that builds a student profile.
 from typing import Dict, List, Any
 from intelligence.types.base import BaseIntelligenceType
 from anthropic import Anthropic
-import os
 import time
 import json
-from dotenv import load_dotenv
+from core.env_config import ANTHROPIC_API_KEY
 from utils.logger import intelligence_logger
-
-# Load environment variables
-load_dotenv()
 
 class FactExtractor(BaseIntelligenceType):
     """TYPE-085: Extract structured facts from messages"""
@@ -25,7 +21,7 @@ class FactExtractor(BaseIntelligenceType):
             name="Fact Extractor",
             description="Extracts structured facts from student messages"
         )
-        self.anthropic = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+        self.anthropic = Anthropic(api_key=ANTHROPIC_API_KEY)
 
         # Fact categories (from Jenny's coaching methodology)
         self.categories = {

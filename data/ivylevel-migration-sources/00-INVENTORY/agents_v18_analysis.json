@@ -1,0 +1,379 @@
+[
+  {
+    "agent_name": "AssessmentAgent",
+    "version": "v18/v29.8",
+    "file_path": "/Users/snazir/ivylevel-platform-v10/services/agent-framework/src/agents/v18/AssessmentAgentV3ConversationalRealtime.ts",
+    "file_size_bytes": 127806,
+    "last_modified": "2025-11-07",
+    "intelligence_types_used": [
+      "TYPE-080",
+      "TYPE-081",
+      "TYPE-082",
+      "TYPE-083",
+      "TYPE-085",
+      "TYPE-086"
+    ],
+    "main_responsibilities": [
+      "4-Phase conversational assessment flow (adaptive questions based on detected gaps)",
+      "IvyScore calculation (hidden probability modeling)",
+      "Gap analysis with P0/P1/P2 prioritization",
+      "Potential indicator extraction (hidden strengths)",
+      "Rubric-based scoring (5-dimension assessment rubric)",
+      "Conversational response generation with 27 EQ layers",
+      "Assessment-to-GamePlan handover orchestration",
+      "A2A (Agent-to-Agent) handover payload generation"
+    ],
+    "key_features": [
+      "27 layers of emotional intelligence extracted from 11 real coaching sessions",
+      "Jenny's Linguistic DNA (exact word choices and phrasing patterns)",
+      "7 simultaneous personas (therapist, admissions officer, parent whisperer, etc.)",
+      "Rapid diagnostic cascade with affirmation",
+      "Family dynamics probing and parent navigation matrix",
+      "Vulnerability ladder for progressive information sharing",
+      "Time reality confrontation (168-hour architecture)",
+      "Cushioned critique technique for constructive feedback",
+      "Hidden demographic reality analysis",
+      "Identity synthesis in 12 seconds",
+      "Immediate strategy pivot for alternative pathways",
+      "Real-time adaptive question generation",
+      "Confidence progression architecture (min 5 → min 90)",
+      "Probability calculations for award/program placement",
+      "Transformation engine (metaphor → identity → strategy)"
+    ],
+    "dependencies": [
+      "BaseAgentWithIntelligence",
+      "FactStore",
+      "IntelligenceRegistry",
+      "A2AOrchestrator",
+      "AssessmentFactTracker",
+      "AssessmentQuestionGenerator",
+      "DynamicQuestionGenerator",
+      "ConversationTracer",
+      "UniversalFact",
+      "FactDerivationEngine",
+      "HandoverValidator"
+    ],
+    "base_class": "BaseAgentWithIntelligence",
+    "domain": "assessment",
+    "architecture_type": "Intelligence Types Architecture v3.0"
+  },
+  {
+    "agent_name": "GamePlanAgent",
+    "version": "v18/v29.4",
+    "file_path": "/Users/snazir/ivylevel-platform-v10/services/agent-framework/src/agents/v18/GamePlanAgentV3.ts",
+    "file_size_bytes": 38673,
+    "last_modified": "2025-11-05",
+    "intelligence_types_used": [
+      "TYPE-001",
+      "TYPE-002",
+      "TYPE-003",
+      "TYPE-004",
+      "TYPE-006",
+      "TYPE-007",
+      "TYPE-085",
+      "TYPE-086",
+      "TYPE-020"
+    ],
+    "main_responsibilities": [
+      "Initial strategic plan creation (post-assessment)",
+      "Quarterly reviews and adaptive replanning",
+      "Event-driven pivots (awards won/lost, program accepted/rejected)",
+      "Parallel plan management for undecided students",
+      "Time architecture and capacity planning",
+      "Multi-agent delegation to Awards and Extracurriculars agents",
+      "Handover payload integration from Assessment Agent"
+    ],
+    "key_features": [
+      "Game Plan Synthesis using identity fusion + aptitude + passion + service",
+      "Weak spot prioritization with gap × weight × urgency scoring",
+      "93-week timeline framework divided into 9 quarters",
+      "Multi-path convergence for parallel planning",
+      "Quarterly adaptation based on progress",
+      "168-hour weekly framework with ROI optimization",
+      "A2A handover intelligence integration (TYPE-085/086 from Assessment)",
+      "Awards and Extracurriculars agent delegation (v29.6)",
+      "Top 5 Strategic Awards synthesis",
+      "Extracurricular Portfolio Analysis with tier distribution",
+      "Trinity Score calculation (Aptitude × Passion × Service)",
+      "Cookie-cutter risk assessment",
+      "Narrative alignment scoring"
+    ],
+    "dependencies": [
+      "BaseAgentWithIntelligence",
+      "FactStore",
+      "FactSet",
+      "IntelligenceRegistry",
+      "AgentDelegator",
+      "HandoverPayloadExtractor",
+      "FactCategoryMapper",
+      "pg.Pool"
+    ],
+    "base_class": "BaseAgentWithIntelligence",
+    "domain": "game-plan",
+    "architecture_type": "Intelligence Types Architecture v3.0",
+    "delegation_targets": [
+      "AwardsAgent",
+      "ExtracurricularsAgent"
+    ]
+  },
+  {
+    "agent_name": "ExecutionAgent",
+    "version": "v18/v29.8",
+    "file_path": "/Users/snazir/ivylevel-platform-v10/services/agent-framework/src/agents/v18/ExecutionAgent.ts",
+    "file_size_bytes": 33430,
+    "last_modified": "2025-11-04",
+    "intelligence_types_used": [
+      "TYPE-049",
+      "TYPE-050",
+      "TYPE-051",
+      "TYPE-052",
+      "TYPE-053",
+      "TYPE-054",
+      "TYPE-055",
+      "TYPE-056",
+      "TYPE-057",
+      "TYPE-058",
+      "TYPE-059",
+      "TYPE-060",
+      "TYPE-061",
+      "TYPE-062",
+      "TYPE-063",
+      "TYPE-020"
+    ],
+    "main_responsibilities": [
+      "Weekly execution tactics and outcome engineering",
+      "Task decomposition and execution ladders",
+      "Progress velocity and momentum tracking",
+      "Proof engineering and achievement documentation",
+      "Application mastery rail management (5-lane throughput)",
+      "Letter of Recommendation cultivation (4-touch sequence)",
+      "Seasonal energy allocation (explore vs exploit balance)",
+      "Narrative harmonization across applications",
+      "Qualitative transformation tracking",
+      "Multi-agent delegation for specialist insights",
+      "Blocking detection and escalation"
+    ],
+    "key_features": [
+      "Execution Ladder Navigation (9 rungs from start to submission)",
+      "Outcome Engineering with high-density outcome prioritization",
+      "Task Decomposition into executable items and sub-tasks",
+      "Portfolio Operating Cadence (daily rhythm management)",
+      "Metric Ladder M0→M4 milestone progression",
+      "Proof Engineering with 6-component proofpack assembly",
+      "Application Mastery Rail with 5 parallel lanes",
+      "LoR Engineering with 4-touch recommender cultivation",
+      "Narrative Harmonization with contradiction detection",
+      "Qualitative Transformation with confidence progression",
+      "Progress Velocity trending week-over-week",
+      "Blocking Detection with escalation strategies",
+      "Time Architecture capacity stress testing",
+      "Seasonal Energy Allocation with explore/exploit ratio",
+      "Next Actions prioritization"
+    ],
+    "dependencies": [
+      "BaseAgentWithIntelligence",
+      "FactStore",
+      "FactSet",
+      "IntelligenceRegistry",
+      "createLogger"
+    ],
+    "base_class": "BaseAgentWithIntelligence",
+    "domain": "execution",
+    "architecture_type": "Intelligence Types Architecture v3.0",
+    "total_intelligence_types": 15
+  },
+  {
+    "agent_name": "ExtracurricularsAgent",
+    "version": "v18/v29.7",
+    "file_path": "/Users/snazir/ivylevel-platform-v10/services/agent-framework/src/agents/v18/ExtracurricularsAgentRefactored.ts",
+    "file_size_bytes": 32806,
+    "last_modified": "2025-11-04",
+    "intelligence_types_used": [
+      "TYPE-013",
+      "TYPE-014",
+      "TYPE-015",
+      "TYPE-016",
+      "TYPE-017",
+      "TYPE-019",
+      "TYPE-020"
+    ],
+    "main_responsibilities": [
+      "Extracurricular portfolio optimization (10-slot Common App strategy)",
+      "Activity tier classification (T1-T4 prestige levels)",
+      "Narrative synthesis and identity fusion alignment",
+      "Impact engineering with evidence ladder escalation",
+      "Time mathematics validation (168-hour architecture)",
+      "Cookie-cutter profile detection and differentiation",
+      "Trinity score evaluation (Aptitude × Passion × Service)",
+      "Gap analysis and prioritized recommendations",
+      "Portfolio audit and health assessment"
+    ],
+    "key_features": [
+      "Activity tier classification: T1 (national), T2 (regional), T3 (school), T4 (generic)",
+      "Cookie-cutter score detection with 5 red flags",
+      "Narrative alignment scoring (0-100%)",
+      "Profile Trinity scoring (Aptitude/Passion/Service each 0-10)",
+      "Hours validation against 168-hour architecture",
+      "Impact level diagnosis (M0-M4: built only → media validation)",
+      "Leadership gap analysis and recommendations",
+      "Tier audit with competitive diagnosis",
+      "Demographic stereotype detection",
+      "Self-initiated project prioritization",
+      "Measurable impact quantification",
+      "Activity pruning recommendations",
+      "Regional/national reach optimization"
+    ],
+    "dependencies": [
+      "BaseAgentWithIntelligence",
+      "FactStore",
+      "FactSet",
+      "IntelligenceRegistry",
+      "createLogger"
+    ],
+    "base_class": "BaseAgentWithIntelligence",
+    "domain": "extracurriculars",
+    "architecture_type": "Intelligence Types Architecture v3.0"
+  },
+  {
+    "agent_name": "AwardsAgent",
+    "version": "v18/v18.1",
+    "file_path": "/Users/snazir/ivylevel-platform-v10/services/agent-framework/src/agents/v18/AwardsAgentRefactored.ts",
+    "file_size_bytes": 11087,
+    "last_modified": "2025-11-04",
+    "intelligence_types_used": [
+      "TYPE-017",
+      "TYPE-022",
+      "TYPE-023",
+      "TYPE-024",
+      "TYPE-025",
+      "TYPE-026",
+      "TYPE-027",
+      "TYPE-020"
+    ],
+    "main_responsibilities": [
+      "Award opportunity scoring and ranking (4-dimension matrix)",
+      "Quick wins strategy generation (8-week momentum engine)",
+      "Opportunity pipeline maintenance (1.2 opportunities/interaction)",
+      "Past winner reverse engineering",
+      "Strategic award positioning",
+      "Award arbitrage system analysis",
+      "Portfolio rule application (70/20/10 distribution)"
+    ],
+    "key_features": [
+      "4-dimension award scoring: Alignment (×3) + Odds (×2) + Prestige (×2) + Essay Reuse (×1)",
+      "NCWIT 70% win probability modeling",
+      "Congressional App 60% win probability modeling",
+      "8-week momentum engine (Foundation → Recognition → Scale)",
+      "Quick wins identification and strategic planning",
+      "Task multiplication (5X Formula) shared with Extracurriculars",
+      "Content recycling matrix for essay reuse",
+      "70/20/10 portfolio rule application",
+      "Award tier classification",
+      "Opportunity pipeline health tracking"
+    ],
+    "dependencies": [
+      "BaseAgentWithIntelligence",
+      "FactStore",
+      "FactSet",
+      "IntelligenceRegistry",
+      "createLogger"
+    ],
+    "base_class": "BaseAgentWithIntelligence",
+    "domain": "awards",
+    "architecture_type": "Intelligence Types Architecture v3.0"
+  },
+  {
+    "agent_name": "ScholarshipsAgent",
+    "version": "v18/v30.1",
+    "file_path": "/Users/snazir/ivylevel-platform-v10/services/agent-framework/src/agents/v18/ScholarshipsAgent.ts",
+    "file_size_bytes": 14158,
+    "last_modified": "2025-11-04",
+    "intelligence_types_used": [
+      "TYPE-031",
+      "TYPE-032",
+      "TYPE-033",
+      "TYPE-020"
+    ],
+    "main_responsibilities": [
+      "Scholarship opportunity scoring and ranking (4-dimension matrix)",
+      "Application timeline strategy (2-week deadline windows)",
+      "Financial aid package analysis (need-based + merit + external)",
+      "Stacking opportunity identification",
+      "Negotiation leverage building",
+      "EFC estimation and financial aid optimization"
+    ],
+    "key_features": [
+      "4-dimension scholarship scoring: Eligibility (×4) + Award Amount (×3) + Win Odds (×2) + Essay Reuse (×1)",
+      "Scholarship selection matrix with total potential aid calculation",
+      "Application timeline with deadline window batching",
+      "Quick wins identification (high award + high probability)",
+      "Reach opportunities (high award value despite lower odds)",
+      "Financial profile analysis (EFC, need level, merit competitiveness)",
+      "College aid package comparison and estimation",
+      "Stacking policy intelligence (full vs partial vs no stacking)",
+      "Negotiation leverage points",
+      "Pacing recommendations and conflict alerts",
+      "Pell Grant eligibility determination"
+    ],
+    "dependencies": [
+      "BaseAgentWithIntelligence",
+      "FactStore",
+      "FactSet",
+      "IntelligenceRegistry",
+      "createLogger"
+    ],
+    "base_class": "BaseAgentWithIntelligence",
+    "domain": "scholarships",
+    "architecture_type": "Intelligence Types Architecture v3.0",
+    "total_intelligence_types": 3
+  },
+  {
+    "agent_name": "SummerProgramsAgent",
+    "version": "v18/v30.1",
+    "file_path": "/Users/snazir/ivylevel-platform-v10/services/agent-framework/src/agents/v18/SummerProgramsAgentRefactored.ts",
+    "file_size_bytes": 16005,
+    "last_modified": "2025-11-04",
+    "intelligence_types_used": [
+      "TYPE-028",
+      "TYPE-029",
+      "TYPE-030",
+      "TYPE-020"
+    ],
+    "main_responsibilities": [
+      "Summer program selection and ranking (multi-dimensional matrix)",
+      "Strategic application timeline generation (deadline clustering)",
+      "Cost-benefit and ROI analysis",
+      "Reach/match/safety program balancing",
+      "Essay reuse opportunity identification",
+      "Program tier classification and selectivity assessment"
+    ],
+    "key_features": [
+      "Multi-dimensional program scoring: Alignment (×4) + Selectivity_Fit (×3) + Impact (×3) + Feasibility (×2)",
+      "Program tier classification: T1 (<5% admit), T2 (5-25%), T3 (25-50%), T4 (>50%)",
+      "Elite programs (RSI, TASP, SSP, Telluride) identification",
+      "Deadline clustering for batch application strategy",
+      "Reach/match/safety portfolio balancing (2:3:2 ratio)",
+      "ROI analysis with high/medium/low/negative categories",
+      "Admissions impact points scoring",
+      "Learning value scoring",
+      "Financial cost assessment",
+      "Time cost (hours) estimation",
+      "Essay reuse potential calculation",
+      "Program fit scoring (0-10 scale)",
+      "Application velocity tracking (60%+ completion target)",
+      "Portfolio balance summary",
+      "Selectivity category formatting"
+    ],
+    "dependencies": [
+      "BaseAgentWithIntelligence",
+      "FactStore",
+      "FactSet",
+      "IntelligenceRegistry",
+      "createLogger"
+    ],
+    "base_class": "BaseAgentWithIntelligence",
+    "domain": "summer-programs",
+    "architecture_type": "Intelligence Types Architecture v3.0",
+    "total_intelligence_types": 3
+  }
+]

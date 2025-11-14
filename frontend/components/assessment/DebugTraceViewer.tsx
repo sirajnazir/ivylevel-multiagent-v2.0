@@ -7,10 +7,9 @@
  */
 
 import React, { useState, useEffect } from 'react'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { RefreshCw, Filter, Download } from 'lucide-react'
+import { Card, CardHeader, CardBody } from '@/components/primitives'
+import { Badge } from '@/components/primitives'
+import { Button } from '@/components/primitives'
 
 interface DebugTrace {
   category: string
@@ -54,8 +53,8 @@ export function DebugTraceViewer({
       setError(null)
 
       const url = selectedCategory
-        ? `/api/assessment/student/${studentId}/traces?category=${selectedCategory}&limit=100`
-        : `/api/assessment/student/${studentId}/traces?limit=100`
+        ? `http://localhost:8000/api/assessment/student/${studentId}/traces?category=${selectedCategory}&limit=100`
+        : `http://localhost:8000/api/assessment/student/${studentId}/traces?limit=100`
 
       const response = await fetch(url)
 
@@ -95,12 +94,15 @@ export function DebugTraceViewer({
   }
 
   const categories = Array.from(new Set(traces.map(t => t.category)))
+  const filteredTraces = selectedCategory
+    ? traces.filter(t => t.category === selectedCategory)
+    : traces
 
   return (
     <Card className="w-full">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-lg">Debug Traces</CardTitle>
+      <CardHeader
+        title="Debug Traces"
+        action={
           <div className="flex gap-2">
             <Button
               variant="outline"
@@ -108,8 +110,7 @@ export function DebugTraceViewer({
               onClick={fetchTraces}
               disabled={loading}
             >
-              <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-              Refresh
+              🔄 {loading ? 'Loading...' : 'Refresh'}
             </Button>
             <Button
               variant="outline"
@@ -117,16 +118,17 @@ export function DebugTraceViewer({
               onClick={exportTraces}
               disabled={traces.length === 0}
             >
-              <Download className="h-4 w-4 mr-2" />
-              Export
+              📥 Export
             </Button>
           </div>
-        </div>
+        }
+      />
 
+      <CardBody>
         {/* Category Filters */}
-        <div className="flex flex-wrap gap-2 mt-4">
+        <div className="flex flex-wrap gap-2 mb-4">
           <Button
-            variant={selectedCategory === null ? "default" : "outline"}
+            variant={selectedCategory === null ? "primary" : "outline"}
             size="sm"
             onClick={() => setSelectedCategory(null)}
           >
@@ -135,25 +137,23 @@ export function DebugTraceViewer({
           {categories.map(category => (
             <Button
               key={category}
-              variant={selectedCategory === category ? "default" : "outline"}
+              variant={selectedCategory === category ? "primary" : "outline"}
               size="sm"
               onClick={() => setSelectedCategory(category)}
             >
-              <span className={`w-2 h-2 rounded-full mr-2 ${CATEGORY_COLORS[category] || 'bg-gray-400'}`} />
+              <span className={`inline-block w-2 h-2 rounded-full mr-2 ${CATEGORY_COLORS[category] || 'bg-gray-400'}`} />
               {category} ({traces.filter(t => t.category === category).length})
             </Button>
           ))}
         </div>
-      </CardHeader>
 
-      <CardContent>
         {error && (
           <div className="bg-red-50 border border-red-200 rounded p-4 mb-4">
             <p className="text-red-800 text-sm">{error}</p>
           </div>
         )}
 
-        {traces.length === 0 && !loading && !error && (
+        {filteredTraces.length === 0 && !loading && !error && (
           <div className="text-center py-8 text-gray-500">
             No traces available yet. Start a conversation to see debug traces.
           </div>
@@ -161,15 +161,15 @@ export function DebugTraceViewer({
 
         {/* Trace List */}
         <div className="space-y-2 max-h-[600px] overflow-y-auto">
-          {traces.map((trace, index) => (
+          {filteredTraces.map((trace, index) => (
             <div
               key={index}
-              className="border rounded-lg p-3 hover:bg-gray-50 transition-colors"
+              className="border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors"
             >
               <div className="flex items-start justify-between mb-2">
-                <Badge className={`${CATEGORY_COLORS[trace.category] || 'bg-gray-500'} text-white`}>
+                <span className={`inline-block px-2 py-1 text-xs font-semibold text-white rounded ${CATEGORY_COLORS[trace.category] || 'bg-gray-500'}`}>
                   {trace.category}
-                </Badge>
+                </span>
                 <span className="text-xs text-gray-500">
                   {new Date(trace.timestamp).toLocaleTimeString()}
                 </span>
@@ -182,7 +182,7 @@ export function DebugTraceViewer({
                   <summary className="cursor-pointer text-gray-600 hover:text-gray-900">
                     Metadata ({Object.keys(trace.metadata).length} fields)
                   </summary>
-                  <pre className="mt-2 p-2 bg-gray-100 rounded overflow-x-auto">
+                  <pre className="mt-2 p-2 bg-gray-100 rounded overflow-x-auto text-xs">
                     {JSON.stringify(trace.metadata, null, 2)}
                   </pre>
                 </details>
@@ -190,7 +190,7 @@ export function DebugTraceViewer({
             </div>
           ))}
         </div>
-      </CardContent>
+      </CardBody>
     </Card>
   )
 }

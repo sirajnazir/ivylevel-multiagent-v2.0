@@ -38,6 +38,8 @@ export interface AuthTokens {
   access_token: string;
   refresh_token: string;
   token_type: string;
+  state_version?: string;  // NEW: State version from login
+  state_cleared?: boolean; // NEW: Whether state was cleared
 }
 
 export interface LoginCredentials {
@@ -219,6 +221,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       const data = await response.json();
       storeTokens(data);
+
+      // NEW: Capture state_version for verification
+      if (data.state_version) {
+        console.log('[AUTH] State version received:', data.state_version);
+        sessionStorage.setItem('expected_state_version', data.state_version);
+      }
+
+      if (data.state_cleared) {
+        console.log('[AUTH] State was cleared on login');
+      }
 
       const userData = await fetchUser(data.access_token);
       if (!userData) {

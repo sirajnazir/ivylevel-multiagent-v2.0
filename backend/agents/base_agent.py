@@ -8,11 +8,7 @@ from typing import Dict, List, Any, Optional
 from memory.memory_system import MemorySystem
 from intelligence.registry import intelligence_registry
 from anthropic import Anthropic
-import os
-from dotenv import load_dotenv
-
-# Load environment variables
-load_dotenv()
+from core.env_config import ANTHROPIC_API_KEY
 
 class BaseAgent(ABC):
     """Base class for all agents
@@ -38,8 +34,8 @@ class BaseAgent(ABC):
         # Initialize memory system
         self.memory = MemorySystem(student_id, db_session)
 
-        # Initialize LLM client
-        self.anthropic = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+        # Initialize LLM client (API key from centralized config)
+        self.anthropic = Anthropic(api_key=ANTHROPIC_API_KEY)
 
         # Load intelligence types for this agent
         self.intelligence_types = intelligence_registry.get_by_agent(agent_name)

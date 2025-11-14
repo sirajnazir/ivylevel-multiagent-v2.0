@@ -61,6 +61,8 @@ class TokenResponse(BaseModel):
     refresh_token: str
     token_type: str = "bearer"
     expires_in: int
+    state_version: Optional[str] = None
+    state_cleared: bool = False
 
 
 class RefreshRequest(BaseModel):
@@ -289,12 +291,16 @@ async def login(
 
         # HARD REQUIREMENT: Reset new-huda account data on every login
         # This ensures clean slate for testing assessment progression
+        new_state_version = None
+        state_cleared = False
+
         if request.email == "new-huda@ivylevel.com" or user.email == "new-huda@ivylevel.com":
-            logger.info(f"[AUTO-RESET] Resetting all data for new-huda account")
+            logger.info(f"[AUTO-RESET] Using state_transaction for new-huda reset")
             try:
                 # Import here to avoid circular dependency
                 import psycopg2
                 import os
+                from state.manager import state_transaction, StateTransactionError
 
                 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/ivylevel")
                 db_conn = psycopg2.connect(DATABASE_URL)
@@ -303,29 +309,67 @@ async def login(
                 # Get student_id for new-huda
                 student_id = "new-huda"
 
-                # Delete assessment state
-                cur.execute("DELETE FROM conversation_state WHERE student_id = %s", (student_id,))
-                deleted_state = cur.rowcount
+                # Use state_transaction for guaranteed commit
+                with state_transaction(db_conn, "login_reset", student_id) as txn:
+                    # Delete ONLY assessment-related data (tables with student_id column)
+                    tables_to_clear = [
+                        "question_history",
+                        "assessment_debug_traces",
+                        "vital_facts",
+                        "student_facts",
+                        "assessment_sessions",
+                    ]
 
-                # Delete question history
-                cur.execute("DELETE FROM question_history WHERE student_id = %s", (student_id,))
-                deleted_questions = cur.rowcount
+                    deleted_counts = {}
+                    for table in tables_to_clear:
+                        try:
+                            cur.execute(f"DELETE FROM {table} WHERE student_id = %s", (student_id,))
+                            deleted_counts[table] = cur.rowcount
+                        except Exception as e:
+                            # Table might not exist or have different schema
+                            logger.warning(f"[AUTO-RESET] Could not clear {table}: {e}")
+                            deleted_counts[table] = 0
+                            # DO NOT abort transaction - continue clearing other tables
+                            db_conn.rollback()  # Rollback failed statement
+                            # Get a fresh cursor after rollback
+                            cur.close()
+                            cur = db_conn.cursor()
 
-                # Delete debug traces
-                cur.execute("DELETE FROM assessment_debug_traces WHERE student_id = %s", (student_id,))
-                deleted_traces = cur.rowcount
+                    # conversation_state is handled by state_transaction
+                    # Clear its data but version will be updated by txn.commit()
+                    try:
+                        cur.execute("""
+                            UPDATE conversation_state
+                            SET current_phase = 1,
+                                current_layer = 1,
+                                facts_collected = 0,
+                                message_count = 0,
+                                questions_asked = '[]'::jsonb,
+                                conversation_history = '[]'::jsonb,
+                                welcome_sent = FALSE
+                            WHERE student_id = %s
+                        """, (student_id,))
+                        deleted_counts['conversation_state'] = cur.rowcount
+                    except Exception as e:
+                        logger.warning(f"[AUTO-RESET] Could not clear conversation_state: {e}")
 
-                # Delete vital facts
-                cur.execute("DELETE FROM vital_facts WHERE student_id = %s", (student_id,))
-                deleted_facts = cur.rowcount
+                    # Commit with verification (5s timeout)
+                    new_version = txn.commit(student_id, timeout=5.0)
+                    new_state_version = str(new_version.id)
+                    state_cleared = True
 
-                db_conn.commit()
+                    total_deleted = sum(deleted_counts.values())
+                    logger.info(f"[AUTO-RESET] Deleted {total_deleted} total records from {len(tables_to_clear)} tables")
+                    logger.info(f"[AUTO-RESET] Details: {deleted_counts}")
+                    logger.info(f"[AUTO-RESET] State version: {new_state_version}")
+                    logger.info(f"[AUTO-RESET] new-huda account reset complete - clean slate ready")
+
                 cur.close()
                 db_conn.close()
 
-                logger.info(f"[AUTO-RESET] Deleted: {deleted_state} states, {deleted_questions} questions, {deleted_traces} traces, {deleted_facts} facts")
-                logger.info(f"[AUTO-RESET] new-huda account reset complete - clean slate ready")
-
+            except StateTransactionError as e:
+                logger.error(f"[AUTO-RESET] State transaction failed: {e}", exc_info=True)
+                # Continue with login even if reset fails
             except Exception as reset_error:
                 logger.error(f"[AUTO-RESET] Failed to reset new-huda data: {reset_error}", exc_info=True)
                 # Continue with login even if reset fails
@@ -359,7 +403,9 @@ async def login(
         return TokenResponse(
             access_token=access_token,
             refresh_token=refresh_token,
-            expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60
+            expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+            state_version=new_state_version,
+            state_cleared=state_cleared
         )
 
     except HTTPException:

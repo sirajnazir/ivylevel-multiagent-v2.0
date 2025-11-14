@@ -10,9 +10,9 @@ Date: 2025-11-12
 """
 
 from typing import Dict, List, Optional, Any
-from backend.intelligence.base.base_intelligence import BaseAgent
-from backend.v2.primitives.intelligence_registry import IntelligenceRegistry
-from backend.config.intelligence_config import get_agent_types
+from intelligence.base.base_intelligence import BaseAgent
+from v2.primitives.intelligence_registry import IntelligenceRegistry
+from config.intelligence_config import get_agent_types
 
 
 class GamePlanAgentV2(BaseAgent):

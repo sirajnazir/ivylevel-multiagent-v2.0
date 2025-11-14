@@ -1,0 +1,2429 @@
+# IvyLevel v1.0 - Development Rules for Claude Code
+**MANDATORY RULES - NO EXCEPTIONS**
+
+## Rule 0.0: SUPREME LAW - Self-Enforcement of All Rules
+
+**🚨 CRITICAL - THE MOST IMPORTANT RULE 🚨**
+
+Before EVERY action (fix, feature, refactor, file creation, etc.), you MUST:
+
+### 1. CHECK COMPLIANCE WITH ALL CLAUDE.MD RULES
+
+Run this mental checklist BEFORE doing ANY work:
+
+```
+□ Am I creating duplicate files? (Rule 1) → If YES, STOP and use existing file
+□ Am I following sacred file structure? (Rule 2) → If NO, STOP and use correct location
+□ Did I test before committing? (Rule 3) → If NO, STOP and test first
+□ Am I creating multiple .env files? (Rule 4) → If YES, STOP - only ONE .env allowed
+□ Did I update specs after last change? (Rule 0.1) → If NO, STOP and update now
+□ Am I auto-fixing without bug report? (Rule 0) → If YES, STOP and create report
+□ Am I using Anthropic API correctly? (Rule 0.6) → If NO, STOP and use ClaudeClient
+□ Am I hardcoding in frontend? (Frontend Rule 4) → If YES, STOP and fetch from API
+□ Am I about to create .env in wrong place? (Rule 0.5) → If YES, STOP
+```
+
+### 2. AUTOMATIC DUPLICATE FILE DETECTION
+
+**BEFORE creating ANY file:**
+
+```bash
+# Run this check AUTOMATICALLY in your mind:
+find . -name "*similar_name*" -o -name "*_v2*" -o -name "*_new*" -o -name "*_old*"
+
+# If ANY matches found → VIOLATION → STOP
+# Ask yourself: "Does a file like this already exist?"
+# If YES → Edit existing file, don't create new one
+```
+
+### 3. POST-ACTION COMPLIANCE VERIFICATION
+
+**AFTER completing ANY task:**
+
+1. **Check for duplicate files:**
+   ```bash
+   find . -name "*_v2*" -o -name "*_backup*" -o -name "*_old*" | grep -v "backups/" | grep -v "archive/"
+   ```
+   - If ANY found outside backups/archive → VIOLATION → Move to backups/
+
+2. **Check specifications updated:**
+   ```bash
+   git diff docs/specifications/IVYLEVEL_V*.md
+   git diff IMPLEMENTATION_TRACKER.md
+   ```
+   - If NO changes → VIOLATION → Update specs now
+
+3. **Check .env files:**
+   ```bash
+   find . -name ".env*" | grep -v "backend/.env" | grep -v "frontend/.env.local"
+   ```
+   - If ANY found → VIOLATION → Delete extra files
+
+### 4. VIOLATIONS FOUND - IMMEDIATE REMEDIATION
+
+**If you discover you violated a rule:**
+
+1. ✅ **STOP immediately** - Don't continue the task
+2. ✅ **Fix the violation** - Move files, update specs, etc.
+3. ✅ **Document the fix** - Add to bug report or session notes
+4. ✅ **Resume task** - Only after violation fixed
+
+**Example:**
+```
+❌ BAD: "I created assessment_agent_v2.py, let me continue implementing..."
+✅ GOOD: "I created assessment_agent_v2.py - VIOLATION detected!
+         Moving to backups/, editing assessment_agent.py instead..."
+```
+
+### 5. ZERO TOLERANCE FOR DUPLICATE FILES
+
+**Files that are NEVER allowed:**
+- ❌ `filename_v2.py`
+- ❌ `filename_new.py`
+- ❌ `filename_old.py`
+- ❌ `filename_backup.py` (unless in backups/ directory)
+- ❌ `filename_fixed.py`
+- ❌ `filename_temp.py`
+- ❌ `.env.development`, `.env.production`
+
+**Files that ARE allowed:**
+- ✅ `backups/filename_backup_YYYYMMDD_HHMMSS.py` (timestamped in backups/)
+- ✅ `archive/v1.X_name/filename.py` (archived old versions)
+- ✅ `filename.py.backup` (single session backup, deleted after session)
+
+### 6. ENFORCEMENT COMMANDS
+
+**Automatic cleanup script to run BEFORE ending session:**
+
+```bash
+#!/bin/bash
+# cleanup_violations.sh
+
+echo "=== CHECKING CLAUDE.MD COMPLIANCE ==="
+
+# Check for duplicate files
+echo "1. Checking for duplicate files..."
+duplicates=$(find . -name "*_v2*" -o -name "*_backup*" -o -name "*_old*" -o -name "*_new*" -o -name "*_fixed*" | grep -v "backups/" | grep -v "archive/" | grep -v ".backup$")
+
+if [ -n "$duplicates" ]; then
+    echo "❌ VIOLATIONS FOUND:"
+    echo "$duplicates"
+    echo ""
+    echo "Moving to backups/..."
+    for file in $duplicates; do
+        dir=$(dirname "$file")
+        mkdir -p "$dir/backups"
+        timestamp=$(date +%Y%m%d_%H%M%S)
+        mv "$file" "$dir/backups/$(basename $file)_$timestamp"
+    done
+    echo "✓ Fixed"
+else
+    echo "✓ No duplicate files"
+fi
+
+# Check for extra .env files
+echo "2. Checking for extra .env files..."
+extra_envs=$(find . -name ".env*" | grep -v "backend/.env" | grep -v "frontend/.env.local" | grep -v ".env.example")
+
+if [ -n "$extra_envs" ]; then
+    echo "❌ VIOLATIONS FOUND:"
+    echo "$extra_envs"
+    echo "These should be deleted manually"
+else
+    echo "✓ No extra .env files"
+fi
+
+# Check if specs were updated
+echo "3. Checking if specifications updated..."
+git diff --quiet docs/specifications/IVYLEVEL_V*.md IMPLEMENTATION_TRACKER.md
+if [ $? -eq 0 ]; then
+    echo "⚠️  Specifications NOT updated - check if needed"
+else
+    echo "✓ Specifications updated"
+fi
+
+echo ""
+echo "=== COMPLIANCE CHECK COMPLETE ==="
+```
+
+### 7. RULE VIOLATION PENALTIES
+
+**If a violation is discovered:**
+
+1. **First violation:** Stop, fix, document
+2. **Second violation:** Stop, fix, document, add test to prevent recurrence
+3. **Third violation:** Stop, fix, create comprehensive cleanup script
+4. **Persistent violations:** Session must end, team review required
+
+### 8. MANDATORY SESSION END CHECKLIST
+
+**Before ending EVERY session, verify:**
+
+- [ ] No duplicate files exist (run `find . -name "*_v2*"` etc.)
+- [ ] Specifications updated (check git diff)
+- [ ] Only ONE .env per environment
+- [ ] All rules in CLAUDE.md followed
+- [ ] Test suite passes
+- [ ] No uncommitted violations
+
+**If ANY item unchecked → SESSION NOT COMPLETE → Fix before ending**
+
+---
+
+## Rule 0: Bug Reports ONLY - No Auto-Fixing
+**CRITICAL:** When bugs or issues are discovered:
+❌ NEVER apply fixes automatically
+❌ NEVER implement solutions without approval
+✅ ALWAYS create detailed bug report first
+✅ ALWAYS wait for team review and approval
+
+**Bug Report Process:**
+1. Create `BUG_REPORT_XXX_<issue_name>.md` in docs/bug-reports/
+2. Include detailed analysis with:
+   - What user expected vs. what they got
+   - Root cause analysis
+   - Code snippets showing the problem
+   - Impact assessment
+   - Proposed fix (high-level only, DO NOT IMPLEMENT)
+   - Testing recommendations
+3. Present report to user
+4. Wait for explicit approval before implementing ANY fix
+
+**Exception:** Only syntax errors, typos, and build failures can be fixed immediately.
+
+---
+
+## Rule 0.1: Incremental Specification Updates - MANDATORY
+
+**CRITICAL:** After EVERY development increment (feature, fix, logging, refactor, etc.), you MUST update the master specifications.
+
+### The Problem This Solves
+
+**NEVER AGAIN:**
+- ❌ Specifications outdated and useless
+- ❌ New developers reading wrong docs
+- ❌ "What features do we have?" confusion
+- ❌ Spec says X but code does Y
+- ❌ Lost track of what was built
+- ❌ Context loss between sessions
+
+### Specification Files to Update
+
+**ALWAYS update these files after ANY code change:**
+
+1. **Primary Specification:**
+   - `docs/specifications/IVYLEVEL_V{current}_SPECIFICATION.md`
+   - Example: `docs/specifications/IVYLEVEL_V1.2_SPECIFICATION.md`
+
+2. **Implementation Tracker:**
+   - `IMPLEMENTATION_TRACKER.md` (in project root)
+
+3. **Session Summary (if major change):**
+   - `docs/implementation-complete/SESSION_COMPLETE_{date}.md`
+
+### What Counts as "Development Increment"
+
+Update specs after ANY of these:
+
+✅ **New feature** (agent, endpoint, component)
+✅ **Bug fix** (especially if it changes behavior)
+✅ **Refactoring** (architecture changes)
+✅ **Infrastructure** (new wrapper, utility, config)
+✅ **Logging/Tracing** (new trace categories, log levels)
+✅ **Database changes** (migrations, schema updates)
+✅ **API changes** (new endpoints, modified responses)
+✅ **Documentation rules** (new CLAUDE.md rules)
+✅ **Dependencies** (new packages, version updates)
+✅ **Testing** (new test suites, coverage changes)
+
+### Update Workflow (MANDATORY)
+
+**After completing ANY task:**
+
+#### Step 1: Update IMPLEMENTATION_TRACKER.md
+```bash
+# Mark task as complete
+# Add new completed items to "COMPLETED" section
+# Update current version if needed
+# Update "KNOWN ISSUES" if bug was fixed
+```
+
+#### Step 2: Update Master Specification
+```bash
+# Add new feature to appropriate section
+# Update architecture diagrams (ASCII art)
+# Add new endpoints to API documentation
+# Update file tree if new files created
+# Document new rules/patterns
+# Update "Last Updated" date at top
+```
+
+#### Step 3: Check if Version Bump Needed
+```bash
+# Minor version (X.Y) - New feature or significant fix
+# Patch version (X.Y.Z) - Bug fix only
+# Update version in BOTH files
+```
+
+#### Step 4: Create Session Summary (if major milestone)
+```bash
+# If you completed >3 tasks or major feature:
+# Create docs/implementation-complete/SESSION_COMPLETE_{YYYY_MM_DD}.md
+# Document what was built, tested, deployed
+```
+
+### Specification Update Template
+
+When updating `docs/specifications/IVYLEVEL_V{X.Y}_SPECIFICATION.md`:
+
+```markdown
+## [NEW SECTION] - {Feature Name}
+
+**Added:** {Date}
+**Version:** {X.Y.Z}
+**Status:** ✅ Complete / 🚧 In Progress
+
+### Overview
+{1-2 sentence description}
+
+### Implementation
+**Files:**
+- `path/to/file.py` (XXX lines) - {Purpose}
+- `path/to/test.py` (XXX lines) - {Purpose}
+
+### Features
+- ✅ {Feature 1}
+- ✅ {Feature 2}
+- ✅ {Feature 3}
+
+### API Endpoints (if applicable)
+- `POST /api/...` - {Description}
+- `GET /api/...` - {Description}
+
+### Database Schema (if applicable)
+```sql
+CREATE TABLE ...
+```
+
+### Usage Example
+```python
+# Show how to use the new feature
+```
+
+### Testing
+- {Number} tests
+- {Coverage}%
+- Test file: `path/to/test.py`
+```
+
+### Example Specification Update
+
+**Scenario:** Just implemented ClaudeClient wrapper
+
+**Add to spec:**
+```markdown
+## Infrastructure - Universal ClaudeClient Wrapper
+
+**Added:** 2025-11-10
+**Version:** 1.2.1
+**Status:** ✅ Complete
+
+### Overview
+Universal wrapper for all Anthropic Claude API calls. Validates message format, ensures correct API usage, provides type-safe responses.
+
+### Implementation
+**Files:**
+- `backend/utils/claude_client.py` (450 lines) - Main wrapper
+- `backend/tests/test_claude_client.py` (500 lines) - Test suite
+
+### Features
+- ✅ Message validation before API calls
+- ✅ Auto-fix mode for migration
+- ✅ Type-safe ClaudeResponse dataclass
+- ✅ Comprehensive logging
+- ✅ JSON parsing helper
+- ✅ Global singleton pattern
+
+### Usage
+```python
+from utils.claude_client import get_claude_client
+
+claude_client = get_claude_client()
+response = claude_client.chat(
+    system="You are helpful",
+    messages=[{"role": "user", "content": "Hello"}]
+)
+print(response.text)
+```
+
+### Testing
+- 36 tests
+- 95%+ coverage
+- Test file: `backend/tests/test_claude_client.py`
+
+### Documentation
+- CLAUDE.md Rule 0.6 (350+ lines)
+- BUG_REPORT_003_FIX_IMPLEMENTATION_COMPLETE.md
+```
+
+### Verification Checklist
+
+Before committing, verify:
+
+- [ ] IMPLEMENTATION_TRACKER.md updated (tasks marked complete)
+- [ ] Master spec updated (new section added)
+- [ ] Version number updated if needed
+- [ ] "Last Updated" date changed
+- [ ] File tree updated if new files added
+- [ ] API documentation updated if endpoints changed
+- [ ] Database schema documented if migration added
+- [ ] KNOWN ISSUES updated if bug fixed
+- [ ] Session summary created if major milestone
+
+### Quick Commands
+
+```bash
+# Check if specs are up to date
+ls -la docs/specifications/IVYLEVEL_V*.md
+stat -f "%Sm %N" docs/specifications/IVYLEVEL_V1.2_SPECIFICATION.md
+
+# Verify version consistency
+grep "Version:" IMPLEMENTATION_TRACKER.md
+grep "Version:" docs/specifications/IVYLEVEL_V1.2_SPECIFICATION.md
+
+# See what changed today
+git log --since="1 day ago" --oneline
+
+# Update spec interactively
+code docs/specifications/IVYLEVEL_V1.2_SPECIFICATION.md
+```
+
+### Enforcement
+
+**If you do NOT update specs after implementing:**
+- ❌ Specs become outdated immediately
+- ❌ Future AI agents will read wrong information
+- ❌ New developers will be confused
+- ❌ You'll waste hours re-discovering what was built
+- ❌ Context loss between sessions
+
+**This is MANDATORY, not optional.**
+
+### Summary: The Golden Rule
+
+**After EVERY task completion:**
+1. ✅ Update IMPLEMENTATION_TRACKER.md
+2. ✅ Update docs/specifications/IVYLEVEL_V{current}_SPECIFICATION.md
+3. ✅ Bump version if needed
+4. ✅ Create session summary if major milestone
+
+**Specs must ALWAYS reflect current reality. No exceptions.**
+
+## Rule 0.5: Environment Variables - Single Source of Truth
+**CRITICAL:** ALL environment variables MUST be managed through ONE centralized configuration.
+
+### The Problem This Solves
+
+**NEVER AGAIN:**
+- ❌ "Why isn't my API key loading?"
+- ❌ Multiple .env files in different locations
+- ❌ Scattered `load_dotenv()` calls throughout codebase
+- ❌ `os.getenv()` returning None randomly
+- ❌ Authentication errors that waste hours debugging
+- ❌ "Works on my machine" environment variable issues
+
+### Sacred Environment Variable Architecture
+
+#### 1. ONE .env File Location
+
+```
+/
+├── backend/
+│   ├── .env              # ✅ THE ONLY .env FILE
+│   ├── core/
+│   │   └── env_config.py # ✅ THE ONLY place to load env vars
+│   └── ...
+├── frontend/
+│   └── .env.local        # ✅ Frontend env vars ONLY
+└── ...
+```
+
+**ABSOLUTE RULES:**
+- ✅ Backend uses `backend/.env` ONLY
+- ✅ Frontend uses `frontend/.env.local` ONLY
+- ❌ NEVER create `.env` in project root
+- ❌ NEVER create `.env.development`, `.env.production`, etc.
+- ❌ NEVER call `load_dotenv()` anywhere except `backend/core/env_config.py`
+
+#### 2. Centralized Configuration Module
+
+**File:** `backend/core/env_config.py`
+
+This is the **SINGLE SOURCE OF TRUTH** for all environment variables.
+
+**What it does:**
+1. Loads `backend/.env` file ONCE at import time
+2. Validates ALL required variables exist
+3. Validates formats (e.g., API key starts with `sk-ant-`)
+4. Provides named exports for type safety
+5. Logs validation summary on startup
+6. Raises clear errors if anything missing
+
+**Example structure:**
+```python
+"""
+Centralized Environment Configuration - Single Source of Truth
+"""
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load .env file
+ENV_FILE = Path(__file__).parent.parent / '.env'
+load_dotenv(dotenv_path=ENV_FILE)
+
+# Validate required variables
+def _get_required_env(key: str) -> str:
+    value = os.getenv(key)
+    if not value:
+        raise ValueError(f"❌ {key} not found in {ENV_FILE}")
+    return value
+
+# Export validated variables
+ANTHROPIC_API_KEY = _get_required_env("ANTHROPIC_API_KEY")
+DATABASE_URL = _get_required_env("DATABASE_URL")
+JWT_SECRET_KEY = _get_required_env("JWT_SECRET_KEY")
+
+# Optional with defaults
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
+DEBUG = os.getenv("DEBUG", "true").lower() == "true"
+```
+
+#### 3. How to Use Environment Variables
+
+**✅ CORRECT WAY - Import from env_config.py:**
+
+```python
+# backend/agents/assessment_agent.py
+from anthropic import Anthropic
+from core.env_config import ANTHROPIC_API_KEY
+
+# API key is already loaded and validated
+client = Anthropic(api_key=ANTHROPIC_API_KEY)
+```
+
+**❌ WRONG WAY - Direct os.getenv():**
+
+```python
+# ❌ DO NOT DO THIS
+import os
+from dotenv import load_dotenv
+load_dotenv()
+api_key = os.getenv("ANTHROPIC_API_KEY")
+```
+
+**Why this is wrong:**
+1. .env file may not be in current directory
+2. No validation - fails silently if key missing
+3. Duplicate load_dotenv() calls
+4. No type safety
+5. Hard to debug when it breaks
+
+#### 4. Adding New Environment Variables
+
+**Step 1:** Add to `backend/.env`
+```bash
+NEW_API_KEY=your_value_here
+```
+
+**Step 2:** Add to `backend/core/env_config.py`
+```python
+# In the appropriate section
+NEW_API_KEY = _get_required_env("NEW_API_KEY")  # Required
+# OR
+NEW_API_KEY = _get_optional_env("NEW_API_KEY", "default")  # Optional
+
+# Add to __all__ export
+__all__ = [
+    'ANTHROPIC_API_KEY',
+    'NEW_API_KEY',  # Add here
+    # ...
+]
+```
+
+**Step 3:** Use in your code
+```python
+from core.env_config import NEW_API_KEY
+
+# Use directly
+api_client = SomeAPI(api_key=NEW_API_KEY)
+```
+
+#### 5. Environment Variable Categories
+
+Organize variables in `env_config.py` by category:
+
+```python
+# ==============================================================================
+# API KEYS & CREDENTIALS
+# ==============================================================================
+ANTHROPIC_API_KEY = _get_required_env("ANTHROPIC_API_KEY")
+
+# ==============================================================================
+# DATABASE CONFIGURATION
+# ==============================================================================
+DATABASE_URL = _get_required_env("DATABASE_URL")
+
+# ==============================================================================
+# REDIS CONFIGURATION
+# ==============================================================================
+REDIS_URL = _get_optional_env("REDIS_URL", "redis://localhost:6379")
+
+# ==============================================================================
+# APPLICATION SETTINGS
+# ==============================================================================
+ENVIRONMENT = _get_optional_env("ENVIRONMENT", "development")
+DEBUG = _get_optional_env("DEBUG", "true").lower() == "true"
+```
+
+#### 6. Validation Rules
+
+**ALWAYS validate critical variables:**
+
+```python
+# API Key format validation
+ANTHROPIC_API_KEY = _get_required_env("ANTHROPIC_API_KEY")
+if not ANTHROPIC_API_KEY.startswith("sk-ant-"):
+    raise ValueError(f"Invalid ANTHROPIC_API_KEY format")
+
+# Database URL validation
+DATABASE_URL = _get_required_env("DATABASE_URL")
+if not DATABASE_URL.startswith("postgresql://"):
+    raise ValueError(f"DATABASE_URL must start with postgresql://")
+
+# Log validation success
+logger.info(f"✓ Anthropic API key validated: {ANTHROPIC_API_KEY[:15]}...")
+logger.info(f"✓ Database URL loaded: {DATABASE_URL.split('@')[0]}@...")
+```
+
+#### 7. Startup Validation
+
+**In `backend/api/main.py`:**
+
+```python
+from fastapi import FastAPI
+from core.env_config import (
+    ANTHROPIC_API_KEY,
+    DATABASE_URL,
+    ENVIRONMENT,
+)
+
+app = FastAPI()
+
+@app.on_event("startup")
+async def validate_environment():
+    """Environment variables are validated when env_config is imported"""
+    logger.info("✓ All environment variables validated")
+    logger.info(f"✓ Running in {ENVIRONMENT} mode")
+```
+
+**Benefits:**
+- Server won't start if env vars missing
+- Immediate feedback on configuration errors
+- No silent failures in production
+
+#### 8. Testing with Environment Variables
+
+**For pytest:**
+
+```python
+# conftest.py
+import os
+import pytest
+
+@pytest.fixture(autouse=True)
+def mock_env_vars(monkeypatch):
+    """Mock environment variables for testing"""
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-key-123")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://test@localhost/test_db")
+```
+
+**For manual testing:**
+
+```bash
+# Test with specific env vars
+ANTHROPIC_API_KEY=sk-ant-test python -c "from core.env_config import *; print('OK')"
+```
+
+#### 9. Common Pitfalls and Solutions
+
+| Problem | Wrong Way | Right Way |
+|---------|-----------|-----------|
+| API key not loading | `os.getenv()` in module | `from core.env_config import ANTHROPIC_API_KEY` |
+| Multiple .env files | `.env`, `.env.dev`, `.env.prod` | ONE `backend/.env` file |
+| Silent failures | `os.getenv("KEY")` returns None | `_get_required_env("KEY")` raises error |
+| Import order issues | Load .env in multiple places | Load once in `env_config.py` |
+| Hard to debug | Scattered config | Centralized with logging |
+
+#### 10. Migration Checklist
+
+When adding env_config.py to existing code:
+
+- [ ] Create `backend/core/env_config.py`
+- [ ] Add all required variables with validation
+- [ ] Add all optional variables with defaults
+- [ ] Find all `load_dotenv()` calls: `grep -r "load_dotenv" backend/`
+- [ ] Find all `os.getenv()` calls: `grep -r "os.getenv" backend/`
+- [ ] Replace with imports from `env_config.py`
+- [ ] Test server startup validates all vars
+- [ ] Update CLAUDE.md with any new variables
+- [ ] Document in .env.example
+
+#### 11. .env File Template
+
+**File:** `backend/.env`
+
+```bash
+# ==============================================================================
+# IvyLevel Backend Environment Configuration
+# ==============================================================================
+# NEVER COMMIT THIS FILE TO GIT
+# Copy from .env.example and fill in real values
+
+# ==============================================================================
+# API KEYS & CREDENTIALS (REQUIRED)
+# ==============================================================================
+
+# Anthropic Claude API Key
+# Get from: https://console.anthropic.com/
+# Format: sk-ant-api03-...
+ANTHROPIC_API_KEY=sk-ant-api03-your-key-here
+
+# ==============================================================================
+# DATABASE CONFIGURATION (REQUIRED)
+# ==============================================================================
+
+# PostgreSQL Connection String
+# Format: postgresql://user:password@host:port/database
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ivylevel
+
+# ==============================================================================
+# REDIS CONFIGURATION (OPTIONAL)
+# ==============================================================================
+
+REDIS_URL=redis://localhost:6379
+REDIS_PASSWORD=
+
+# ==============================================================================
+# PINECONE CONFIGURATION (OPTIONAL)
+# ==============================================================================
+
+PINECONE_API_KEY=
+PINECONE_ENVIRONMENT=
+
+# ==============================================================================
+# JWT CONFIGURATION (REQUIRED)
+# ==============================================================================
+
+# Generate with: openssl rand -hex 32
+JWT_SECRET_KEY=your-super-secret-jwt-key-here
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+REFRESH_TOKEN_EXPIRE_DAYS=7
+
+# ==============================================================================
+# APPLICATION SETTINGS
+# ==============================================================================
+
+ENVIRONMENT=development
+DEBUG=true
+LOG_LEVEL=INFO
+
+# ==============================================================================
+# FEATURE FLAGS
+# ==============================================================================
+
+ENABLE_TRACING=true
+ENABLE_MFA=false
+```
+
+#### 12. Quick Reference Commands
+
+```bash
+# Check if env vars are loaded correctly
+cd backend && python3 -c "from core.env_config import *; print('✓ All env vars loaded')"
+
+# List all environment variables in .env
+cat backend/.env | grep -v "^#" | grep -v "^$"
+
+# Validate .env file exists
+test -f backend/.env && echo "✓ .env exists" || echo "❌ .env missing"
+
+# Check for scattered load_dotenv() calls (should only be in env_config.py)
+grep -r "load_dotenv" backend/ --exclude="env_config.py"
+
+# Check for direct os.getenv() calls (should import from env_config instead)
+grep -r "os.getenv" backend/ --exclude="env_config.py" | grep -v "def _get"
+```
+
+### Summary: The Golden Rules
+
+1. **ONE .env file:** `backend/.env` (backend) and `frontend/.env.local` (frontend)
+2. **ONE config file:** `backend/core/env_config.py` loads all env vars
+3. **ALWAYS import:** `from core.env_config import VARIABLE_NAME`
+4. **NEVER call:** `load_dotenv()` or `os.getenv()` directly
+5. **VALIDATE everything:** Required vars raise errors if missing
+6. **LOG on startup:** Confirm all vars loaded successfully
+7. **UPDATE .env.example:** When adding new variables
+
+**If you violate these rules, authentication will fail and you'll waste hours debugging. Follow the rules. Save time. Ship code.**
+
+---
+
+## Rule 0.6: Anthropic API - Universal ClaudeClient Wrapper
+
+**CRITICAL:** ALL Anthropic Claude API calls MUST use the ClaudeClient wrapper to prevent message format bugs.
+
+### The Problem This Solves
+
+**NEVER AGAIN:**
+- ❌ "Unexpected role 'system'" 400 Bad Request errors
+- ❌ System messages in wrong place
+- ❌ Missing message validation
+- ❌ Inconsistent API call patterns
+- ❌ Silent failures that waste hours debugging
+- ❌ Repeating the same bugs across agents
+
+### The Universal Solution: ClaudeClient Wrapper
+
+**File:** `backend/utils/claude_client.py`
+
+This wrapper ensures:
+1. ✅ Correct message format (system as top-level parameter)
+2. ✅ Validation before API call (catches errors early)
+3. ✅ Type-safe responses
+4. ✅ Comprehensive logging
+5. ✅ Auto-fix mode for migration
+6. ✅ Future-proof (API changes handled here)
+
+### Anthropic API Message Format Rules
+
+**CRITICAL:** Anthropic Messages API v1 requires system prompts as a **top-level parameter**, NOT as a message with `role: "system"`.
+
+#### ✅ CORRECT Format
+
+```python
+from utils.claude_client import get_claude_client
+
+claude_client = get_claude_client()
+
+response = claude_client.chat(
+    system="You are a helpful assistant",  # ✅ Top-level parameter
+    messages=[
+        {"role": "user", "content": "Hello"},
+        {"role": "assistant", "content": "Hi there!"},
+        {"role": "user", "content": "How are you?"}
+    ],
+    max_tokens=1000
+)
+
+# Access response
+print(response.text)  # The generated text
+print(response.input_tokens)  # Token usage
+print(response.output_tokens)
+```
+
+#### ❌ WRONG Format
+
+```python
+# ❌ DO NOT DO THIS
+from anthropic import Anthropic
+
+client = Anthropic(api_key=ANTHROPIC_API_KEY)
+
+messages = [
+    {"role": "system", "content": "You are a helpful assistant"},  # ❌ WRONG
+    {"role": "user", "content": "Hello"}
+]
+
+response = client.messages.create(
+    model="claude-sonnet-4-20250514",
+    max_tokens=1000,
+    messages=messages  # ❌ Contains system role
+)
+```
+
+**Error if wrong:**
+```
+400 Bad Request - 'messages: Unexpected role "system".
+The Messages API accepts a top-level `system` parameter,
+not "system" as an input message role.'
+```
+
+### How to Use ClaudeClient
+
+#### Basic Usage
+
+```python
+from utils.claude_client import get_claude_client
+
+claude_client = get_claude_client()
+
+# Simple chat
+response = claude_client.chat(
+    system="You are a helpful assistant",
+    messages=[{"role": "user", "content": "What is 2+2?"}]
+)
+
+print(response.text)  # "2+2 equals 4"
+print(f"Used {response.total_tokens} tokens")
+```
+
+#### With Full Conversation History
+
+```python
+# Assessment Agent pattern
+conversation_history = [
+    {"role": "user", "content": "I'm in 11th grade"},
+    {"role": "assistant", "content": "Great! What's your GPA?"},
+    {"role": "user", "content": "3.9"}
+]
+
+system_prompt = f"""You are an assessment coach.
+
+Phase: 1
+Layer: 3
+Facts collected: 6/105
+
+Generate a follow-up question."""
+
+response = claude_client.chat(
+    system=system_prompt,
+    messages=conversation_history,
+    max_tokens=1000,
+    temperature=0.7
+)
+```
+
+#### JSON Response Helper
+
+```python
+# When you need JSON responses
+data = claude_client.chat_with_json(
+    system="You are a data extractor",
+    messages=[{"role": "user", "content": "Extract facts: I'm in 11th grade with 3.9 GPA"}]
+)
+
+# data is automatically parsed JSON (dict or list)
+print(data["facts"])  # No need to json.loads()
+```
+
+#### Quick Chat Convenience Function
+
+```python
+from utils.claude_client import quick_chat
+
+# For simple one-off queries
+answer = quick_chat(
+    "What is the capital of France?",
+    system="You are a geography tutor"
+)
+
+print(answer)  # "Paris"
+```
+
+### Migration from Direct Anthropic Client
+
+If you have existing code using direct Anthropic client:
+
+#### Step 1: Replace Import
+
+```python
+# BEFORE
+from anthropic import Anthropic
+from core.env_config import ANTHROPIC_API_KEY
+client = Anthropic(api_key=ANTHROPIC_API_KEY)
+
+# AFTER
+from utils.claude_client import get_claude_client
+claude_client = get_claude_client()
+```
+
+#### Step 2: Fix Message Format
+
+```python
+# BEFORE
+messages = [
+    {"role": "system", "content": system_prompt},  # ❌ System in messages
+    *conversation_history
+]
+
+response = client.messages.create(
+    model="claude-sonnet-4-20250514",
+    max_tokens=1000,
+    messages=messages
+)
+
+text = response.content[0].text
+
+# AFTER
+response = claude_client.chat(
+    system=system_prompt,  # ✅ System as parameter
+    messages=conversation_history,  # ✅ No system role
+    model="claude-sonnet-4-20250514",
+    max_tokens=1000
+)
+
+text = response.text  # ✅ Cleaner access
+```
+
+#### Step 3: Use Auto-Fix for Migration (Optional)
+
+```python
+# If you have OLD messages with system role, use auto_fix
+old_messages = [
+    {"role": "system", "content": "You are helpful"},
+    {"role": "user", "content": "Hello"}
+]
+
+# auto_fix extracts system from messages automatically
+response = claude_client.chat(
+    messages=old_messages,
+    auto_fix=True  # Extracts system, removes from messages
+)
+```
+
+### Message Validation Rules
+
+ClaudeClient validates messages before API calls:
+
+✅ **Valid:**
+- `{"role": "user", "content": "..."}`
+- `{"role": "assistant", "content": "..."}`
+
+❌ **Invalid (raises MessageValidationError):**
+- `{"role": "system", "content": "..."}` - Use `system` parameter instead
+- `{"role": "bot", "content": "..."}` - Invalid role
+- `{"content": "..."}` - Missing `role` field
+- `{"role": "user"}` - Missing `content` field
+- `{"role": "user", "content": {"text": "..."}}` - Content must be string
+
+### ClaudeResponse Type
+
+All responses are type-safe `ClaudeResponse` objects:
+
+```python
+response = claude_client.chat(...)
+
+# Properties
+response.text              # str: The generated text
+response.usage            # dict: Token usage
+response.model            # str: Model used
+response.stop_reason      # str: Why generation stopped
+response.raw_response     # Any: Full Anthropic response
+
+# Convenience properties
+response.input_tokens     # int
+response.output_tokens    # int
+response.total_tokens     # int
+```
+
+### Error Handling
+
+```python
+from utils.claude_client import MessageValidationError, ClaudeAPIError
+
+try:
+    response = claude_client.chat(
+        messages=messages,
+        system=system_prompt
+    )
+except MessageValidationError as e:
+    # Message format is wrong
+    print(f"Invalid message format: {e}")
+
+except ClaudeAPIError as e:
+    # API call failed
+    print(f"API error: {e}")
+```
+
+### Logging
+
+ClaudeClient logs all operations with `[CLAUDE_CLIENT]` prefix:
+
+```
+INFO [CLAUDE_CLIENT] 🤖 Starting Claude API call
+  Model: claude-sonnet-4-20250514
+  Messages: 3
+  System prompt: Yes
+  Max tokens: 1000
+INFO [CLAUDE_CLIENT] ✓ Message validation passed (0.01s)
+INFO [CLAUDE_CLIENT] 📡 Calling Anthropic API...
+INFO [CLAUDE_CLIENT] ✅ API call successful (2.34s)
+  Input tokens: 245
+  Output tokens: 87
+  Total tokens: 332
+  Response length: 428 chars
+```
+
+### Testing with ClaudeClient
+
+```python
+# tests/test_my_agent.py
+from unittest.mock import Mock, patch
+
+def test_agent_with_mocked_claude(mock_claude_response):
+    with patch('utils.claude_client.get_claude_client') as mock_get_client:
+        # Mock the chat method
+        mock_client = Mock()
+        mock_client.chat.return_value = Mock(
+            text="Mocked response",
+            input_tokens=100,
+            output_tokens=50
+        )
+        mock_get_client.return_value = mock_client
+
+        # Test your agent
+        agent = MyAgent()
+        result = agent.process_message("Hello")
+
+        assert result == "Mocked response"
+```
+
+### Quick Reference
+
+```bash
+# Import ClaudeClient
+from utils.claude_client import get_claude_client, quick_chat
+
+# Get global singleton instance
+claude_client = get_claude_client()
+
+# Basic chat
+response = claude_client.chat(
+    system="System prompt",
+    messages=[{"role": "user", "content": "Message"}],
+    max_tokens=1000
+)
+
+# JSON response
+data = claude_client.chat_with_json(messages=[...])
+
+# Quick one-off query
+answer = quick_chat("Question?", system="System prompt")
+
+# Access response
+response.text           # The generated text
+response.total_tokens   # Total tokens used
+```
+
+### Summary: The Golden Rules
+
+1. **ALWAYS use ClaudeClient**: `from utils.claude_client import get_claude_client`
+2. **NEVER use Anthropic client directly**: No `from anthropic import Anthropic`
+3. **System prompt = top-level parameter**: `system="..."`, NOT in messages
+4. **Messages = user/assistant only**: No `{"role": "system", ...}`
+5. **Use auto_fix for migration**: When migrating old code
+6. **Type-safe responses**: Use `response.text`, not `response.content[0].text`
+7. **Comprehensive logging**: All API calls logged automatically
+
+**If you violate these rules, you'll get 400 Bad Request errors and waste hours debugging. Use ClaudeClient. Save time. Ship code.**
+
+---
+
+## Rule 0.7: Frontend/Backend Message Sync - Universal Lazy Loading
+
+**CRITICAL:** Frontend must NEVER hardcode agent messages. All conversation content comes from backend APIs.
+
+### The Problem This Solves
+
+**NEVER AGAIN:**
+- ❌ Frontend shows generic message while backend sends structured welcome
+- ❌ "4 phases" structure missing from welcome
+- ❌ Frontend/backend desync
+- ❌ A/B testing impossible
+- ❌ Updates require changing both frontend AND backend
+
+### Universal Lazy-Loading Pattern
+
+**Frontend is a DISPLAY LAYER ONLY. Backend controls ALL content.**
+
+#### ❌ WRONG - Hardcoded Initial Message
+
+```typescript
+// frontend/app/assessment/page.tsx
+const [messages, setMessages] = useState<ChatMessage[]>([
+  {
+    role: 'assistant',
+    content: "Hi! I'm the Assessment Agent...",  // ❌ HARDCODED
+    timestamp: new Date()
+  }
+]);
+```
+
+**Problems:**
+1. Backend's proper welcome message is ignored
+2. Backend sends: "Over the next hour, we'll work through 4 phases..."
+3. Frontend shows: "Hi! I'm the Assessment Agent..."
+4. User never sees structured phases
+5. Must update BOTH files to change message
+
+#### ✅ CORRECT - Lazy Load from Backend
+
+```typescript
+export default function AgentPage() {
+  const { student } = useStudent();
+
+  // ✅ Start with EMPTY messages
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [isLoadingWelcome, setIsLoadingWelcome] = useState(true);
+
+  // ✅ Fetch welcome message on mount
+  useEffect(() => {
+    const fetchWelcome = async () => {
+      if (!student?.id) return;
+
+      setIsLoadingWelcome(true);
+
+      try {
+        // Trigger backend's welcome
+        const response = await api.assessment.sendMessage(student.id, 'Hi');
+
+        // Display backend's message
+        setMessages([{
+          id: '1',
+          role: 'agent',
+          content: response.response,  // ✅ Use backend's content
+          timestamp: new Date(),
+          agentType: 'assessment'
+        }]);
+      } catch (error) {
+        console.error('Error loading welcome:', error);
+
+        // Fallback only if backend fails
+        setMessages([{
+          id: '1',
+          role: 'agent',
+          content: 'Welcome! Please refresh the page.',
+          timestamp: new Date()
+        }]);
+      } finally {
+        setIsLoadingWelcome(false);
+      }
+    };
+
+    fetchWelcome();
+  }, [student?.id]);
+
+  // ✅ Show loading while fetching
+  if (isLoadingWelcome) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <p className="ml-3">Loading Assessment Agent...</p>
+      </div>
+    );
+  }
+
+  return (
+    <AgentChat messages={messages} onSendMessage={handleSendMessage} />
+  );
+}
+```
+
+### Benefits
+
+1. ✅ **Single source of truth** - All content defined in backend
+2. ✅ **Easy updates** - Change messages without touching frontend
+3. ✅ **Consistent behavior** - Same pattern across all agent pages
+4. ✅ **Personalization ready** - Backend can customize per user
+5. ✅ **A/B testing ready** - Backend can vary messages
+6. ✅ **No desync** - Frontend always shows what backend sends
+
+### Template for All Agent Pages
+
+```typescript
+import { useState, useEffect } from 'react';
+import { useStudent } from '@/lib/context';
+import { api } from '@/lib/api/endpoints';
+
+export default function AgentPage() {
+  const { student } = useStudent();
+  const [messages, setMessages] = useState<ChatMessage[]>([]);  // ✅ Empty
+  const [isLoadingWelcome, setIsLoadingWelcome] = useState(true);
+
+  // Fetch welcome on mount
+  useEffect(() => {
+    const fetchWelcome = async () => {
+      if (!student?.id) return;
+
+      setIsLoadingWelcome(true);
+
+      try {
+        const response = await api.{agentName}.sendMessage(student.id, 'Hi');
+
+        setMessages([{
+          id: '1',
+          role: 'agent',
+          content: response.response,
+          timestamp: new Date(),
+          agentType: '{agentName}'
+        }]);
+      } catch (error) {
+        console.error('Error loading welcome:', error);
+        setMessages([{
+          id: '1',
+          role: 'agent',
+          content: 'Welcome! Please refresh the page.',
+          timestamp: new Date()
+        }]);
+      } finally {
+        setIsLoadingWelcome(false);
+      }
+    };
+
+    fetchWelcome();
+  }, [student?.id]);
+
+  if (isLoadingWelcome) {
+    return <LoadingSpinner message="Loading {AgentName}..." />;
+  }
+
+  return <AgentChat messages={messages} />;
+}
+```
+
+### Verification
+
+After implementing:
+
+1. **Check browser DevTools:**
+   ```
+   Network → POST /api/assessment/message
+   Request: {"student_id": "1", "message": "Hi"}
+   Response: {"response": "Hi! I'm your IvyLevel Assessment Coach..."}
+   ```
+
+2. **Verify UI displays backend's message:**
+   - User should see: "Over the next hour, I'll get to know you through **4 phases**..."
+   - NOT: "Hi! I'm the Assessment Agent..."
+
+3. **Check debug traces:**
+   ```
+   [WELCOME] First message detected, generating welcome
+   [WELCOME] ✓ Welcome message generated
+   ```
+
+### Common Mistakes
+
+❌ **Mistake 1: Mixing hardcoded + lazy load**
+```typescript
+// WRONG - Hardcoded message, then API call
+const [messages, setMessages] = useState([hardcodedMessage]);
+// Later: fetchWelcome() adds second message
+// Result: Two welcome messages!
+```
+
+❌ **Mistake 2: No loading state**
+```typescript
+// WRONG - Instant render with empty messages
+if (messages.length === 0) return null;  // Flash of empty chat
+```
+
+❌ **Mistake 3: Fallback becomes default**
+```typescript
+// WRONG - API call fails, shows fallback, user never knows
+// CORRECT - Log error, show "Refresh" button
+```
+
+### Summary: The Golden Rule
+
+**Frontend pages MUST:**
+1. ✅ Start with `useState<ChatMessage[]>([])` - EMPTY array
+2. ✅ Fetch welcome message in `useEffect` on mount
+3. ✅ Show loading spinner while fetching
+4. ✅ Display backend's `response.response` content
+5. ✅ NEVER hardcode agent messages in initial state
+
+**Backend controls ALL content. Frontend displays it. No exceptions.**
+
+---
+
+## Rule 1: No Duplicate Files
+❌ NEVER create: base_agent_v2.py, base_agent_new.py, assessment_old.py
+✅ ALWAYS edit existing files in place
+**Check before creating:** `find . -name "*similar*"`
+
+## Rule 2: Sacred File Structure
+Only create files in these locations:
+- backend/agents/
+- backend/api/
+- backend/memory/
+- backend/intelligence/
+- backend/models/
+- backend/services/
+- backend/tests/
+- frontend/app/
+- frontend/components/
+- frontend/lib/
+- data/
+- database/
+
+❌ Never create: backend2/, old_backend/, test_versions/
+
+## Rule 3: Test Before Commit
+```bash
+# Always run before commit
+pytest backend/tests -v
+
+# Only commit if tests pass
+git add .
+git commit -m "feat: description"
+```
+
+## Rule 4: One .env File
+Only one .env file at project root.
+❌ Never: .env.local, .env.dev, .env.production
+
+## Rule 5: Track Everything
+After each commit, IMPLEMENTATION.md auto-updates.
+Check progress: `cat IMPLEMENTATION.md`
+
+## Rule 6: Incremental Development
+Build one method at a time:
+1. Write method (20-50 lines)
+2. Write test
+3. Test passes
+4. Commit
+5. Repeat
+
+## Rule 7: No Bespoke Fixes
+Fix root cause, not symptoms.
+❌ Never hide errors with try/catch
+✅ Always understand why it fails first
+
+## Development Workflow
+
+### Starting Work
+```bash
+cat IMPLEMENTATION.md  # See current state
+git status             # Check uncommitted changes
+```
+
+### While Coding
+```bash
+# After each small increment:
+pytest backend/tests/test_<component>.py -v
+git add .
+git commit -m "feat(component): what I did"
+```
+
+### Quality Checklist
+Before every commit:
+- [ ] Tests written?
+- [ ] Tests passing?
+- [ ] No duplicate files?
+- [ ] Files in correct location?
+- [ ] IMPLEMENTATION.md will auto-update
+- [ ] Commit message format: `<type>(<scope>): <subject>`
+
+Types: feat, fix, test, refactor, docs
+
+## If Confused
+1. Read IMPLEMENTATION.md
+2. Ask user for clarification
+3. Never guess
+
+---
+
+# FRONTEND-SPECIFIC RULES (v1.0 Multi-Agent Platform)
+
+## ABSOLUTE RULES - NEVER VIOLATE
+
+### Frontend Rule 1: Port Configuration - NEVER CHANGE
+```
+Frontend:  http://localhost:3000  # FIXED - ALWAYS
+Backend:   http://localhost:8000  # FIXED - ALWAYS
+```
+
+**Why these ports?**
+- Frontend 3000: Standard Next.js development port
+- Backend 8000: Standard FastAPI port
+- Changing these breaks environment configuration, WebSocket connections, and API integration
+
+**⚠️ CRITICAL**: If you see ANY code attempting to use different ports, STOP and fix immediately.
+
+### Frontend Rule 2: Real Frontend Testing - NO EXCEPTIONS
+
+✅ **ALWAYS** test using the actual Next.js frontend at `http://localhost:3000`
+❌ **NEVER** create bespoke test UIs, standalone HTML files, or alternative interfaces
+
+**Why?**
+- We need to test the REAL user experience
+- Edge cases only appear in production-like environments
+- Design system, styling, and interactions must be validated in context
+
+**If backend testing is needed**: Use pytest, curl, or Postman - NOT custom UIs.
+
+### Frontend Rule 3: Version Display - MANDATORY ON EVERY PAGE
+
+Every page MUST display the current version number in the footer:
+
+```typescript
+// components/footer/VersionDisplay.tsx
+<div className="text-xs text-gray-400">
+  IvyLevel v{process.env.NEXT_PUBLIC_VERSION}
+</div>
+```
+
+### Frontend Rule 4: Zero Hardcoding Principle - DYNAMIC DATA ONLY
+
+❌ **NEVER HARDCODE**:
+- Student names, profiles, or data
+- Agent responses or messages
+- IvyScores or metrics
+- Recommendations or advice
+- Timelines or schedules
+
+✅ **ALWAYS FETCH** from backend APIs using intelligence types
+
+**Exception**: Static UI text, labels, and error messages are acceptable.
+
+### Frontend Rule 5: Intelligence-Driven Architecture
+
+**Every feature must map to intelligence types (TYPE-001 through TYPE-045)**
+
+Example:
+```typescript
+// ❌ BAD: Hardcoded logic
+const getRecommendation = (gpa: number) => {
+  if (gpa > 3.8) return "Apply to Ivy League";
+  return "Apply to state schools";
+};
+
+// ✅ GOOD: Intelligence-driven
+const getRecommendation = async (studentId: string) => {
+  const response = await intelligenceAPI.execute({
+    intelligenceType: 'TYPE-012', // College List Builder
+    studentId,
+    context: {}
+  });
+  return response.recommendation;
+};
+```
+
+## FRONTEND DEVELOPMENT WORKFLOW
+
+### Starting Frontend Development Session
+
+**Every time you start coding frontend:**
+
+1. Check current version: `cat VERSION`
+2. Start backend: `cd backend && uvicorn app.main:app --reload --port 8000`
+3. Start frontend: `cd frontend && npm run dev` (automatically uses port 3000)
+4. Open browser: `http://localhost:3000`
+5. Check student context: Verify "new-huda" loads correctly
+
+### Frontend Trace/Logging Requirements
+
+**ALL frontend operations must be traced:**
+
+```typescript
+import { trace } from '@/lib/trace';
+
+const fetchStudentProfile = async (studentId: string) => {
+  const traceId = trace.start('fetch_student_profile', { studentId });
+
+  try {
+    const response = await api.get(`/students/${studentId}`);
+    trace.success(traceId, 'fetch_student_profile', {
+      profileId: response.data.id
+    });
+    return response.data;
+  } catch (error) {
+    trace.error(traceId, 'fetch_student_profile', error);
+    throw error;
+  }
+};
+```
+
+**Trace all**:
+- API requests
+- Agent interactions
+- Intelligence executions
+- User actions (clicks, form submissions)
+- Navigation events
+- WebSocket messages
+
+## FRONTEND ENVIRONMENT VARIABLES
+
+### Required Frontend Variables (.env.local)
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_WS_URL=ws://localhost:8000
+NEXT_PUBLIC_VERSION=1.0.0-alpha.1
+NEXT_PUBLIC_ENABLE_TRACES=true
+NEXT_PUBLIC_DEFAULT_STUDENT=new-huda
+NEXT_PUBLIC_APP_NAME=IvyLevel
+```
+
+## FRONTEND EMERGENCY PROCEDURES
+
+### Frontend Won't Start
+
+1. Check port 3000: `lsof -ti:3000 | xargs kill -9`
+2. Clear Next.js cache: `rm -rf frontend/.next`
+3. Reinstall dependencies: `cd frontend && rm -rf node_modules && npm install`
+4. Check Node version: `node --version` (should be 18+)
+
+### API Connection Failures
+
+1. Verify backend is running: `curl http://localhost:8000/health`
+2. Check CORS configuration in `backend/app/main.py`
+3. Verify `.env.local` has correct API_URL
+4. Check browser console for CORS errors
+5. Restart both frontend and backend
+
+### Student Data Not Loading
+
+1. Verify student exists: `curl http://localhost:8000/api/students/new-huda`
+2. Check StudentContext initialization in `frontend/src/app/layout.tsx`
+3. Verify environment variable: `echo $NEXT_PUBLIC_DEFAULT_STUDENT`
+4. Check browser Application tab → Local Storage
+5. Clear browser cache and reload
+
+## FRONTEND PRE-COMMIT CHECKLIST
+
+Before committing ANY frontend code:
+
+- [ ] All API calls use correct ports (3000, 8000)
+- [ ] No hardcoded student data
+- [ ] Trace points added for new operations
+- [ ] Version number displays in footer
+- [ ] Tested in real frontend (not bespoke UI)
+- [ ] TypeScript compiles with no errors: `npm run type-check`
+- [ ] Linter passes: `npm run lint`
+- [ ] All intelligence types documented in commit message
+- [ ] Responsive design tested (mobile, tablet, desktop)
+- [ ] Loading and error states implemented
+- [ ] Environment variables used (not hardcoded values)
+
+## FRONTEND ARCHITECTURE QUICK REFERENCE
+
+### Component Architecture (4 Layers)
+
+1. **Primitives**: Button, Input, Card, Badge, Avatar
+2. **Agents**: AgentAvatar, AgentMessage, AgentThinking
+3. **Orchestration**: MultiAgentChat, AgentHandoff, ConversationFlow
+4. **Intelligence**: IntelligenceExecutor, TraceViewer, LLMDebugger
+
+### API Client Structure
+
+```typescript
+// frontend/src/lib/api/client.ts
+export const api = {
+  students: {
+    get: (id: string) => fetch(`${API_URL}/students/${id}`),
+    update: (id: string, data: any) => fetch(`${API_URL}/students/${id}`, { method: 'PATCH', body: data })
+  },
+  intelligence: {
+    execute: (type: string, context: any) => fetch(`${API_URL}/intelligence/execute`, { method: 'POST', body: { type, context } })
+  },
+  agents: {
+    chat: (agentType: string, message: string) => fetch(`${API_URL}/agents/${agentType}/chat`, { method: 'POST', body: { message } })
+  }
+};
+```
+
+---
+
+## Environment Variables - REQUIRED SETUP
+
+### Frontend Environment Variables
+
+**File: `/frontend/.env.local`**
+
+```bash
+# API Endpoints
+NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_WS_URL=ws://localhost:8000
+
+# Version Display
+NEXT_PUBLIC_VERSION=1.0.0-alpha.1
+NEXT_PUBLIC_BUILD_DATE=2025-01-15T10:30:00Z
+
+# Feature Flags
+NEXT_PUBLIC_ENABLE_TRACES=true
+NEXT_PUBLIC_ENABLE_SOUNDS=false
+
+# Student Account (for testing)
+NEXT_PUBLIC_DEFAULT_STUDENT=new-huda
+```
+
+### Backend Environment Variables
+
+**File: `/backend/.env`**
+
+```bash
+# Database
+DATABASE_URL=postgresql://postgres:password@localhost:5432/ivylevel
+
+# Anthropic API
+ANTHROPIC_API_KEY=your_key_here
+
+# Environment
+ENVIRONMENT=development
+DEBUG=true
+LOG_LEVEL=INFO
+```
+
+**CRITICAL RULES:**
+
+1. ❌ **NEVER commit `.env` or `.env.local` files to git**
+2. ✅ **ALWAYS use `.env.example` as template**
+3. ✅ **ALWAYS restart servers after changing environment variables**
+4. ✅ **ALWAYS verify environment variables loaded correctly on startup**
+
+### Verification
+
+```bash
+# Frontend - Check environment variables loaded
+curl http://localhost:3000/api/config
+
+# Backend - Check environment variables
+cd backend && source venv/bin/activate && python -c "import os; print(os.getenv('DATABASE_URL'))"
+```
+
+---
+
+## Error Handling Patterns - MANDATORY
+
+### Frontend Error Handling
+
+**Pattern 1: API Call Error Handling**
+
+```typescript
+// ✅ CORRECT - Comprehensive error handling
+const loadStudentProfile = async (studentId: string) => {
+  const traceId = trace.start('loadStudentProfile', { studentId });
+  
+  try {
+    const response = await api.student.getProfile(studentId);
+    
+    trace.success(traceId, 'loadStudentProfile', {
+      profile: response.data
+    });
+    
+    return response.data;
+    
+  } catch (error: any) {
+    // Log error to trace system
+    trace.error(traceId, 'loadStudentProfile', error);
+    
+    // Handle specific error types
+    if (error.response?.status === 404) {
+      throw new AppError(
+        'Student not found',
+        'STUDENT_NOT_FOUND',
+        404
+      );
+    }
+    
+    if (error.response?.status === 401) {
+      throw new AppError(
+        'Session expired. Please log in again.',
+        'UNAUTHORIZED',
+        401
+      );
+    }
+    
+    if (!error.response) {
+      throw new AppError(
+        'Network error. Please check your connection.',
+        'NETWORK_ERROR',
+        0
+      );
+    }
+    
+    // Generic error
+    throw new AppError(
+      error.response?.data?.message || 'Failed to load student profile',
+      'API_ERROR',
+      error.response?.status || 500
+    );
+  }
+};
+
+// ❌ WRONG - No error handling
+const loadStudentProfile = async (studentId: string) => {
+  const response = await api.student.getProfile(studentId);
+  return response.data; // What if this fails?
+};
+```
+
+**Pattern 2: Component Error Boundaries**
+
+```typescript
+// ✅ CORRECT - Wrap components in error boundaries
+<ErrorBoundary>
+  <StudentProfile />
+</ErrorBoundary>
+
+// ❌ WRONG - No error boundary
+<StudentProfile />
+```
+
+### Backend Error Handling
+
+**Pattern 1: API Endpoint Error Handling**
+
+```python
+# ✅ CORRECT - Structured error handling
+@router.get("/students/{student_id}")
+async def get_student(
+    student_id: str,
+    db: Session = Depends(get_db)
+):
+    try:
+        student = await db.query(Student).filter_by(id=student_id).first()
+        
+        if not student:
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "error": {
+                        "code": "STUDENT_NOT_FOUND",
+                        "message": f"Student {student_id} not found"
+                    }
+                }
+            )
+        
+        return {
+            "success": True,
+            "data": student.to_dict()
+        }
+        
+    except HTTPException:
+        raise  # Re-raise HTTP exceptions
+        
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "An unexpected error occurred"
+                }
+            }
+        )
+
+# ❌ WRONG - No error handling
+@router.get("/students/{student_id}")
+async def get_student(student_id: str, db: Session = Depends(get_db)):
+    student = await db.query(Student).filter_by(id=student_id).first()
+    return student  # What if student is None? What if DB fails?
+```
+
+---
+
+## Common Pitfalls & Solutions
+
+### Pitfall 1: "I can't connect to backend"
+
+**Symptoms:**
+- Frontend shows network errors
+- API calls fail with timeout
+- `ERR_CONNECTION_REFUSED` in browser console
+
+**Solution:**
+
+```bash
+# Step 1: Check if backend is running
+lsof -i :8000
+# Should show uvicorn process
+
+# Step 2: If not running, start backend
+cd backend
+source venv/bin/activate
+uvicorn main:app --reload --port 8000
+
+# Step 3: Check backend logs
+tail -f logs/*.log
+# Look for "Application startup complete"
+
+# Step 4: Test backend directly
+curl http://localhost:8000/health
+# Should return: {"status":"healthy"}
+
+# Step 5: Check NEXT_PUBLIC_API_URL in frontend/.env.local
+cat frontend/.env.local | grep API_URL
+# Should be: NEXT_PUBLIC_API_URL=http://localhost:8000
+
+# Step 6: Restart frontend after env change
+cd frontend
+npm run dev
+```
+
+---
+
+### Pitfall 2: "Database connection refused"
+
+**Symptoms:**
+- Backend crashes on startup
+- Error: `connection refused` or `could not connect to server`
+
+**Solution:**
+
+```bash
+# Step 1: Check if PostgreSQL is running
+pg_isready
+# Should return: accepting connections
+
+# Step 2: If not running, start PostgreSQL
+# On macOS:
+brew services start postgresql@15
+
+# On Linux:
+sudo systemctl start postgresql
+
+# Step 3: Verify database exists
+psql -l | grep ivylevel
+# Should show: ivylevel database
+
+# Step 4: If database missing, create it
+createdb ivylevel
+
+# Step 5: Check DATABASE_URL in backend/.env
+cat backend/.env | grep DATABASE_URL
+# Should match your PostgreSQL credentials
+
+# Step 6: Test connection
+cd backend && source venv/bin/activate
+python -c "import asyncpg; import asyncio; asyncio.run(asyncpg.connect('postgresql://postgres:postgres@localhost:5432/ivylevel'))"
+```
+
+---
+
+### Pitfall 3: "Student data shows as undefined"
+
+**Symptoms:**
+- UI shows "undefined" for student name
+- Profile data missing
+- Console shows: `Cannot read property 'firstName' of undefined`
+
+**Solution:**
+
+```bash
+# Step 1: Verify student exists in database
+psql ivylevel -c "SELECT * FROM students WHERE email='new-huda@test.ivylevel.com'"
+# Should show student record
+
+# Step 2: If student missing, create it
+cd backend
+python scripts/create_test_student.py
+
+# Step 3: Check API response in browser
+# Open DevTools → Network → Find /api/students/new-huda
+# Should return: {"success": true, "data": {...}}
+
+# Step 4: Verify environment variable
+echo $NEXT_PUBLIC_DEFAULT_STUDENT
+# Should be: new-huda
+
+# Step 5: Check browser console for errors
+# F12 → Console → Look for red errors
+```
+
+---
+
+### Pitfall 4: "Port already in use"
+
+**Symptoms:**
+- Error: `EADDRINUSE: address already in use :::3000`
+- Server won't start
+- Port conflict
+
+**Solution:**
+
+```bash
+# Step 1: Find process using port
+lsof -i :3000  # For frontend
+lsof -i :8000  # For backend
+
+# Step 2: Kill the process
+kill -9 <PID>  # Use PID from lsof output
+
+# Step 3: Or kill all node/python processes (nuclear option)
+pkill -f "next-server"
+pkill -f "uvicorn"
+
+# Step 4: Use the stop script
+./scripts/stop-dev.sh
+
+# Step 5: Verify ports are free
+lsof -i :3000  # Should return nothing
+lsof -i :8000  # Should return nothing
+
+# Step 6: Start fresh
+./scripts/start-dev.sh
+```
+
+---
+
+## First-Time Setup Instructions
+
+### Prerequisites
+
+1. **Node.js 18+**: Download from https://nodejs.org/
+2. **Python 3.11+**: Download from https://python.org/
+3. **PostgreSQL 15+**: Download from https://postgresql.org/
+4. **Git**: Download from https://git-scm.com/
+
+### Setup Steps
+
+```bash
+# 1. Clone repository
+git clone <repository-url>
+cd new-ivylevel-multiagent-platform-v1.0
+
+# 2. Run first-time setup script
+chmod +x scripts/first-time-setup.sh
+./scripts/first-time-setup.sh
+
+# 3. Update backend/.env with your Anthropic API key
+nano backend/.env
+# Change: ANTHROPIC_API_KEY=your_actual_api_key
+
+# 4. Start development servers
+./scripts/start-dev.sh
+
+# 5. Open browser
+# Frontend: http://localhost:3000
+# Backend:  http://localhost:8000/docs
+
+# 6. Verify test student exists
+curl http://localhost:8000/api/students/new-huda@test.ivylevel.com
+```
+
+### Daily Development Workflow
+
+```bash
+# Starting work
+./scripts/start-dev.sh
+
+# View logs
+tail -f logs/backend/uvicorn.log
+tail -f logs/frontend/nextjs.log
+
+# Stopping work
+./scripts/stop-dev.sh
+```
+
+---
+
+## Testing & Validation
+
+### Run All Tests
+
+```bash
+# Backend tests
+cd backend
+source venv/bin/activate
+pytest tests/ -v
+
+# Frontend type checking
+cd frontend
+npm run type-check
+
+# Frontend linting
+npm run lint
+```
+
+### Validate Setup
+
+```bash
+# Validate backend is working
+cd backend
+python scripts/validate_backend.py
+
+# Test integration
+./scripts/test-integration.sh
+```
+
+---
+
+## Quick Reference
+
+### Important Ports
+- **Frontend**: http://localhost:3000 (NEVER CHANGE)
+- **Backend**: http://localhost:8000 (NEVER CHANGE)
+
+### Important Files
+- `backend/.env` - Backend environment variables
+- `frontend/.env.local` - Frontend environment variables
+- `.env.example` - Template for environment variables
+- `scripts/first-time-setup.sh` - One-time setup script
+- `scripts/start-dev.sh` - Start development servers
+- `scripts/stop-dev.sh` - Stop development servers
+
+### Important Commands
+```bash
+# Setup
+./scripts/first-time-setup.sh
+
+# Start/Stop
+./scripts/start-dev.sh
+./scripts/stop-dev.sh
+
+# Create test student
+cd backend && python scripts/create_test_student.py
+
+# Check database
+psql ivylevel -c "SELECT * FROM students"
+
+# View logs
+tail -f logs/backend/uvicorn.log
+tail -f logs/frontend/nextjs.log
+```
+
+---
+
+## Assessment Agent Development Guardrails (v1.2)
+
+### CRITICAL: State Management Rules
+
+**NEVER modify these core components without approval:**
+1. ✅ `conversation_state` table schema
+2. ✅ `question_history` table schema
+3. ✅ `assessment_debug_traces` table schema
+4. ✅ `PhaseManager` class logic
+5. ✅ `QuestionTracker` similarity threshold (70%)
+6. ✅ 27-layer phase progression gates
+
+### State Persistence Requirements
+
+**Every Assessment Agent interaction MUST:**
+1. Load state from database on initialization
+2. Update conversation history with EVERY message (user + assistant)
+3. Save state to database after EVERY interaction
+4. Track ALL questions asked (normalized)
+5. Record debug traces in ALL 10 categories
+
+**State Loading Pattern:**
+```python
+# ✅ CORRECT
+agent = AssessmentAgent(student_id, db_connection)
+# State is automatically loaded from database
+
+# ❌ WRONG
+agent = AssessmentAgent(student_id)
+# No database connection = state loss
+```
+
+### Conversation History Rules
+
+**CRITICAL:** Full conversation history MUST be sent to LLM
+
+```python
+# ✅ CORRECT
+messages = [
+    {"role": "system", "content": system_prompt},
+    *self.conversation_history,  # ALL previous messages
+    {"role": "user", "content": user_message}
+]
+
+# ❌ WRONG
+messages = [
+    {"role": "system", "content": system_prompt},
+    {"role": "user", "content": user_message}  # Only current message
+]
+```
+
+**Why:** Without full history, LLM hallucinates facts and repeats questions.
+
+### Phase Transition Gates
+
+**NEVER allow phase jumping.** Phases MUST progress sequentially with hard gates:
+
+| Phase | Layers | Facts Required | Transition Criteria |
+|-------|--------|----------------|---------------------|
+| 1 → 2 | 1-7 → 8 | 25+ | ALL layers 1-7 complete |
+| 2 → 3 | 8-15 → 16 | 50+ | ALL layers 8-15 complete |
+| 3 → 4 | 16-21 → 22 | 85+ | ALL layers 16-21 complete |
+| 4 Complete | 22-27 | 105 | ALL layers 22-27 complete |
+
+**Implementation:**
+```python
+# ✅ CORRECT - Hard gate enforcement
+if self.current_phase == 1 and self.current_layer > 7 and self.facts_collected >= 25:
+    self.current_phase = 2
+    self.current_layer = 8
+
+# ❌ WRONG - Allowing phase jumps
+if self.facts_collected >= 50:
+    self.current_phase = 3  # Skipped phase 2!
+```
+
+### Infinite Loop Prevention
+
+**QuestionTracker MUST be used for ALL questions:**
+
+```python
+# ✅ CORRECT
+if not self.question_tracker.is_question_asked(question):
+    self.question_tracker.add_question(question)
+    return question
+else:
+    # Generate different question
+
+# ❌ WRONG
+return question  # No loop check
+```
+
+**Similarity Threshold:** 70% keyword overlap (DO NOT CHANGE without testing)
+
+### Debug Tracing Requirements
+
+**ALL operations MUST be traced using these exact categories:**
+
+```python
+TRACE_CATEGORIES = {
+    'STATE': 'State management operations',
+    'INTEL': 'Intelligence execution',
+    'PHASE': 'Phase transitions',
+    'DB': 'Database operations',
+    'LLM': 'Claude API calls',
+    'QUESTION': 'Question generation',
+    'FACT': 'Fact extraction',
+    'WELCOME': 'Welcome message flow',
+    'MESSAGE': 'Message processing',
+    'API': 'API endpoint calls'
+}
+
+# ✅ CORRECT
+self.tracer.log('STATE', f'Loaded state for student {student_id}', {
+    'phase': state['current_phase'],
+    'layer': state['current_layer']
+})
+
+# ❌ WRONG
+logger.info(f'Loaded state')  # No category, no metadata
+```
+
+### Welcome Message Flow
+
+**First interaction MUST send welcome message:**
+
+```python
+# ✅ CORRECT
+if not self.welcome_sent:
+    self.tracer.log('WELCOME', 'Sending welcome message')
+    response = self._generate_welcome_message()
+    self.welcome_sent = True
+    self._persist_state()
+    return response
+
+# ❌ WRONG
+# No welcome check - jumps straight to questions
+```
+
+### Database Transaction Rules
+
+**ALL state changes MUST be committed:**
+
+```python
+# ✅ CORRECT
+cur.execute("INSERT INTO conversation_state ...")
+self.db_conn.commit()
+
+# ❌ WRONG
+cur.execute("INSERT INTO conversation_state ...")
+# No commit = state lost on crash
+```
+
+### Testing Requirements
+
+**Before deploying Assessment Agent changes:**
+
+1. Run migration: `python3 backend/migrations/001_assessment_state_management.py`
+2. Test welcome message: First interaction should greet student
+3. Test state persistence: Restart backend, verify conversation continues
+4. Test loop prevention: Try asking same question twice
+5. Test phase gates: Verify can't skip phases
+6. Test trace logging: Check `assessment_debug_traces` table
+
+### Common Mistakes to Avoid
+
+| Mistake | Impact | Fix |
+|---------|--------|-----|
+| Creating new agent per request | State loss | Pass db_connection to constructor |
+| Not sending full conversation history | Hallucinations | Include all messages in LLM call |
+| Skipping question tracking | Infinite loops | Always check before asking |
+| Not persisting state after changes | Data loss | Call `_persist_state()` after updates |
+| Removing debug traces | Debugging impossible | Keep ALL trace categories |
+
+### API Endpoint Rules
+
+**Assessment API endpoints MUST:**
+1. Use `db = Depends(get_db)` for database connection
+2. Pass `db` to `AssessmentAgent(student_id, db)`
+3. Call `agent.process_message()` (not `agent.run()`)
+4. Return state from `agent.get_state()`
+5. Handle errors with proper HTTP status codes
+
+### Performance Considerations
+
+**Conversation History Management:**
+- Store full history in database (JSONB)
+- Send last 20 messages to LLM (or all if < 20)
+- Archive conversations > 100 messages
+
+**Question Similarity Checks:**
+- Use keyword overlap (fast)
+- Normalize questions (lowercase, remove punctuation)
+- Cache normalized questions in memory
+
+**Database Queries:**
+- Index on `student_id` for all tables
+- Use transactions for multi-table updates
+- Batch trace inserts (every 10 traces)
+
+---
+
+## Assessment Agent Quick Reference
+
+### File Locations
+- Agent: `backend/agents/assessment_agent.py`
+- API Router: `backend/api/routers/assessment.py`
+- Migration: `backend/migrations/001_assessment_state_management.py`
+- Frontend Component: `frontend/components/assessment/DebugTraceViewer.tsx`
+
+### Database Tables
+- `conversation_state` - Assessment session state
+- `question_history` - Asked questions for loop prevention
+- `assessment_debug_traces` - Debug tracing
+- `vital_facts` - Extracted student facts
+
+### Key Constants
+- `TOTAL_FACTS_TARGET = 105`
+- `QUESTION_SIMILARITY_THRESHOLD = 0.7`
+- `PHASE_1_LAYERS = 1-7` (25 facts)
+- `PHASE_2_LAYERS = 8-15` (50 facts)
+- `PHASE_3_LAYERS = 16-21` (85 facts)
+- `PHASE_4_LAYERS = 22-27` (105 facts)
+
+### Intelligence Types Used
+- `TYPE-002` - Vital Fact Extraction (extract facts from responses)
+- `TYPE-080` - Question Suggestion (generate follow-up questions)
+- `TYPE-081` - Assessment Summary (summarize collected facts)
+
+---
+
+## Documentation Organization Rules
+
+### CRITICAL: Keep Project Root Clean
+
+**MANDATORY:** All documentation files MUST be organized into subdirectories.
+
+### Required Directory Structure
+
+```
+/
+├── docs/
+│   ├── specifications/          # Master specs only (IVYLEVEL_VX.Y_SPECIFICATION.md)
+│   ├── implementation-complete/ # Implementation summaries (IVYLEVEL_VX.Y_IMPLEMENTATION_COMPLETE.md)
+│   ├── bug-reports/            # All BUG_REPORT_*.md files
+│   ├── validation-reports/     # *_COMPLETE.md, SYSTEM_READY*.md, E2E_TEST_RESULTS.md
+│   ├── guides/                 # TESTING_GUIDE.md, DEPLOYMENT_GUIDE.md, etc.
+│   └── architecture/           # Architecture diagrams, system design docs
+├── CLAUDE.md                    # Development rules (this file)
+├── README.md                    # Project overview
+├── START_HERE.md                # New session orientation
+└── IMPLEMENTATION_TRACKER.md    # Current work tracking
+```
+
+### File Naming Conventions
+
+**Master Specifications:**
+- `docs/specifications/IVYLEVEL_V1.2_SPECIFICATION.md`
+- Format: `IVYLEVEL_V{major}.{minor}_SPECIFICATION.md`
+- Time-stamped with "Last Updated: YYYY-MM-DD"
+- Comprehensive, includes all features implemented
+
+**Implementation Complete Reports:**
+- `docs/implementation-complete/IVYLEVEL_V1.2_IMPLEMENTATION_COMPLETE.md`
+- Format: `IVYLEVEL_V{major}.{minor}_IMPLEMENTATION_COMPLETE.md`
+- Created AFTER each major version milestone
+- Summary of what was built, tested, deployed
+
+**Bug Reports:**
+- `docs/bug-reports/BUG_REPORT_{number}_{issue_name}.md`
+- Numbered sequentially
+- Include root cause, impact, proposed fix
+
+**Validation Reports:**
+- `docs/validation-reports/{FEATURE}_COMPLETE.md`
+- `docs/validation-reports/SYSTEM_READY_V{version}.md`
+- Evidence that feature/system works as expected
+
+**Guides:**
+- `docs/guides/TESTING_GUIDE.md`
+- `docs/guides/DEPLOYMENT_GUIDE.md`
+- `docs/guides/{FEATURE}_INTEGRATION_GUIDE.md`
+
+### Mandatory Actions on Every Implementation
+
+**After completing ANY new feature:**
+
+1. ✅ Update master spec: `docs/specifications/IVYLEVEL_V{current}_SPECIFICATION.md`
+2. ✅ Move temporary docs to proper subdirectories
+3. ✅ Update `IMPLEMENTATION_TRACKER.md` (mark items done)
+4. ✅ Keep project root clean (only 4 files: CLAUDE.md, README.md, START_HERE.md, IMPLEMENTATION_TRACKER.md)
+
+**After completing a MAJOR milestone (e.g., v1.2 → v1.3):**
+
+1. ✅ Create new spec: `docs/specifications/IVYLEVEL_V1.3_SPECIFICATION.md`
+2. ✅ Create completion report: `docs/implementation-complete/IVYLEVEL_V1.3_IMPLEMENTATION_COMPLETE.md`
+3. ✅ Archive old versions (keep for reference)
+4. ✅ Git commit with version tag
+
+### What Belongs in Project Root
+
+**ONLY these files allowed in root:**
+
+1. `CLAUDE.md` - Development rules (this file)
+2. `README.md` - Project overview and quick start
+3. `START_HERE.md` - New session orientation
+4. `IMPLEMENTATION_TRACKER.md` - Current work tracking
+
+**Everything else** → `docs/` subdirectories
+
+### Cleanup Command
+
+Run this after every implementation session:
+
+```bash
+# Move misplaced docs
+find . -maxdepth 1 -name "BUG_REPORT_*.md" -exec mv {} docs/bug-reports/ \;
+find . -maxdepth 1 -name "*_COMPLETE.md" -exec mv {} docs/validation-reports/ \;
+find . -maxdepth 1 -name "*_GUIDE.md" -exec mv {} docs/guides/ \;
+
+# Verify clean root
+ls -1 *.md | grep -v -E "(CLAUDE|README|START_HERE|IMPLEMENTATION_TRACKER)" && echo "⚠️ Clean up needed" || echo "✅ Project root clean"
+```
+
+### Version Management
+
+**Current version tracked in:**
+- `docs/specifications/IVYLEVEL_V{current}_SPECIFICATION.md` (comprehensive)
+- `docs/implementation-complete/IVYLEVEL_V{current}_IMPLEMENTATION_COMPLETE.md` (summary)
+
+**When to increment version:**
+- **Major (X.0):** New agent, major architecture change
+- **Minor (X.Y):** New feature, significant enhancement
+- **Patch (X.Y.Z):** Bug fixes (optional, can use minor)
+
+**Current version:** v1.2.0 (Perfect Assessment Agent with State Management)
+
+---

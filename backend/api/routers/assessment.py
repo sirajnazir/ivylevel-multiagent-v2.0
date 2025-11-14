@@ -3,7 +3,7 @@
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 from typing import Dict, Any, List, Optional
-from agents.assessment_agent import AssessmentAgent
+from agents.assessment_agent import EnhancedAssessmentAgent as AssessmentAgent
 from utils.intelligence_tracer import tracer
 import psycopg2
 import os
@@ -39,6 +39,7 @@ class MessageResponse(BaseModel):
     facts_extracted: List[str] = []
     next_questions: List[str] = []
     conversation_id: str
+    citations: Optional[Dict[str, Any]] = None  # v1.5: Intelligence citations
 
 @router.post("/message", response_model=MessageResponse)
 async def send_message(request: MessageRequest, db = Depends(get_sync_db)):
@@ -46,21 +47,26 @@ async def send_message(request: MessageRequest, db = Depends(get_sync_db)):
     try:
         logger.info(f"[API] Assessment message from student {request.student_id}")
 
-        # Create agent with database connection (loads state automatically)
-        agent = AssessmentAgent(request.student_id, db)
+        # Configure tracer with database connection and student ID
+        tracer.db_conn = db
+        tracer.set_student_id(request.student_id)
+
+        # Create agent with database connection and tracer (loads state automatically)
+        agent = AssessmentAgent(request.student_id, db, tracer=tracer)
 
         # Process message (state is persisted automatically)
-        result = await agent.process_message(request.message)
+        # NOTE: process_message is synchronous, not async
+        result = agent.process_message(request.message)
 
         # Get debug traces from database
         recent_traces = []
         try:
             cur = db.cursor()
             cur.execute("""
-                SELECT trace_category, message, metadata, created_at
+                SELECT trace_category, message, metadata, timestamp
                 FROM assessment_debug_traces
                 WHERE student_id = %s
-                ORDER BY created_at DESC
+                ORDER BY timestamp DESC
                 LIMIT 5
             """, (request.student_id,))
             rows = cur.fetchall()
@@ -82,6 +88,11 @@ async def send_message(request: MessageRequest, db = Depends(get_sync_db)):
         current_phase = agent.state.get('current_phase', 1)
         current_layer = agent.state.get('current_layer', 1)
 
+        # Get citations, ensure it's a dict (not list)
+        citations = result.get('citations', {})
+        if not isinstance(citations, dict):
+            citations = {}  # Convert non-dict to empty dict
+
         return MessageResponse(
             response=result.get('response', ''),
             agent='assessment',
@@ -92,7 +103,8 @@ async def send_message(request: MessageRequest, db = Depends(get_sync_db)):
             intelligence_traces=recent_traces,
             facts_extracted=facts_extracted,
             next_questions=result.get('next_questions', []),
-            conversation_id=request.conversation_id or f"conv_{request.student_id}"
+            conversation_id=request.conversation_id or f"conv_{request.student_id}",
+            citations=citations  # v1.5: Pass through citations (guaranteed dict)
         )
 
     except Exception as e:
@@ -105,7 +117,8 @@ async def get_status(student_id: str, db = Depends(get_sync_db)):
     try:
         cur = db.cursor()
         cur.execute("""
-            SELECT current_phase, current_layer, facts_collected, welcome_sent, updated_at
+            SELECT current_phase, current_layer, facts_collected, welcome_sent, updated_at, state_version,
+                   conversation_history
             FROM conversation_state
             WHERE student_id = %s
         """, (student_id,))
@@ -116,8 +129,14 @@ async def get_status(student_id: str, db = Depends(get_sync_db)):
             return {
                 "student_id": student_id,
                 "status": "not_started",
-                "message": "No assessment started yet"
+                "message": "No assessment started yet",
+                "message_count": 0,
+                "conversation_history": []
             }
+
+        # Parse conversation history
+        conversation_history = row[6] if row[6] else []
+        message_count = len(conversation_history)
 
         return {
             "student_id": student_id,
@@ -126,7 +145,10 @@ async def get_status(student_id: str, db = Depends(get_sync_db)):
             "current_layer": row[1],
             "facts_collected": row[2],
             "welcome_sent": row[3],
-            "last_updated": row[4].isoformat()
+            "last_updated": row[4].isoformat(),
+            "state_version": str(row[5]) if row[5] else None,
+            "message_count": message_count,
+            "conversation_history": conversation_history
         }
     except Exception as e:
         logger.error(f"Error getting status: {e}", exc_info=True)
@@ -183,18 +205,18 @@ async def get_debug_traces(student_id: str, db = Depends(get_sync_db), limit: in
 
         if category:
             cur.execute("""
-                SELECT trace_category, message, metadata, created_at
+                SELECT trace_category, message, metadata, timestamp
                 FROM assessment_debug_traces
                 WHERE student_id = %s AND trace_category = %s
-                ORDER BY created_at DESC
+                ORDER BY timestamp DESC
                 LIMIT %s
             """, (student_id, category, limit))
         else:
             cur.execute("""
-                SELECT trace_category, message, metadata, created_at
+                SELECT trace_category, message, metadata, timestamp
                 FROM assessment_debug_traces
                 WHERE student_id = %s
-                ORDER BY created_at DESC
+                ORDER BY timestamp DESC
                 LIMIT %s
             """, (student_id, limit))
 

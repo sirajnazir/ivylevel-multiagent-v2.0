@@ -18,6 +18,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Button, Input, Avatar, Badge, Loading } from '../primitives';
 import { AgentType } from '../primitives/Badge';
+import { CitationDisplay } from '../assessment/CitationDisplay';
 
 export interface ChatMessage {
   id: string;
@@ -25,6 +26,7 @@ export interface ChatMessage {
   content: string;
   timestamp: Date;
   agentType?: AgentType;
+  citations?: any; // v1.5: Intelligence citations from backend
 }
 
 export interface AgentChatProps {
@@ -151,30 +153,38 @@ export const AgentChat: React.FC<AgentChatProps> = ({
               />
             )}
 
-            {/* Message bubble */}
-            <div
-              className={`
-                max-w-[70%] rounded-lg px-4 py-2.5 shadow-sm
-                ${message.role === 'user'
-                  ? 'bg-ivy-green text-white'
-                  : 'bg-white text-gray-900 border border-border-light'
-                }
-              `}
-            >
-              {/* Message content */}
-              <div className="text-sm whitespace-pre-wrap break-words">
-                {message.content}
-              </div>
-
-              {/* Timestamp */}
+            {/* Message bubble and citations container */}
+            <div className="max-w-[70%] flex flex-col gap-2">
+              {/* Message bubble */}
               <div
                 className={`
-                  text-xs mt-1
-                  ${message.role === 'user' ? 'text-ivy-green-100' : 'text-gray-500'}
+                  rounded-lg px-4 py-2.5 shadow-sm
+                  ${message.role === 'user'
+                    ? 'bg-ivy-green text-white'
+                    : 'bg-white text-gray-900 border border-border-light'
+                  }
                 `}
               >
-                {formatTime(message.timestamp)}
+                {/* Message content */}
+                <div className="text-sm whitespace-pre-wrap break-words">
+                  {message.content}
+                </div>
+
+                {/* Timestamp */}
+                <div
+                  className={`
+                    text-xs mt-1
+                    ${message.role === 'user' ? 'text-ivy-green-100' : 'text-gray-500'}
+                  `}
+                >
+                  {formatTime(message.timestamp)}
+                </div>
               </div>
+
+              {/* v1.5: Intelligence citations (agent messages only) */}
+              {message.role === 'agent' && message.citations && (
+                <CitationDisplay citations={message.citations} />
+              )}
             </div>
 
             {/* User avatar placeholder */}
