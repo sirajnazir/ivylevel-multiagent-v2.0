@@ -150,7 +150,7 @@ async def chat_with_agent(
 
         # Prepare metadata
         metadata = {
-            "intelligence_types": len(agent.intelligence_type_ids),
+            "intelligence_types": len(agent.intelligence_types) if hasattr(agent, 'intelligence_types') else 0,
             "facts_extracted": len(agent.intelligence_tracer.facts) if hasattr(agent, 'intelligence_tracer') else 0
         }
 
