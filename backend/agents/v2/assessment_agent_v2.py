@@ -80,19 +80,15 @@ class AssessmentAgentV2(BaseAgent):
         self.questions_asked = 0
         self.is_initialized = False
 
-    async def initialize(self):
+    def initialize(self):
         """
-        Initialize agent with database intelligence.
+        Initialize agent - mark as ready to use.
 
-        This loads TYPE-080 from the database and instantiates the
-        assessment flow with rich coaching data.
+        Note: Intelligence types are already loaded in BaseAgent.__init__
+        via self.intelligence_types (loaded from registry.get_by_agent).
         """
-        # Load TYPE-080 intelligence from database
-        intelligence_data = await self.registry.get_type('TYPE-080')
-
-        # Instantiate assessment flow with database intelligence
-        self.assessment_flow = TYPE_080_FourPhaseAssessmentFlow(intelligence_data)
-
+        # Agent is now initialized and ready to chat
+        # Intelligence types are already available via self.intelligence_types
         self.is_initialized = True
 
     def chat(self, message: str) -> str:

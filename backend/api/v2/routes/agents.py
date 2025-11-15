@@ -80,7 +80,7 @@ def get_agent(agent_type: str, student_id: str, student_name: str = "there", db:
         db: Database session (passed for future use)
 
     Returns:
-        Agent instance
+        Agent instance (initialized and ready to use)
 
     Raises:
         HTTPException: If agent_type is invalid
@@ -111,7 +111,10 @@ def get_agent(agent_type: str, student_id: str, student_name: str = "there", db:
     agent_class = agent_map[agent_type]
     agent = agent_class(student_id=student_id, student_name=student_name)
 
-    # Cache the instance
+    # Initialize agent (load intelligence from registry)
+    agent.initialize()
+
+    # Cache the initialized instance
     agent_cache[cache_key] = agent
 
     return agent
@@ -134,7 +137,7 @@ async def chat_with_agent(
     Used by: All 7 agent pages in frontend
     """
     try:
-        # Get agent instance
+        # Get agent instance (initialized and ready)
         agent = get_agent(
             agent_type=request.agent_type,
             student_id=request.student_id,
@@ -244,7 +247,7 @@ async def get_agent_status(
     Used by: Frontend dashboard, agent cards
     """
     try:
-        # Get agent instance (will create if doesn't exist)
+        # Get agent instance (will create and initialize if doesn't exist)
         agent = get_agent(
             agent_type=agent_type,
             student_id=student_id,
