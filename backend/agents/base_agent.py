@@ -3,7 +3,7 @@
 Python translation of BaseAgentWithIntelligence from v36.2 TypeScript.
 """
 
-from abc import ABC, abstractmethod
+from abc import ABC
 from typing import Dict, List, Any, Optional
 from memory.memory_system import MemorySystem
 from intelligence.registry import intelligence_registry
@@ -42,9 +42,12 @@ class BaseAgent(ABC):
 
         print(f"[{agent_name}] Initialized with {len(self.intelligence_types)} intelligence types for student '{self.student_id}'")
 
-    @abstractmethod
     async def run(self, user_message: str) -> Dict[str, Any]:
-        """Run the agent - each agent implements this
+        """
+        Run the agent - default implementation for v2.0 agents.
+
+        V2 agents use chat() method instead. This provides backward
+        compatibility and removes abstract requirement.
 
         Args:
             user_message: User's input message
@@ -52,7 +55,19 @@ class BaseAgent(ABC):
         Returns:
             Agent response with metadata
         """
-        pass
+        # Default implementation: call chat() if it exists
+        if hasattr(self, 'chat'):
+            response = self.chat(user_message)
+            return {
+                "response": response,
+                "agent_type": self.agent_name,
+                "student_id": self.student_id
+            }
+
+        # Fallback for agents that don't implement chat()
+        raise NotImplementedError(
+            f"{self.__class__.__name__} must implement either run() or chat() method"
+        )
 
     async def get_context(self) -> Dict[str, Any]:
         """Get relevant context from memory"""

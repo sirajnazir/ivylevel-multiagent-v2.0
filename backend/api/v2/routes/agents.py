@@ -71,7 +71,10 @@ class AgentStatus(BaseModel):
 # Agent factory function
 def get_agent(agent_type: str, student_id: str, student_name: str = "there", db: Session = None):
     """
-    Get or create agent instance from cache
+    Get or create agent instance from cache.
+
+    Agents are fully functional after instantiation - no separate
+    initialization needed. Intelligence types are loaded in BaseAgent.__init__.
 
     Args:
         agent_type: One of: assessment, gameplan, execution, awards, extracurriculars, programs, scholarships
@@ -80,7 +83,7 @@ def get_agent(agent_type: str, student_id: str, student_name: str = "there", db:
         db: Database session (passed for future use)
 
     Returns:
-        Agent instance (initialized and ready to use)
+        Agent instance (ready to use)
 
     Raises:
         HTTPException: If agent_type is invalid
@@ -111,10 +114,7 @@ def get_agent(agent_type: str, student_id: str, student_name: str = "there", db:
     agent_class = agent_map[agent_type]
     agent = agent_class(student_id=student_id, student_name=student_name)
 
-    # Initialize agent (load intelligence from registry)
-    agent.initialize()
-
-    # Cache the initialized instance
+    # Cache the instance (ready to use immediately)
     agent_cache[cache_key] = agent
 
     return agent

@@ -78,26 +78,13 @@ class AssessmentAgentV2(BaseAgent):
         # Initialize assessment state
         self.current_phase = 'foundation'
         self.questions_asked = 0
-        self.is_initialized = False
-
-    def initialize(self):
-        """
-        Initialize agent - mark as ready to use.
-
-        Note: Intelligence types are already loaded in BaseAgent.__init__
-        via self.intelligence_types (loaded from registry.get_by_agent).
-        """
-        # Agent is now initialized and ready to chat
-        # Intelligence types are already available via self.intelligence_types
-        self.is_initialized = True
 
     def chat(self, message: str) -> str:
         """
         Handle a chat message from the student.
 
         This is the main entry point for assessment conversations.
-        It processes the user's message through TYPE-080, extracts facts,
-        and generates a natural language response.
+        Intelligence types are already loaded in BaseAgent.__init__.
 
         Args:
             message: User's message
@@ -105,10 +92,6 @@ class AssessmentAgentV2(BaseAgent):
         Returns:
             Agent's response (next question or acknowledgment)
         """
-        # Check if initialized
-        if not self.is_initialized:
-            return "Agent not initialized. Please call initialize() first."
-
         # Add user message to history
         self.add_to_history("user", message)
 

@@ -21,6 +21,7 @@ from agents.base_agent import BaseAgent
 from config.intelligence_config import get_agent_types
 from database.session import get_db
 from utils.claude_client import get_claude_client
+from models import ConversationState
 
 
 class ExtracurricularsAgentV2(BaseAgent):

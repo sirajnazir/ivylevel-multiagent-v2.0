@@ -47,32 +47,9 @@ class GamePlanAgentV2(BaseAgent):
         self.student_name = student_name
         self.registry = IntelligenceRegistry()
 
-        # Load intelligence type IDs from config (SOURCE OF TRUTH)
-        self.intelligence_type_ids = get_agent_types('gameplan')
-
-        # Intelligence instances (loaded during initialization)
-        self.intelligence_types = {}
-
-        # Initialization flag
-        self._initialized = False
-
         # Roadmap state
         self.roadmap = None
         self.current_phase = 'planning'  # planning | generation | review | finalized
-
-    async def initialize(self):
-        """Load all intelligence types from database"""
-        if self._initialized:
-            return
-
-        for type_id in self.intelligence_type_ids:
-            try:
-                intelligence_data = await self.registry.get_type(type_id)
-                self.intelligence_types[type_id] = intelligence_data
-            except Exception as e:
-                print(f"Warning: Could not load {type_id}: {e}")
-
-        self._initialized = True
 
     def chat(self, user_message: str) -> str:
         """
