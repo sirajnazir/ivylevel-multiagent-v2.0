@@ -394,8 +394,9 @@ Ready to get started? Let's begin with Phase 1: Discovery.
         # This includes chips_used, frameworks_applied, eq_profile, provenance, intel_types
         if 'citations' not in response.metadata:
             try:
-                # Get current state for citation building
-                facts_count = len(self.fact_store.get_all_facts())
+                # Get current facts count from fact store
+                # Use self.facts_collected as a proxy (tracked internally)
+                facts_count = self.facts_collected if hasattr(self, 'facts_collected') else 0
 
                 response.metadata['citations'] = self._build_citations(facts_count)
 
