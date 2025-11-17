@@ -141,6 +141,14 @@ export const agentApiV2 = {
    */
   health: () =>
     apiClient.get('/api/agents/v2/health'),
+
+  /**
+   * Reset a test account to clean slate (for testing)
+   */
+  reset: (studentId: string) =>
+    apiClient.post('/api/agents/v2/reset', {
+      student_id: studentId,
+    }),
 };
 
 /**
@@ -392,6 +400,32 @@ export const scholarshipsApi = {
 };
 
 /**
+ * Intake Form API (v3.2.0 MVA Optimization)
+ */
+export const intakeApi = {
+  /**
+   * Submit intake form data (pre-populates 6 MVA facts)
+   */
+  submit: (data: {
+    student_id: string;
+    student_name: string;
+    grade: string;
+    school_name: string;
+    interests: string;
+    activities?: string;
+    gpa?: number;
+    dream_school?: string;
+  }) =>
+    apiClient.post('/intake/submit', data),
+
+  /**
+   * Get intake form completion status
+   */
+  getStatus: (studentId: string) =>
+    apiClient.get(`/intake/status/${studentId}`),
+};
+
+/**
  * Export all APIs
  */
 export const api = {
@@ -406,4 +440,5 @@ export const api = {
   ecs: ecsApi,
   programs: programsApi,
   scholarships: scholarshipsApi,
+  intake: intakeApi,
 };

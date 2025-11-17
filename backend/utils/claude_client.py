@@ -294,6 +294,7 @@ class ClaudeClient:
         Chat with Claude and parse JSON response
 
         Automatically appends instruction to return valid JSON if not present.
+        Handles markdown-wrapped JSON responses (```json ... ```).
 
         Args:
             messages: Message list
@@ -314,9 +315,27 @@ class ClaudeClient:
 
         response = self.chat(messages=messages, system=system, **kwargs)
 
+        # Extract JSON from response text
+        text = response.text.strip()
+
+        # ✅ FIX: Strip markdown code blocks if present
+        if text.startswith("```"):
+            # Remove opening ```json or ```
+            lines = text.split('\n')
+            if lines[0].startswith("```"):
+                lines = lines[1:]  # Remove first line (```json)
+            if lines and lines[-1].strip() == "```":
+                lines = lines[:-1]  # Remove last line (```)
+            text = '\n'.join(lines).strip()
+
         # Parse JSON
         try:
-            return json.loads(response.text)
+            parsed = json.loads(text)
+            logger.debug(
+                "[CLAUDE_CLIENT] ✓ Successfully parsed JSON response (%d chars)",
+                len(text)
+            )
+            return parsed
         except json.JSONDecodeError as e:
             logger.error(
                 "[CLAUDE_CLIENT] ❌ Failed to parse JSON response\n"
@@ -345,6 +364,54 @@ class ClaudeClient:
             Text chunks as they arrive
         """
         raise NotImplementedError("Streaming not yet implemented")
+
+    def chat_with_context(
+        self,
+        user_message: str,
+        conversation_context: List[Dict[str, str]],
+        system: str,
+        **kwargs
+    ) -> ClaudeResponse:
+        """
+        v3.1: Context-aware chat helper
+
+        Ensures conversation context is properly used.
+
+        Args:
+            user_message: Current user message
+            conversation_context: Previous messages (role/content dicts)
+            system: System prompt
+            **kwargs: Additional args for chat()
+
+        Returns:
+            ClaudeResponse
+
+        Example:
+            response = client.chat_with_context(
+                user_message="What should I focus on?",
+                conversation_context=state.conversation_context,
+                system="You are an assessment agent..."
+            )
+        """
+        # Build messages WITH context
+        messages = conversation_context.copy() if conversation_context else []
+        messages.append({"role": "user", "content": user_message})
+
+        # Log context usage
+        logger.info(
+            "[CLAUDE_CLIENT v3.1] 🔄 Context-aware call\n"
+            "  Context messages: %d\n"
+            "  User message length: %d chars",
+            len(conversation_context) if conversation_context else 0,
+            len(user_message)
+        )
+
+        # Make API call
+        return self.chat(
+            messages=messages,
+            system=system,
+            **kwargs
+        )
 
 
 # Global client instance (singleton)

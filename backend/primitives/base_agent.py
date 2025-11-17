@@ -37,6 +37,7 @@ from primitives.types import (
     FactSet,
     IntelligenceResult,
 )
+from primitives.request_state import RequestStateManager
 
 # Set up logging
 logger = logging.getLogger(__name__)
@@ -93,6 +94,9 @@ class BaseAgent(ABC):
         self.fact_store = None  # Will be set by dependency injection
         self.intelligence_registry = None  # Will be set by dependency injection
 
+        # ✅ v3.0: Universal conversation memory (initialized per request)
+        self.memory = None  # Will be initialized in handle_query
+
         self.logger.info(f'Initialized {agent_name} (id={agent_id})')
 
     # =========================================================================
@@ -137,18 +141,25 @@ class BaseAgent(ABC):
     async def generate_response(
         self,
         query: AgentQuery,
-        facts: FactSet
+        state: RequestStateManager
     ) -> str:
         """
-        Generate response text using the loaded facts
+        Generate response text using the request state manager
+
+        ✅ V2.1 CRITICAL: Receives RequestStateManager (not FactSet)
 
         This is where your agent's core logic goes. You have access to:
         - query: The user's query
-        - facts: All loaded facts (guaranteed to be sufficient)
+        - state: RequestStateManager for all state operations
+
+        Use state manager for:
+        - Getting facts: await state.get_facts()
+        - Storing facts: await state.add_facts([...])
+        - Getting fresh facts after storing: await state.get_facts()
 
         Args:
             query: The incoming query
-            facts: Loaded and validated facts
+            state: RequestStateManager with read-your-writes guarantee
 
         Returns:
             Response text as string
@@ -193,9 +204,94 @@ class BaseAgent(ABC):
         self.logger.info(f'[QUERY] {query.query_id} from student {query.student_id}')
 
         try:
-            # STEP 1: Load facts (CANNOT skip this step)
+            # ✅ v3.0: Initialize universal conversation memory
+            try:
+                from memory import ConversationMemory
+
+                self.memory = ConversationMemory(
+                    student_id=query.student_id,
+                    agent_type=self.agent_id
+                )
+                await self.memory.initialize()
+
+                # Record user message
+                if self.memory and self.memory.initialized and query.message:
+                    await self.memory.add_message(
+                        role='user',
+                        content=query.message,
+                        metadata={'query_id': query.query_id}
+                    )
+
+                self.logger.info(f'[MEMORY v3.0] Initialized for {self.agent_id}, session={self.memory.conversation_id if self.memory else None}')
+            except Exception as e:
+                self.logger.warning(f'[MEMORY v3.0] Initialization failed, continuing without memory: {e}')
+                self.memory = None
+
+            # ✅ V2.1 FIX: Create RequestStateManager for this request
+            # This provides read-your-writes consistency for all state operations
+            state = RequestStateManager(
+                student_id=query.student_id,
+                fact_store=self.fact_store
+            )
+            self.logger.debug(f'[STATE] Created RequestStateManager for {query.student_id}')
+
+            # ✅ v3.3.0 CRITICAL FIX 2B: Load conversation context from DB if memory not available
+            if self.memory and self.memory.initialized:
+                state.conversation_context = self.memory.get_conversation_context(max_messages=20)
+                self.logger.info(f'[MEMORY v3.0] Injected {len(state.conversation_context)} messages into state')
+            else:
+                # Load conversation history directly from database
+                from primitives.database import execute_query
+                history_query = """
+                    SELECT role, content
+                    FROM conversation_history
+                    WHERE student_id = $1
+                    ORDER BY created_at ASC
+                """
+                history_rows = await execute_query(history_query, query.student_id)
+                state.conversation_context = [
+                    {'role': row['role'], 'content': row['content']}
+                    for row in history_rows
+                ]
+                self.logger.info(
+                    f'[v3.3.0 CONTEXT] Loaded {len(state.conversation_context)} messages '
+                    f'from database (memory not initialized)'
+                )
+
+            # STEP 0: Check for welcome message override (optional)
+            # This allows agents to handle first-time interactions before fact loading
+            if hasattr(self, 'should_send_welcome') and await self.should_send_welcome(query):
+                self.logger.info(f'[WELCOME] Sending welcome message for new student')
+                if hasattr(self, 'generate_welcome_response'):
+                    welcome_response = await self.generate_welcome_response(query, response_id, state)
+
+                    # ✅ v3.0: Record welcome exchange in conversation memory
+                    if self.memory and self.memory.initialized:
+                        try:
+                            # Record assistant's welcome message
+                            await self.memory.add_message(
+                                role='assistant',
+                                content=welcome_response.response_text,
+                                metadata={
+                                    'response_id': welcome_response.response_id,
+                                    'is_welcome': True,
+                                    'facts_extracted': len(welcome_response.facts_used) if welcome_response.facts_used else 0
+                                }
+                            )
+
+                            # Add conversation stats to welcome response metadata
+                            if welcome_response.metadata is None:
+                                welcome_response.metadata = {}
+                            welcome_response.metadata['conversation_stats'] = self.memory.get_stats()
+                            self.logger.info(f'[MEMORY v3.0] Recorded welcome message')
+                        except Exception as e:
+                            self.logger.warning(f'[MEMORY v3.0] Failed to record welcome message: {e}')
+
+                    return welcome_response
+
+            # STEP 1: Load facts via state manager
             self.logger.debug(f'[FACTS] Loading facts for student {query.student_id}')
-            facts = await self._load_facts(query.student_id)
+            facts = await state.get_facts()
             self.logger.info(f'[FACTS] Loaded {len(facts.facts)} facts')
 
             # STEP 2: Validate sufficiency (CANNOT skip this step)
@@ -218,11 +314,17 @@ class BaseAgent(ABC):
                 facts=facts
             )
 
-            # STEP 5: Generate response using facts
+            # STEP 5: Generate response using state manager
+            # ✅ V2.1 CRITICAL: Pass state manager (not facts) to generate_response
+            # This allows agents to store facts and get fresh state automatically
             self.logger.debug(f'[RESPONSE] Generating response')
-            response_text = await self.generate_response(query=query, facts=facts)
+            response_text = await self.generate_response(query=query, state=state)
 
-            # STEP 6: Build standardized response
+            # STEP 6: Get final facts from state (may include facts stored by agent)
+            # ✅ V2.1 FIX: Always get fresh facts for response metadata
+            final_facts = await state.get_facts()
+
+            # STEP 7: Build standardized response
             execution_time = (datetime.now() - start_time).total_seconds() * 1000
 
             response = AgentResponse(
@@ -230,17 +332,54 @@ class BaseAgent(ABC):
                 query_id=query.query_id,
                 response_text=response_text,
                 intelligence_used=[r.type_id for r in intelligence_results if r.activated],
-                facts_used=facts.get_all_fact_ids(),
+                facts_used=final_facts.get_all_fact_ids(),
                 confidence=self._calculate_confidence(intelligence_results),
                 metadata={
                     'agent_id': self.agent_id,
                     'agent_name': self.agent_name,
                     'execution_time_ms': execution_time,
-                    'facts_count': len(facts.facts),
+                    'facts_count': len(final_facts.facts),
                     'intelligence_activated': len([r for r in intelligence_results if r.activated]),
                 },
                 timestamp=datetime.now()
             )
+
+            # ✅ v3.1: VALIDATE context was used
+            if state.conversation_context and not state.context_was_used:
+                self.logger.warning(
+                    f"[CONTEXT v3.1] ⚠️  Agent {self.agent_id} did NOT use "
+                    f"{len(state.conversation_context)} available context messages!"
+                )
+                # Add warning to metadata
+                response.metadata['context_warning'] = 'Context available but not used'
+
+            # ✅ v3.1: Add context usage metrics to response
+            response.metadata['context_usage'] = {
+                'available': len(state.conversation_context),
+                'used': state.context_usage_stats['used'],
+                'method': state.context_usage_stats['method'],
+                'warning': not state.context_was_used and len(state.conversation_context) > 0
+            }
+
+            # ✅ v3.0: Record assistant response in conversation memory
+            if self.memory and self.memory.initialized:
+                try:
+                    await self.memory.add_message(
+                        role='assistant',
+                        content=response_text,
+                        metadata={
+                            'response_id': response_id,
+                            'facts_extracted': len(final_facts.facts),
+                            'intelligence_used': [r.type_id for r in intelligence_results if r.activated],
+                            'execution_time_ms': execution_time
+                        }
+                    )
+
+                    # Add conversation stats to response metadata
+                    response.metadata['conversation_stats'] = self.memory.get_stats()
+                    self.logger.info(f'[MEMORY v3.0] Recorded assistant message, total_messages={len(self.memory.messages)}')
+                except Exception as e:
+                    self.logger.warning(f'[MEMORY v3.0] Failed to record assistant message: {e}')
 
             self.logger.info(
                 f'[SUCCESS] Query {query.query_id} completed in {execution_time:.2f}ms'
@@ -358,11 +497,38 @@ class BaseAgent(ABC):
 
         for type_id in intelligence_ids:
             try:
-                # Load intelligence type from registry
-                intelligence_type = await self.intelligence_registry.get(type_id)
+                # ✅ v3.3.3 FIX: Load intelligence implementation from registry
+                intelligence_impl = await self.intelligence_registry.get(type_id)
 
-                # Process through this intelligence type
-                result = await intelligence_type.process(query=query, facts=facts)
+                if not intelligence_impl:
+                    self.logger.warning(f'[INTELLIGENCE] {type_id} not available, skipping')
+                    continue
+
+                # ✅ v3.3.3 FIX: Call execute() with IntelligenceInput structure
+                from intelligence.types.base_intelligence_type import IntelligenceInput
+
+                # Convert facts to dictionary format
+                facts_dict = {fact.kind: fact.value for fact in facts.facts} if facts else {}
+
+                # Create input for intelligence type
+                intelligence_input = IntelligenceInput(
+                    student_id=query.student_id,
+                    query=query.message,
+                    facts=facts_dict,
+                    context={},
+                    metadata={}
+                )
+
+                # Execute intelligence type (returns IntelligenceOutput)
+                output = await intelligence_impl.execute(intelligence_input)
+
+                # ✅ v3.3.3 FIX: Convert IntelligenceOutput to IntelligenceResult for compatibility
+                result = IntelligenceResult(
+                    type_id=type_id,
+                    activated=len(output.next_questions) > 0 or len(output.recommendations) > 0,
+                    recommendations=output.recommendations,
+                    confidence=output.confidence
+                )
                 results.append(result)
 
                 if result.activated:
@@ -373,6 +539,8 @@ class BaseAgent(ABC):
 
             except Exception as e:
                 self.logger.error(f'[INTELLIGENCE] Error processing {type_id}: {str(e)}')
+                import traceback
+                self.logger.error(f'[INTELLIGENCE] Traceback: {traceback.format_exc()}')
                 # Continue with other intelligence types
 
         return results

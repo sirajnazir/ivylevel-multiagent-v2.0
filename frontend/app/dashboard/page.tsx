@@ -9,8 +9,10 @@
  * - StudentContext
  * - API integration
  * - Trace logging
+ * - v3.2.0: Test account reset for clean testing
  */
 
+import { useEffect } from 'react';
 import { useStudent } from '@/lib/context';
 import { useAuth } from '@/lib/auth/AuthContext';
 import {
@@ -24,10 +26,30 @@ import {
   Skeleton,
 } from '@/components/primitives';
 import Link from 'next/link';
+import { api } from '@/lib/api/endpoints';
 
 export default function HomePage() {
   const { student, loading, error } = useStudent();
   const { logout, user } = useAuth();
+
+  // ✅ v3.2.0: Reset test account on dashboard load
+  useEffect(() => {
+    const resetTestAccount = async () => {
+      const studentId = student?.id || (user?.email === 'new-huda@test.ivylevel.com' ? 'new-huda' : null);
+
+      if (studentId === 'new-huda') {
+        console.log('[Dashboard] Resetting test account new-huda');
+        try {
+          await api.agentV2.reset(studentId);
+          console.log('[Dashboard] Test account reset successful');
+        } catch (error) {
+          console.error('[Dashboard] Test account reset failed:', error);
+        }
+      }
+    };
+
+    resetTestAccount();
+  }, [student, user]);
 
   if (loading) {
     return (

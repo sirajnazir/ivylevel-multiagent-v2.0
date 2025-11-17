@@ -142,7 +142,7 @@ function LoginPageContent() {
         {process.env.NODE_ENV === 'development' && (
           <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-sm">
             <p className="font-semibold text-yellow-800 mb-2">🔧 Test Credentials:</p>
-            <p className="text-yellow-700 font-mono text-xs">new-huda@ivylevel.com / huda2025!</p>
+            <p className="text-yellow-700 font-mono text-xs">new-huda@ivylevel.com / test123</p>
           </div>
         )}
       </div>

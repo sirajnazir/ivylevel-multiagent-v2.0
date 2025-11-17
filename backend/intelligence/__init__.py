@@ -1,28 +1,32 @@
 """
-Intelligence Module
+Intelligence Module - Python Intelligence Type Implementations
 
-Central module for all intelligence types and registry.
+This module provides Python implementations of intelligence types.
+These classes execute coaching logic using metadata from the database.
+
+HYBRID ARCHITECTURE (v2.4.0):
+- Database (primitives.IntelligenceRegistry) stores metadata, frameworks, tactics
+- Python classes (intelligence.types) provide executable logic
+- Agents inject database registry via set_dependencies()
 
 Usage:
-    from intelligence import IntelligenceRegistry, IntelligenceInput, IntelligenceOutput
+    # ✅ CORRECT: Get database registry (injected to agents)
+    from primitives import IntelligenceRegistry
 
-    # Get registry
-    registry = IntelligenceRegistry.get_instance()
+    registry = IntelligenceRegistry()
+    type_080_data = await registry.get("TYPE-080")  # Database query
 
-    # Get intelligence type
-    type_080 = registry.get("TYPE-080")
+    # Instantiate Python class with database metadata
+    from intelligence.types import TYPE080_FourPhaseAssessmentFlow
+    type_080 = TYPE080_FourPhaseAssessmentFlow(intelligence_data=type_080_data)
 
     # Execute
-    input_data = IntelligenceInput(
-        student_id="student-123",
-        query="What should I do?",
-        facts={"grade": "11", "gpa": "3.8"}
-    )
-
     output = await type_080.execute(input_data)
+
+    # ❌ WRONG: Don't use standalone Python registry (removed in v2.4.0)
+    # from intelligence import get_intelligence_registry  # ← DELETED
 """
 
-from .registry import IntelligenceRegistry, get_intelligence_registry
 from .intelligence_tracer import IntelligenceTracer, TraceCategory
 from .types import (
     BaseIntelligenceType,
@@ -37,10 +41,6 @@ from .types import (
 )
 
 __all__ = [
-    # Registry
-    "IntelligenceRegistry",
-    "get_intelligence_registry",
-
     # Tracing
     "IntelligenceTracer",
     "TraceCategory",

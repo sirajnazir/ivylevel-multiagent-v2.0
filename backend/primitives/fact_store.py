@@ -224,8 +224,13 @@ class FactStore:
                 extraction_source='llm'
             )
         """
-        # Validate fact before storing
-        await self._validate_fact(kind=kind, value=value)
+        # ✅ v3.3.3 UNIVERSAL FIX: Graceful handling of invalid fact kinds
+        try:
+            await self._validate_fact(kind=kind, value=value)
+        except FactValidationError as e:
+            self.logger.warning(f'[INVALID_FACT_KIND] Skipping invalid fact: {str(e)}')
+            # Return None instead of crashing - allows extraction to continue
+            return None
 
         # Check for duplicate
         existing = await self._find_duplicate(student_id, kind, value)
@@ -244,7 +249,9 @@ class FactStore:
         """
 
         confidence_enum = self._confidence_to_enum(confidence)
-        source_id = f'v2-fact-store-{datetime.now().strftime("%Y%m%d")}'
+
+        # ✅ FIX: Use dynamic source creation (ported from v1.6 working code)
+        source_id = await self._get_or_create_assessment_source(student_id)
 
         result = await execute_one(
             query,
@@ -462,3 +469,39 @@ class FactStore:
             return 'medium'
         else:
             return 'low'
+
+    async def _get_or_create_assessment_source(self, student_id: str) -> str:
+        """
+        Get or create assessment conversation source
+
+        Ported from v1.6 working code to fix FK constraint violations.
+        Creates dynamic per-student source IDs to prevent foreign key errors.
+
+        Args:
+            student_id: Student ID
+
+        Returns:
+            source_id that is guaranteed to exist in sources table
+        """
+        source_id = f"SRC-ASSESSMENT-{student_id}"
+
+        # Check if source already exists
+        query_check = "SELECT source_id FROM sources WHERE source_id = $1"
+        existing = await execute_one(query_check, source_id)
+
+        if existing:
+            self.logger.debug(f'[SOURCE] Using existing source: {source_id}')
+            return source_id
+
+        # Create new source if it doesn't exist
+        query_insert = """
+            INSERT INTO sources (
+                source_id, student_id, source_type, title, created_ts
+            ) VALUES ($1, $2, 'other', 'Assessment Conversation', NOW())
+        """
+
+        await execute_update(query_insert, source_id, student_id)
+
+        self.logger.info(f'[SOURCE] Created new source: {source_id}')
+
+        return source_id

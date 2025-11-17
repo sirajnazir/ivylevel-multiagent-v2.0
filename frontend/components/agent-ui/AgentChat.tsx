@@ -19,6 +19,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Button, Input, Avatar, Badge, Loading } from '../primitives';
 import { AgentType } from '../primitives/Badge';
 import { CitationDisplay } from '../assessment/CitationDisplay';
+import { ResponseSuggestions, ResponseSuggestion } from '../assessment/ResponseSuggestions';
 
 export interface ChatMessage {
   id: string;
@@ -27,6 +28,7 @@ export interface ChatMessage {
   timestamp: Date;
   agentType?: AgentType;
   citations?: any; // v1.5: Intelligence citations from backend
+  suggestions?: ResponseSuggestion[]; // v3.3.0: Smart response suggestions
 }
 
 export interface AgentChatProps {
@@ -54,6 +56,7 @@ export const AgentChat: React.FC<AgentChatProps> = ({
   const [isSending, setIsSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const [currentSuggestions, setCurrentSuggestions] = useState<ResponseSuggestion[]>([]); // v3.3.0: Current suggestions
 
   /**
    * Auto-scroll to bottom when new messages arrive
@@ -61,6 +64,20 @@ export const AgentChat: React.FC<AgentChatProps> = ({
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
+
+  /**
+   * v3.3.0: Update suggestions when new agent message arrives
+   */
+  useEffect(() => {
+    // Get suggestions from the last agent message
+    const lastAgentMessage = [...messages].reverse().find(m => m.role === 'agent');
+    if (lastAgentMessage?.suggestions && lastAgentMessage.suggestions.length > 0) {
+      setCurrentSuggestions(lastAgentMessage.suggestions);
+      console.log('[AgentChat v3.3.0] Loaded suggestions:', lastAgentMessage.suggestions);
+    } else {
+      setCurrentSuggestions([]);
+    }
+  }, [messages]);
 
   /**
    * Handle send message
@@ -72,6 +89,9 @@ export const AgentChat: React.FC<AgentChatProps> = ({
     setInput('');
     setIsSending(true);
 
+    // v3.3.0: Clear suggestions after sending
+    setCurrentSuggestions([]);
+
     try {
       await onSendMessage(message);
     } catch (error) {
@@ -79,6 +99,16 @@ export const AgentChat: React.FC<AgentChatProps> = ({
     } finally {
       setIsSending(false);
     }
+  };
+
+  /**
+   * v3.3.0: Handle suggestion click
+   */
+  const handleSuggestionClick = (suggestion: ResponseSuggestion) => {
+    console.log('[AgentChat v3.3.0] Suggestion clicked:', suggestion);
+    // Populate input field with suggestion text (user can edit before sending)
+    setInput(suggestion.text);
+    // Don't clear suggestions yet - let user see what they selected
   };
 
   /**
@@ -214,6 +244,15 @@ export const AgentChat: React.FC<AgentChatProps> = ({
 
       {/* Input area */}
       <div className="p-4 border-t border-border-light bg-white">
+        {/* v3.3.0: Smart response suggestions */}
+        {currentSuggestions.length > 0 && (
+          <ResponseSuggestions
+            suggestions={currentSuggestions}
+            onSuggestionClick={handleSuggestionClick}
+            disabled={disabled || isSending}
+          />
+        )}
+
         <div className="flex gap-2">
           <Input
             value={input}

@@ -313,11 +313,15 @@ async def login(
                 with state_transaction(db_conn, "login_reset", student_id) as txn:
                     # Delete ONLY assessment-related data (tables with student_id column)
                     tables_to_clear = [
+                        "conversation_history",  # ✅ FIX: Clear conversation messages
                         "question_history",
                         "assessment_debug_traces",
                         "vital_facts",
                         "student_facts",
                         "assessment_sessions",
+                        "fact_observations",
+                        "eq_enhancement_telemetry",
+                        "eq_calibration_stats",
                     ]
 
                     deleted_counts = {}

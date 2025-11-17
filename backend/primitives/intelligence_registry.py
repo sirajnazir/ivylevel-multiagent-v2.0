@@ -7,25 +7,62 @@ cached access via a three-tier caching system:
 2. Redis cache (fast, 18-minute TTL) - optional for now
 3. Database (authoritative source)
 
+✅ v3.3.3 FIX: Now returns implementation class instances (with execute() method)
+             instead of data models
+
 Usage:
     # Get the singleton instance
     registry = IntelligenceRegistry()
 
-    # Load an intelligence type
-    intelligence = await registry.get('TYPE-020')
+    # Load an intelligence type implementation
+    intelligence = await registry.get('TYPE-080')
 
-    # Process query
-    result = await intelligence.process(query, facts)
+    # Execute intelligence (v3.3.3: use execute(), not process())
+    result = await intelligence.execute(input_data)
 """
 
 import logging
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Any
 import threading
 
 from primitives.intelligence_type import IntelligenceType
 from primitives.database import execute_query, execute_one
 
 logger = logging.getLogger(__name__)
+
+# ============================================================================
+# v3.3.3 UNIVERSAL FIX: Implementation Class Mapping
+# ============================================================================
+# Maps type_id to actual implementation class
+# This allows registry to instantiate the correct class for each intelligence type
+# ============================================================================
+
+_IMPLEMENTATION_CLASSES = {
+    # Assessment Intelligence Types (TYPE-080 through TYPE-085)
+    'TYPE-080': 'intelligence.types.type_080_assessment_flow.TYPE080_FourPhaseAssessmentFlow',
+    'TYPE-081': 'intelligence.types.type_081_ivyscore_calculation.TYPE081_IvyScoreCalculation',
+    'TYPE-082': 'intelligence.types.type_082_gap_analysis_matrix.TYPE082_GapAnalysisMatrix',
+    'TYPE-083': 'intelligence.types.type_083_potential_indicator_extraction.TYPE083_PotentialIndicatorExtraction',
+    'TYPE-084': 'intelligence.types.type_084_mode_switching_engine.TYPE084_ModeSwitchingEngine',
+    'TYPE-085': 'intelligence.types.type_085_rubric_scoring_engine.TYPE085_RubricScoringEngine',
+}
+
+def _import_class(class_path: str) -> Any:
+    """
+    Dynamically import a class from a module path
+
+    Args:
+        class_path: Full path like 'module.submodule.ClassName'
+
+    Returns:
+        The imported class
+
+    Example:
+        cls = _import_class('intelligence.types.type_080_assessment_flow.TYPE080_FourPhaseAssessmentFlow')
+    """
+    module_path, class_name = class_path.rsplit('.', 1)
+    module = __import__(module_path, fromlist=[class_name])
+    return getattr(module, class_name)
 
 
 class IntelligenceRegistry:
@@ -57,8 +94,8 @@ class IntelligenceRegistry:
         if self._initialized:
             return
 
-        # In-memory cache: type_id -> IntelligenceType
-        self._cache: Dict[str, IntelligenceType] = {}
+        # In-memory cache: type_id -> Implementation Instance (v3.3.3: changed from IntelligenceType)
+        self._cache: Dict[str, Any] = {}
 
         # Cache statistics
         self._cache_hits = 0
@@ -80,21 +117,24 @@ class IntelligenceRegistry:
         self,
         type_id: str,
         use_cache: bool = True
-    ) -> Optional[IntelligenceType]:
+    ) -> Optional[Any]:
         """
-        Get an intelligence type by ID
+        Get an intelligence type implementation by ID
+
+        ✅ v3.3.3 FIX: Now returns implementation class instance (with execute() method)
+                      instead of just the data model
 
         Args:
-            type_id: Intelligence type ID (e.g., 'TYPE-020')
+            type_id: Intelligence type ID (e.g., 'TYPE-080')
             use_cache: Whether to use cached version (default: True)
 
         Returns:
-            IntelligenceType instance or None if not found
+            Intelligence implementation instance or None if not found
 
         Example:
-            intelligence = await registry.get('TYPE-020')
+            intelligence = await registry.get('TYPE-080')
             if intelligence:
-                result = await intelligence.process(query, facts)
+                result = await intelligence.execute(input_data)
         """
         # Check in-memory cache first (Tier 1)
         if use_cache and type_id in self._cache:
@@ -102,33 +142,47 @@ class IntelligenceRegistry:
             self.logger.debug(f'[CACHE HIT] type_id={type_id}')
             return self._cache[type_id]
 
-        # Cache miss - load from database
+        # Cache miss - load from database and instantiate
         self._cache_misses += 1
         self.logger.debug(f'[CACHE MISS] Loading type_id={type_id}')
 
-        # Query database (Tier 3)
+        # ✅ v3.3.3 UNIVERSAL FIX: Instantiate implementation class
+        # Step 1: Check if we have an implementation class for this type
+        if type_id not in _IMPLEMENTATION_CLASSES:
+            self.logger.warning(f'[NOT IMPLEMENTED] No implementation class for {type_id}')
+            return None
+
+        # Step 2: Load metadata from database (for future use)
         query = """
             SELECT *
             FROM intelligence_type_registry
             WHERE type_id = $1
             AND active = true
         """
-
         row = await execute_one(query, type_id)
 
         if not row:
-            self.logger.warning(f'[NOT FOUND] type_id={type_id}')
+            self.logger.warning(f'[NOT FOUND] type_id={type_id} not in database')
             return None
 
-        # Create IntelligenceType from row
-        intelligence_type = IntelligenceType.from_db_row(row)
+        # Step 3: Import and instantiate the implementation class
+        try:
+            class_path = _IMPLEMENTATION_CLASSES[type_id]
+            implementation_class = _import_class(class_path)
 
-        # Cache for future requests
-        self._cache[type_id] = intelligence_type
+            # Instantiate the implementation
+            intelligence_instance = implementation_class()
 
-        self.logger.info(f'[LOADED] {type_id}: {intelligence_type.name}')
+            # Cache the instance for future requests
+            self._cache[type_id] = intelligence_instance
 
-        return intelligence_type
+            self.logger.info(f'[LOADED] {type_id}: {implementation_class.__name__} instantiated')
+
+            return intelligence_instance
+
+        except Exception as e:
+            self.logger.error(f'[ERROR] Failed to instantiate {type_id}: {str(e)}')
+            return None
 
     async def get_by_category(
         self,

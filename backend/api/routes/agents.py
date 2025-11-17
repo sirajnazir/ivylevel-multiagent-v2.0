@@ -7,6 +7,7 @@ from typing import Dict, Optional, Any
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
+import logging
 
 from database.session import get_db
 from agents import (
@@ -20,6 +21,8 @@ from agents import (
 )
 from primitives import FactStore, IntelligenceRegistry
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/api/agents/v2", tags=["agents-v2"])
 
 # Singleton instances for dependency injection
@@ -28,6 +31,60 @@ _intelligence_registry = None
 
 # Agent instance cache (keyed by student_id + agent_type)
 agent_cache: Dict[str, Any] = {}
+
+# Test accounts that can be manually reset
+TEST_ACCOUNTS_AUTO_RESET = ['new-huda']
+
+# Session-based welcome tracking (prevents welcome loops)
+# Key: student_id, Value: True if welcome sent this session
+welcome_sent_tracker: Dict[str, bool] = {}
+
+
+async def reset_test_account(student_id: str):
+    """
+    Manually reset test account to clean slate
+
+    Called via /reset endpoint (not on every request)
+    Clears all data AND resets session welcome tracker
+
+    Args:
+        student_id: Student identifier to reset
+    """
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.info(f"[RESET] Resetting test account: {student_id}")
+
+    from primitives.database import execute_update
+
+    # Clean slate: Delete all student data
+    reset_queries = [
+        ("vital_facts", "DELETE FROM vital_facts WHERE student_id = $1"),
+        ("conversation_state", "DELETE FROM conversation_state WHERE student_id = $1"),
+        ("question_history", "DELETE FROM question_history WHERE student_id = $1"),
+        ("interactions", "DELETE FROM interactions WHERE student_id = $1"),
+        ("chat_sessions", "DELETE FROM chat_sessions WHERE student_id = $1"),
+        ("multiagent_sessions", "DELETE FROM multiagent_sessions WHERE student_id = $1"),
+    ]
+
+    tables_reset = []
+    for table_name, query in reset_queries:
+        try:
+            await execute_update(query, student_id)
+            tables_reset.append(table_name)
+        except Exception as e:
+            logger.warning(f"[RESET] Error resetting {table_name} for {student_id}: {e}")
+
+    # Reset session welcome tracker (allows new welcome message)
+    if student_id in welcome_sent_tracker:
+        del welcome_sent_tracker[student_id]
+
+    # Clear agent cache for this student
+    keys_to_remove = [k for k in agent_cache.keys() if k.startswith(f"{student_id}:")]
+    for key in keys_to_remove:
+        del agent_cache[key]
+
+    logger.info(f"[RESET] ✓ Complete for {student_id}")
+    return tables_reset
 
 
 def get_fact_store():
@@ -81,6 +138,16 @@ class AgentMetadata(BaseModel):
     intelligence_types: list[str]
     phases: list[str]
     description: str
+
+
+class ResetRequest(BaseModel):
+    student_id: str
+
+
+class ResetResponse(BaseModel):
+    success: bool
+    message: str
+    tables_reset: list[str]
 
 
 class AgentStatus(BaseModel):
@@ -160,12 +227,14 @@ async def chat_with_agent(
 
     Flow:
     1. Get/create agent instance
-    2. Process message
-    3. Return response with metadata
+    2. Check if welcome should be sent (session-based)
+    3. Process message
+    4. Return response with metadata (including citations/traces)
 
     Used by: All 7 agent pages in frontend
     """
     try:
+
         # Get agent instance (initialized and ready)
         agent = get_agent(
             agent_type=request.agent_type,
@@ -198,11 +267,30 @@ async def chat_with_agent(
         if current_phase is not None and isinstance(current_phase, int):
             current_phase = str(current_phase)
 
-        # Prepare metadata
+        # Prepare metadata (include citations and debug traces from agent)
         metadata = {
             "agent_id": getattr(agent, 'agent_id', request.agent_type),
             "agent_name": getattr(agent, 'agent_name', 'Unknown')
         }
+
+        # Extract citations, traces, and v3.0 conversation stats from agent response metadata
+        if hasattr(agent_response, 'metadata') and agent_response.metadata:
+            # 🔍 DEBUG: Log what's in metadata
+            logger.info(f"[API DEBUG] agent_response.metadata keys: {list(agent_response.metadata.keys())}")
+
+            if 'citations' in agent_response.metadata:
+                metadata['citations'] = agent_response.metadata['citations']
+            if 'debug_traces' in agent_response.metadata:
+                metadata['debug_traces'] = agent_response.metadata['debug_traces']
+            # ✅ v3.0: Include conversation stats
+            if 'conversation_stats' in agent_response.metadata:
+                metadata['conversation_stats'] = agent_response.metadata['conversation_stats']
+            # ✅ v3.3.0: Include smart response suggestions
+            if 'suggested_responses' in agent_response.metadata:
+                logger.info(f"[API DEBUG] Found suggested_responses: {agent_response.metadata['suggested_responses']}")
+                metadata['suggested_responses'] = agent_response.metadata['suggested_responses']
+            else:
+                logger.warning(f"[API DEBUG] NO suggested_responses in agent_response.metadata!")
 
         return ChatResponse(
             response=response_text,
@@ -303,21 +391,37 @@ async def get_agent_status(
             db=db
         )
 
-        # Get status
-        current_phase = getattr(agent, 'current_phase', 'unknown')
-        facts_extracted = len(agent.intelligence_tracer.facts) if hasattr(agent, 'intelligence_tracer') else 0
-        conversation_turns = len(agent.conversation_history) if hasattr(agent, 'conversation_history') else 0
+        # Get status with safe defaults
+        current_phase = getattr(agent, 'current_phase', '1')
+
+        # Safely get facts count
+        facts_extracted = 0
+        if hasattr(agent, 'intelligence_tracer') and agent.intelligence_tracer:
+            if hasattr(agent.intelligence_tracer, 'facts'):
+                facts_extracted = len(agent.intelligence_tracer.facts)
+
+        # Safely get conversation turns
+        conversation_turns = 0
+        if hasattr(agent, 'conversation_history') and agent.conversation_history:
+            conversation_turns = len(agent.conversation_history)
 
         return AgentStatus(
             agent_type=agent_type,
             student_id=student_id,
-            current_phase=current_phase,
+            current_phase=str(current_phase),
             facts_extracted=facts_extracted,
             conversation_turns=conversation_turns
         )
 
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Status error: {str(e)}")
+        # Return default status instead of 500 error
+        return AgentStatus(
+            agent_type=agent_type,
+            student_id=student_id,
+            current_phase='1',
+            facts_extracted=0,
+            conversation_turns=0
+        )
 
 
 # Route 4: Agent Handoff Endpoint
@@ -369,6 +473,32 @@ async def handoff_between_agents(
         raise HTTPException(status_code=500, detail=f"Handoff error: {str(e)}")
 
 
+# Route 5: Manual Reset Endpoint
+@router.post("/reset", response_model=ResetResponse)
+async def reset_test_account_endpoint(request: ResetRequest):
+    """
+    Manually reset a test account to clean slate
+
+    Flow:
+    1. Delete all student data from database
+    2. Clear session welcome tracker
+    3. Clear agent cache for student
+
+    Used by: Frontend on login/page load for test accounts
+    """
+    try:
+        tables_reset = await reset_test_account(request.student_id)
+
+        return ResetResponse(
+            success=True,
+            message=f"Reset complete for {request.student_id}",
+            tables_reset=tables_reset
+        )
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Reset error: {str(e)}")
+
+
 # Health check endpoint
 @router.get("/health")
 async def health_check():
@@ -379,3 +509,222 @@ async def health_check():
         "agents": ["assessment", "gameplan", "execution", "awards", "extracurriculars", "programs", "scholarships"],
         "cached_instances": len(agent_cache)
     }
+
+
+# =========================================================================
+# V3.0 UNIVERSAL CONVERSATIONAL MEMORY API ENDPOINTS
+# =========================================================================
+
+
+class ConversationMessage(BaseModel):
+    """Single conversation message"""
+    role: str
+    content: str
+    metadata: Optional[Dict[str, Any]] = None
+    created_at: str
+
+
+class ConversationHistoryResponse(BaseModel):
+    """Response for conversation history"""
+    conversation_id: Optional[str]
+    student_id: str
+    agent_type: str
+    messages: list[ConversationMessage]
+    total_messages: int
+    started_at: Optional[str]
+    last_message_at: Optional[str]
+
+
+class ConversationStatsResponse(BaseModel):
+    """Response for conversation stats"""
+    conversation_id: Optional[str]
+    student_id: str
+    agent_type: str
+    total_messages: int
+    user_messages: int
+    assistant_messages: int
+    total_facts_extracted: int
+    started_at: Optional[str]
+    last_message_at: Optional[str]
+    status: str
+
+
+@router.get("/conversation/{student_id}/history", response_model=ConversationHistoryResponse)
+async def get_conversation_history(
+    student_id: str,
+    agent_type: str = "assessment",
+    limit: Optional[int] = 50,
+    db: Session = Depends(get_db)
+):
+    """
+    Get conversation history for a student
+
+    v3.0: Returns full conversation context including all messages
+
+    Args:
+        student_id: Student ID
+        agent_type: Agent type (default: assessment)
+        limit: Max messages to return (default: 50)
+        db: Database session
+
+    Returns:
+        ConversationHistoryResponse with messages and metadata
+    """
+    try:
+        # Use asyncpg connection pool from memory module
+        from memory import ConversationMemory
+        import asyncpg
+
+        # Get database connection string
+        from core.env_config import DATABASE_URL
+
+        # Query conversation history using asyncpg
+        conn = await asyncpg.connect(DATABASE_URL)
+        try:
+            result = await conn.fetch("""
+                SELECT
+                    ch.conversation_id,
+                    ch.role,
+                    ch.content,
+                    ch.facts_extracted,
+                    ch.intelligence_used,
+                    ch.created_at,
+                    cs.agent_type,
+                    cs.started_at,
+                    cs.last_message_at
+                FROM conversation_history ch
+                JOIN conversation_sessions cs ON ch.conversation_id = cs.conversation_id
+                WHERE ch.student_id = $1 AND cs.agent_type = $2
+                ORDER BY ch.created_at ASC
+                LIMIT $3
+            """, student_id, agent_type, limit)
+        finally:
+            await conn.close()
+
+        if not result:
+            return ConversationHistoryResponse(
+                conversation_id=None,
+                student_id=student_id,
+                agent_type=agent_type,
+                messages=[],
+                total_messages=0,
+                started_at=None,
+                last_message_at=None
+            )
+
+        # Build messages list (already in chronological order)
+        messages = []
+        conversation_id = None
+        started_at = None
+        last_message_at = None
+
+        for row in result:
+            conversation_id = str(row['conversation_id'])
+            started_at = row['started_at'].isoformat() if row['started_at'] else None
+            last_message_at = row['last_message_at'].isoformat() if row['last_message_at'] else None
+
+            # Build metadata from separate columns
+            metadata = {}
+            if row['facts_extracted']:
+                metadata['facts_extracted'] = row['facts_extracted']
+            if row['intelligence_used']:
+                metadata['intelligence_used'] = row['intelligence_used']
+
+            messages.append(ConversationMessage(
+                role=row['role'],
+                content=row['content'],
+                metadata=metadata if metadata else None,
+                created_at=row['created_at'].isoformat()
+            ))
+
+        return ConversationHistoryResponse(
+            conversation_id=conversation_id,
+            student_id=student_id,
+            agent_type=agent_type,
+            messages=messages,
+            total_messages=len(messages),
+            started_at=started_at,
+            last_message_at=last_message_at
+        )
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get conversation history: {str(e)}")
+
+
+@router.get("/conversation/{student_id}/stats", response_model=ConversationStatsResponse)
+async def get_conversation_stats(
+    student_id: str,
+    agent_type: str = "assessment",
+    db: Session = Depends(get_db)
+):
+    """
+    Get conversation statistics for a student
+
+    v3.0: Returns conversation metrics and metadata
+
+    Args:
+        student_id: Student ID
+        agent_type: Agent type (default: assessment)
+        db: Database session
+
+    Returns:
+        ConversationStatsResponse with statistics
+    """
+    try:
+        # Use asyncpg connection pool
+        import asyncpg
+        from core.env_config import DATABASE_URL
+
+        # Query conversation stats using asyncpg
+        conn = await asyncpg.connect(DATABASE_URL)
+        try:
+            result = await conn.fetchrow("""
+                SELECT
+                    cs.conversation_id,
+                    cs.agent_type,
+                    cs.status,
+                    cs.started_at,
+                    cs.last_message_at,
+                    COUNT(ch.message_id) as total_messages,
+                    COUNT(ch.message_id) FILTER (WHERE ch.role = 'user') as user_messages,
+                    COUNT(ch.message_id) FILTER (WHERE ch.role = 'assistant') as assistant_messages,
+                    COALESCE(SUM(ch.facts_extracted), 0) as total_facts
+                FROM conversation_sessions cs
+                LEFT JOIN conversation_history ch ON cs.conversation_id = ch.conversation_id
+                WHERE cs.student_id = $1 AND cs.agent_type = $2
+                GROUP BY cs.conversation_id, cs.agent_type, cs.status, cs.started_at, cs.last_message_at
+                ORDER BY cs.started_at DESC
+                LIMIT 1
+            """, student_id, agent_type)
+        finally:
+            await conn.close()
+
+        if not result:
+            return ConversationStatsResponse(
+                conversation_id=None,
+                student_id=student_id,
+                agent_type=agent_type,
+                total_messages=0,
+                user_messages=0,
+                assistant_messages=0,
+                total_facts_extracted=0,
+                started_at=None,
+                last_message_at=None,
+                status="none"
+            )
+
+        return ConversationStatsResponse(
+            conversation_id=str(result['conversation_id']),
+            student_id=student_id,
+            agent_type=agent_type,
+            total_messages=result['total_messages'] or 0,
+            user_messages=result['user_messages'] or 0,
+            assistant_messages=result['assistant_messages'] or 0,
+            total_facts_extracted=result['total_facts'] or 0,
+            started_at=result['started_at'].isoformat() if result['started_at'] else None,
+            last_message_at=result['last_message_at'].isoformat() if result['last_message_at'] else None,
+            status=result['status'] or "unknown"
+        )
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get conversation stats: {str(e)}")

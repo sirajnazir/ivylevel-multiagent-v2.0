@@ -4,8 +4,9 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 import json
 from datetime import datetime
+from config.version import get_platform_title, PLATFORM_VERSION, get_version_info
 
-app = FastAPI(title="IvyLevel v1.0", version="1.0.0")
+app = FastAPI(title=get_platform_title(), version=PLATFORM_VERSION)
 
 # CORS
 app.add_middleware(
@@ -18,14 +19,19 @@ app.add_middleware(
 
 @app.get("/")
 async def root():
-    return {"message": "IvyLevel Multi-Agent Platform v1.0"}
+    return {"message": f"IvyLevel Multi-Agent Platform v{PLATFORM_VERSION}"}
 
 @app.get("/health")
 async def health():
-    return {"status": "healthy", "version": "1.0.0"}
+    return {"status": "healthy", "version": PLATFORM_VERSION}
+
+@app.get("/api/version")
+async def get_version():
+    """Get complete version information for all platform components."""
+    return get_version_info()
 
 # V1.6 routers archived - now using v2.0 universal API
-from api.routers import (
+from api.routes import (
     students,
     auth,
     intelligence_trace,
@@ -33,7 +39,10 @@ from api.routers import (
 )
 
 # V2.0 Agent Routes
-from api.v2.routes.agents import router as agents_v2_router
+from api.routes.agents import router as agents_v2_router
+
+# v3.2.0 Intake Form Routes (MVA Optimization)
+from api.routes.intake import router as intake_router
 
 # app.include_router(assessment.router)  # v1.6 - archived
 app.include_router(students.router)
@@ -50,6 +59,9 @@ app.include_router(intelligence_trace.router)
 
 # V2.0 Agent Routes (Universal API for all 7 agents)
 app.include_router(agents_v2_router)
+
+# v3.2.0 Intake Form Routes
+app.include_router(intake_router)
 
 
 # WebSocket endpoint for real-time updates

@@ -1,5 +1,5 @@
 """
-v2.0 Agents - All 7 specialized coaching agents
+v2.4 Agents - All 7 specialized coaching agents
 
 Clean architecture - single source of truth.
 """
@@ -12,6 +12,9 @@ from .extracurriculars_agent_v2 import ExtracurricularsAgentV2
 from .programs_agent_v2 import ProgramsAgentV2
 from .scholarships_agent_v2 import ScholarshipsAgentV2
 
+# Import version from central config
+from config.version import AGENT_VERSION
+
 __all__ = [
     'AssessmentAgentV2',
     'GamePlanAgentV2',
@@ -22,4 +25,4 @@ __all__ = [
     'ScholarshipsAgentV2',
 ]
 
-__version__ = '2.0.0'
+__version__ = AGENT_VERSION
