@@ -234,14 +234,14 @@ class TYPE082_GapAnalysisMatrix(BaseIntelligenceType):
         """Convert Gap object to dictionary for API consumption"""
         return {
             "category": gap.category.value,
-            "description": gap.description,
+            "gap_title": gap.gap_title,
             "priority": gap.priority.value,
             "current_state": gap.current_state,
             "target_state": gap.target_state,
-            "impact": gap.impact.value,
-            "effort": gap.effort.value,
-            "timeline_weeks": gap.timeline_weeks,
-            "action_items": gap.action_items,
+            "gap_size": gap.gap_size,
+            "impact_on_ivyscore": gap.impact_on_ivyscore,
+            "estimated_weeks": gap.estimated_weeks,
+            "closing_actions": gap.closing_actions,
         }
 
     # =========================================================================

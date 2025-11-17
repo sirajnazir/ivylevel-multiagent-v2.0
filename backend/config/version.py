@@ -23,15 +23,15 @@ Usage:
 # PLATFORM VERSION (v2.4.0)
 # ============================================================================
 
-PLATFORM_VERSION = "2.5.2"
-PLATFORM_CODENAME = "Multi-Intelligence Orchestration (Stable)"
+PLATFORM_VERSION = "2.5.3"
+PLATFORM_CODENAME = "Multi-Intelligence Orchestration (Verified Working)"
 RELEASE_DATE = "2025-11-16"
 
 # ============================================================================
 # COMPONENT VERSIONS
 # ============================================================================
 
-AGENT_VERSION = "2.5.2"  # All agents (assessment, gameplan, execution, etc.)
+AGENT_VERSION = "2.5.3"  # All agents (assessment, gameplan, execution, etc.)
 EQ_SERVICE_VERSION = "2.3.0"  # EQ Enhancement service
 PRIMITIVES_VERSION = "2.0.0"  # BaseAgent, FactStore, IntelligenceRegistry
 API_VERSION = "2.0.0"  # FastAPI v2.0 universal endpoint
@@ -41,7 +41,8 @@ API_VERSION = "2.0.0"  # FastAPI v2.0 universal endpoint
 # ============================================================================
 
 FEATURE_VERSIONS = {
-    "type_082_gap_list_fix": "2.5.2",  # TYPE-082 returns gap lists instead of counts (BUG #017 fix)
+    "type_082_gap_dict_attributes_fix": "2.5.3",  # TYPE-082 _gap_to_dict() uses correct Gap attributes (BUG #018 fix)
+    "type_082_gap_list_fix": "2.5.2-DEPRECATED",  # DEPRECATED - contained AttributeError bug
     "orchestrator_active_integration": "2.5.1",  # Orchestrator wired into generate_response()
     "multi_intelligence_orchestration": "2.5.0",  # TYPE-080 through TYPE-085 orchestration
     "priority_question_selection": "2.5.0",  # P0 > P1 > P2 prioritization
